@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<!-- Zen Garden Meditation App - All Rights Reserved -->
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Zen Garden">
+<meta name="robots" content="noindex, nofollow">
+<title>Zen Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<style>
+body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;-moz-user-select:text;-ms-user-select:text;user-select:text}
+:root{--bg:#0a0e17;--bg-card:rgba(255,255,255,0.05);--bg-card2:rgba(255,255,255,0.03);--bg-hover:rgba(255,255,255,0.1);--text:#eef0f6;--dim:#8b92a8;--accent:#7c6ef0;--glow:rgba(124,110,240,0.25);--glow2:rgba(124,110,240,0.12);--accent2:#56c4b8;--accent3:#f0a06e;--r:18px;--rs:12px;--f:'Quicksand','Noto Sans SC',sans-serif;color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:var(--f);background:var(--bg);color:var(--text);overflow:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:url('https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat;opacity:.12;pointer-events:none}
+body::after{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 0%,rgba(124,110,240,.06) 0%,transparent 60%),radial-gradient(ellipse at 80% 100%,rgba(86,196,184,.04) 0%,transparent 50%);pointer-events:none}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .6s ease;transform:translateY(12px);z-index:1;padding:20px;overflow-y:auto}
+.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+canvas.three{position:fixed;inset:0;z-index:0}
+.overlay{position:relative;z-index:2;width:min(540px,100%);display:flex;flex-direction:column;align-items:center}
+
+/* HOME */
+.home-title{font-size:clamp(2.4rem,8vw,4rem);font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-align:center;margin-bottom:8px;animation:shimmer 6s ease infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.home-sub{text-align:center;color:var(--dim);margin-bottom:44px;font-weight:300;font-size:1.05rem;letter-spacing:.02em}
+.menu-btn{display:flex;align-items:center;gap:16px;width:100%;max-width:380px;margin:0 auto 16px;padding:20px 28px;background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);color:var(--text);font-family:var(--f);font-size:1.08rem;font-weight:500;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);text-align:left}
+.menu-btn:hover{background:var(--bg-hover);border-color:rgba(124,110,240,.5);box-shadow:0 8px 32px var(--glow),0 0 0 1px rgba(124,110,240,.15);transform:translateY(-3px)}
+.menu-btn .icon{font-size:1.6rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:var(--glow2);border-radius:12px}
+.menu-btn .label{flex:1}.menu-btn .arrow{color:var(--dim);font-size:1.2rem;transition:transform .3s}
+.nick-row{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:20px;width:100%;max-width:280px}
+.nick-input{flex:1;padding:9px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:.88rem;font-weight:500;outline:none;transition:border-color .25s,box-shadow .25s;text-align:center}
+.nick-input::placeholder{color:var(--dim);font-weight:400}
+.nick-input:focus{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.lang-row{display:flex;gap:6px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;max-width:380px;margin-left:auto;margin-right:auto}
+.lang-btn{padding:6px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--dim);font-family:var(--f);font-size:.78rem;cursor:pointer;transition:all .25s;font-weight:600}
+.lang-btn:hover{border-color:var(--accent);color:var(--text);background:rgba(124,110,240,.08)}
+.lang-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 12px var(--glow)}
+.menu-btn:hover .arrow{transform:translateX(4px);color:var(--accent)}
+
+/* CHAR PICKER */
+.char-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px auto 0;width:100%;max-width:520px}
+.char-card{border-radius:var(--r);border:2px solid rgba(255,255,255,.08);cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 8px 12px;gap:6px;text-align:center}
+.char-card:hover{border-color:rgba(255,255,255,.3);transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.char-card.sel{border-color:var(--accent);box-shadow:0 0 24px var(--glow),0 0 0 1px var(--accent)}
+.char-card .char-emoji{font-size:2.6rem;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.char-card .char-preview{width:80px;height:80px;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.4))}
+.char-card .char-name{font-size:.72rem;font-weight:700;color:#fff;letter-spacing:.03em;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+
+/* SECTION */
+.section-title{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:20px;letter-spacing:-.01em}
+.btn-row{display:flex;gap:14px;justify-content:center;margin-top:16px}
+.btn{padding:13px 32px;border-radius:50px;border:none;font-family:var(--f);font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);letter-spacing:.01em}
+.btn-p{background:linear-gradient(135deg,var(--accent),#9b8ef5);color:#fff;box-shadow:0 4px 24px var(--glow)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 8px 32px var(--glow)}
+.btn-g{background:rgba(255,255,255,.04);color:var(--dim);border:1px solid rgba(255,255,255,.1)}
+.btn-g:hover{border-color:rgba(255,255,255,.25);color:var(--text);background:rgba(255,255,255,.06)}
+.back-btn{position:absolute;top:20px;left:20px;background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);color:var(--dim);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.15rem;z-index:10;transition:all .3s;font-family:var(--f)}
+.back-btn:hover{color:var(--text);border-color:var(--accent);background:var(--bg-hover);transform:scale(1.08)}
+
+/* MODE */
+.mode-wrap{width:min(440px,100%);text-align:center;margin:0 auto}
+.mode-cards{display:flex;flex-direction:column;gap:18px;margin-top:32px}
+.mode-card{background:var(--bg-card);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);text-align:left;display:flex;gap:18px;align-items:center}
+.mode-card:hover{background:var(--bg-hover);border-color:rgba(124,110,240,.5);box-shadow:0 8px 32px var(--glow),0 0 0 1px rgba(124,110,240,.15);transform:translateY(-3px)}
+.mode-icon{font-size:2.4rem;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:var(--glow2);border-radius:16px;flex-shrink:0}
+.mode-info h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}.mode-info p{font-size:.88rem;color:var(--dim);font-weight:300;line-height:1.5}
+
+/* SCENE */
+.scene-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px;width:100%}
+.scene-card{aspect-ratio:16/10;border-radius:var(--rs);border:2px solid rgba(255,255,255,.08);cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;display:flex;align-items:end;justify-content:center;padding:10px}
+.scene-card::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 60%);z-index:0;transition:opacity .3s}
+.scene-card:hover{border-color:rgba(255,255,255,.3);transform:translateY(-3px) scale(1.02);box-shadow:0 8px 28px rgba(0,0,0,.5)}
+.scene-card:hover::after{opacity:.8}
+.scene-card.sel{border-color:var(--accent);box-shadow:0 0 20px var(--glow),0 0 0 1px var(--accent)}
+.scene-card img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .4s}
+.scene-card:hover img{transform:scale(1.08)}
+.scene-card span{font-size:.78rem;color:#fff;font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,1),0 0 24px rgba(0,0,0,.8);position:relative;z-index:1;letter-spacing:.4px}
+
+/* MEDITATE */
+.med-wrap{width:min(540px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:auto;padding:8px 10px 10px;background:rgba(10,14,23,.7);backdrop-filter:blur(14px);border-radius:var(--r) var(--r) 0 0;border:1px solid rgba(255,255,255,.04);border-bottom:none;transition:transform .3s ease,opacity .3s ease}
+.med-wrap.hidden{transform:translateY(calc(100% - 36px));opacity:.85}
+.med-wrap.hidden>*:not(.panel-toggle-row){display:none}
+.panel-toggle-row{width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.panel-toggle{background:none;border:none;color:var(--dim);font-family:var(--f);font-size:.72rem;font-weight:600;cursor:pointer;padding:4px 14px;border-radius:50px;transition:all .25s;display:flex;align-items:center;gap:5px}
+.panel-toggle:hover{color:var(--accent);background:rgba(124,110,240,.08)}
+.mini-timer{font-size:.82rem;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums;display:none}
+.med-wrap.hidden .mini-timer{display:inline}
+.breath-label{font-size:.92rem;font-weight:400;color:var(--accent2);min-height:1.3em;letter-spacing:.03em}
+.med-timer{font-size:2.6rem;font-weight:200;font-variant-numeric:tabular-nums;letter-spacing:.06em;background:linear-gradient(180deg,var(--text) 30%,var(--dim));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1}
+.med-track{font-size:.82rem;color:var(--dim);font-weight:400}
+.duration-picker{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dur-opt{padding:5px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--dim);font-family:var(--f);font-size:.78rem;cursor:pointer;transition:all .25s;font-weight:500}
+.dur-opt:hover{border-color:var(--accent);color:var(--text);background:rgba(124,110,240,.08)}.dur-opt.sel{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 12px var(--glow)}
+.music-select{width:min(240px,70%);padding:7px 14px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:.82rem;font-weight:500;outline:none;cursor:pointer;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b92a8' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:32px}
+.music-select:focus{border-color:var(--accent);box-shadow:0 0 16px var(--glow)}
+.music-select option{background:var(--bg);color:var(--text)}
+.med-controls{display:flex;gap:12px;align-items:center;justify-content:center}
+.ctrl{width:40px;height:40px;border-radius:50%;border:none;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);font-family:var(--f)}
+.ctrl-play{width:56px;height:56px;background:linear-gradient(135deg,var(--accent),#9b8ef5);color:#fff;font-size:1.3rem;box-shadow:0 4px 20px var(--glow)}
+.ctrl-play:hover{transform:scale(1.1);box-shadow:0 8px 36px var(--glow)}
+.ctrl-sec{background:var(--bg-card);color:var(--dim);border:1px solid rgba(255,255,255,.08)}
+.ctrl-sec:hover{color:var(--text);border-color:var(--accent);background:var(--bg-hover)}
+.vol-row{display:flex;align-items:center;gap:8px;width:min(200px,70%)}
+.vol-row span{font-size:.8rem;color:var(--dim)}
+.vol-s{flex:1;-webkit-appearance:none;appearance:none;height:4px;background:rgba(255,255,255,.1);border-radius:3px;outline:none;transition:background .2s}
+.vol-s::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;box-shadow:0 0 8px var(--glow);transition:transform .2s}
+.vol-s::-webkit-slider-thumb:hover{transform:scale(1.2)}
+
+/* GROUP */
+.group-panel{width:100%;display:flex;flex-direction:column;gap:5px;background:var(--bg-card2);backdrop-filter:blur(16px);border-radius:var(--rs);padding:8px;border:1px solid rgba(255,255,255,.04)}
+.group-toggle{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:none;color:var(--dim);font-family:var(--f);font-size:.7rem;cursor:pointer;padding:2px 0;font-weight:600;transition:color .2s}
+.group-toggle:hover{color:var(--accent)}
+.group-extra{display:none}.group-extra.open{display:contents}
+.group-count{font-size:.78rem;color:var(--dim);text-align:center;font-weight:500}
+.energy-bar-wrap{width:100%;display:flex;align-items:center;gap:8px}
+.energy-label{font-size:.72rem;color:var(--dim);white-space:nowrap;min-width:70px;font-weight:600}
+.energy-bar{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;position:relative}
+.energy-fill{height:100%;border-radius:4px;transition:width .5s ease,background .5s;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.energy-val{font-size:.72rem;color:var(--accent2);min-width:30px;text-align:right;font-weight:700}
+.interact-row{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.react-btn{padding:4px 10px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06);cursor:pointer;font-size:.85rem;transition:all .25s}
+.react-btn:hover{background:var(--glow2);transform:scale(1.1);box-shadow:0 2px 12px var(--glow)}.react-btn.reacted{background:var(--glow2);border-color:var(--accent)}
+.action-btn{padding:4px 10px;border-radius:50px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);cursor:pointer;font-family:var(--f);font-size:.72rem;color:var(--dim);font-weight:600;transition:all .25s;display:flex;align-items:center;gap:4px}
+.action-btn:hover{background:var(--glow2);color:var(--text);border-color:rgba(124,110,240,.3);transform:translateY(-1px);box-shadow:0 4px 16px var(--glow)}
+.action-btn.active{background:var(--glow2);color:var(--accent);border-color:var(--accent)}
+.mood-row{display:flex;gap:4px;justify-content:center}
+.mood-btn{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.04);border:2px solid transparent;cursor:pointer;font-size:.9rem;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.mood-btn:hover{transform:scale(1.15);background:rgba(255,255,255,.08)}.mood-btn.sel{border-color:var(--accent);background:var(--glow2);box-shadow:0 0 12px var(--glow)}
+.quick-row{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.quick-btn{padding:4px 10px;border-radius:50px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);cursor:pointer;font-family:var(--f);font-size:.7rem;color:var(--dim);transition:all .25s;font-weight:500}
+.quick-btn:hover{background:var(--glow2);color:var(--text);transform:translateY(-1px)}
+.chat-box{width:100%;background:rgba(0,0,0,.2);border-radius:var(--rs);padding:6px 10px;max-height:50px;overflow-y:auto;display:flex;flex-direction:column;gap:2px;border:1px solid rgba(255,255,255,.04)}
+.chat-msg{font-size:.72rem;color:var(--dim);text-align:left;line-height:1.3}.chat-msg b{color:var(--accent2);font-weight:600}
+.chat-msg .sys{color:var(--accent);font-style:italic}
+.chat-input-row{display:flex;gap:6px;width:100%}
+.chat-input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:50px;padding:7px 14px;color:var(--text);font-family:var(--f);font-size:.8rem;outline:none;transition:all .3s}
+.chat-input:focus{border-color:var(--accent);background:rgba(124,110,240,.05)}.chat-input::placeholder{color:var(--dim)}
+.chat-send{padding:7px 16px;border-radius:50px;background:linear-gradient(135deg,var(--accent),#9b8ef5);color:#fff;border:none;font-family:var(--f);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .25s;box-shadow:0 2px 12px var(--glow)}
+.chat-send:hover{transform:translateY(-1px);box-shadow:0 4px 16px var(--glow)}
+
+/* COMPLETE */
+.complete-wrap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.complete-icon{font-size:4rem;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.complete-title{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.stat-item{text-align:center;background:var(--bg-card);backdrop-filter:blur(16px);border-radius:var(--rs);padding:16px 22px;border:1px solid rgba(255,255,255,.05);min-width:80px}
+.stat-val{font-size:1.8rem;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-lbl{font-size:.72rem;color:var(--dim);margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.3);opacity:.6}}
+.pulse-anim{animation:pulse .6s ease}
+@keyframes glow-ring{0%{box-shadow:0 0 8px var(--accent)}50%{box-shadow:0 0 24px var(--accent),0 0 48px var(--glow)}100%{box-shadow:0 0 8px var(--accent)}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+/* DONATE MODAL */
+.donate-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;opacity:0;transition:opacity .3s}
+.donate-overlay.show{display:flex;opacity:1}
+.donate-modal{background:linear-gradient(145deg,rgba(20,24,38,.98),rgba(14,18,30,.98));border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:32px;width:min(420px,90%);text-align:center;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.5)}
+.donate-close{position:absolute;top:12px;right:16px;background:none;border:none;color:var(--dim);font-size:1.4rem;cursor:pointer;transition:color .2s;font-family:var(--f)}
+.donate-close:hover{color:var(--text)}
+.donate-title{font-size:1.4rem;font-weight:700;margin-bottom:6px;background:linear-gradient(135deg,var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.donate-desc{color:var(--dim);font-size:.88rem;line-height:1.6;margin-bottom:22px}
+.donate-amounts{display:flex;gap:10px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.donate-amt{padding:12px 24px;border-radius:50px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:1rem;font-weight:600;cursor:pointer;transition:all .25s;min-width:70px}
+.donate-amt:hover{border-color:var(--accent3);background:rgba(240,160,110,.1);transform:translateY(-2px);box-shadow:0 4px 16px rgba(240,160,110,.2)}
+.donate-amt.sel{border-color:var(--accent3);background:rgba(240,160,110,.15);color:var(--accent3);box-shadow:0 2px 12px rgba(240,160,110,.25)}
+.donate-custom{display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:20px}
+.donate-custom span{color:var(--dim);font-size:1.1rem;font-weight:600}
+.donate-custom input{width:100px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:10px 16px;color:var(--text);font-family:var(--f);font-size:1rem;text-align:center;outline:none;transition:border-color .3s}
+.donate-custom input:focus{border-color:var(--accent3)}
+.donate-custom input::-webkit-inner-spin-button,.donate-custom input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.donate-custom input[type=number]{-moz-appearance:textfield}
+.donate-btn{padding:14px 36px;border-radius:50px;border:none;background:linear-gradient(135deg,var(--accent3),#e8945a);color:#fff;font-family:var(--f);font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(240,160,110,.3);letter-spacing:.02em}
+.donate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(240,160,110,.4)}
+.donate-note{color:var(--dim);font-size:.75rem;margin-top:12px;opacity:.7}
+.support-btn{display:flex;align-items:center;gap:10px;background:rgba(240,160,110,.08);border:1px solid rgba(240,160,110,.2);padding:10px 20px;border-radius:50px;color:var(--accent3);font-family:var(--f);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:16px}
+.support-btn:hover{background:rgba(240,160,110,.15);border-color:var(--accent3);transform:translateY(-2px);box-shadow:0 4px 16px rgba(240,160,110,.2)}
+/* AD SLOT */
+
+@media(max-width:560px){.char-grid{grid-template-columns:repeat(3,1fr);gap:10px}.char-card .char-emoji{font-size:2rem}.scene-grid{grid-template-columns:repeat(2,1fr)}.stat-row{gap:12px}.stat-item{padding:12px 16px}.home-title{font-size:2rem}.home-sub{margin-bottom:24px;font-size:.9rem}.section-title{font-size:1.2rem}.mode-card{padding:18px;gap:12px}.mode-icon{width:44px;height:44px;font-size:1.8rem}.med-timer{font-size:2.2rem}.ctrl{width:36px;height:36px;font-size:1rem}.ctrl-play{width:48px;height:48px;font-size:1.1rem}.dur-opt{padding:4px 12px;font-size:.72rem}.vol-row{width:min(180px,70%)}.mood-btn{width:28px;height:28px;font-size:.82rem}.react-btn{padding:3px 8px;font-size:.78rem}.action-btn{padding:3px 8px;font-size:.68rem}.chat-box{max-height:40px}.chat-input{padding:6px 12px;font-size:.75rem}.chat-send{padding:6px 14px;font-size:.75rem}}
+@media(max-height:700px){.med-wrap{gap:3px;padding:6px 8px 8px}.med-timer{font-size:2rem}.breath-label{font-size:.82rem;min-height:1.1em}.ctrl{width:34px;height:34px}.ctrl-play{width:46px;height:46px}.group-panel{gap:3px;padding:6px}.mood-btn{width:26px;height:26px;font-size:.78rem}.react-btn{padding:2px 7px;font-size:.75rem}.action-btn{padding:3px 8px;font-size:.65rem}.chat-box{max-height:36px}.dur-opt{padding:3px 10px;font-size:.7rem}.vol-row{width:min(160px,65%)}}
+</style>
+</head>
+<body>
+<canvas class="three" id="bgCanvas"></canvas>
+
+<div class="screen active" id="screen-home">
+  <div class="overlay" style="text-align:center">
+    <div style="font-size:3rem;margin-bottom:12px">&#x1F338;</div>
+    <div class="home-title" id="i18n-title">Zen Garden</div>
+    <div class="home-sub" id="i18n-sub">Create your spirit. Find your peace.</div>
+    <div class="nick-row">
+      <input class="nick-input" id="nickInput" placeholder="Your nickname" maxlength="16" oninput="saveNick(this.value)">
+    </div>
+    <div class="lang-row">
+      <button class="lang-btn sel" data-lang="en" onclick="setLang('en')">English</button>
+      <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体</button>
+      <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體</button>
+      <button class="lang-btn" data-lang="ms" onclick="setLang('ms')">Bahasa</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
+      <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">Português</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+      <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+    </div>
+    <button class="menu-btn" onclick="goTo('creator')"><span class="icon">&#x1F9D8;</span><span class="label" id="i18n-startMed">Begin Meditation</span><span class="arrow">&#x203A;</span></button>
+    <button class="support-btn" onclick="openDonate()" style="margin:16px auto 0"><span>&#x1F375;</span><span id="i18n-supportUs">Buy Us a Tea &#x1F375;</span></button>
+  </div>
+</div>
+
+<div class="donate-overlay" id="donateOverlay" onclick="if(event.target===this)closeDonate()">
+  <div class="donate-modal">
+    <button class="donate-close" onclick="closeDonate()">&times;</button>
+    <div style="font-size:2.4rem;margin-bottom:8px">&#x1F375;</div>
+    <div class="donate-title" id="i18n-donateTitle">Help Keep Zen Garden Free</div>
+    <div class="donate-desc" id="i18n-donateDesc">Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.</div>
+    <div class="donate-amounts" id="donateAmounts">
+      <button class="donate-amt" onclick="selDonateAmt(this,3)" data-amt="3">$3</button>
+      <button class="donate-amt sel" onclick="selDonateAmt(this,5)" data-amt="5">$5</button>
+      <button class="donate-amt" onclick="selDonateAmt(this,10)" data-amt="10">$10</button>
+    </div>
+    <div class="donate-custom">
+      <span>$</span>
+      <input type="number" id="donateCustom" placeholder="Custom" min="1" max="999" oninput="selCustomAmt()">
+    </div>
+    <button class="donate-btn" onclick="processDonate()" id="i18n-donateBtn">&#x1F64F; Make a Donation</button>
+    <div class="donate-note" id="i18n-donateNote">100% goes to keeping Zen Garden running. Secure payment via Stripe.</div>
+
+  </div>
+</div>
+
+<div class="screen" id="screen-creator">
+  <button class="back-btn" onclick="goTo('home')">&#x2190;</button>
+  <div class="overlay" style="text-align:center">
+    <div class="section-title" id="i18n-designChar">Choose Your Spirit</div>
+    <p style="color:var(--dim);font-size:.9rem;margin-bottom:4px" id="i18n-pickCharDesc">Pick a companion for your meditation journey</p>
+    <div class="char-grid" id="charGrid"></div>
+    <div class="btn-row" style="margin-top:20px"><button class="btn btn-g" onclick="goTo('home')" id="i18n-cancel">Cancel</button><button class="btn btn-p" onclick="saveChar()" id="i18n-save">Continue</button></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-mode">
+  <button class="back-btn" onclick="goTo('home')">&#x2190;</button>
+  <div class="overlay">
+    <div class="mode-wrap">
+      <div class="section-title" id="i18n-choosePath">Choose Your Path</div>
+      <div class="mode-cards">
+        <div class="mode-card" onclick="startMed('solo')"><span class="mode-icon">&#x2728;</span><div class="mode-info"><h3 id="i18n-soloMed">Solo Meditation</h3><p id="i18n-soloDesc">A personal journey in your chosen world.</p></div></div>
+        <div class="mode-card" onclick="startMed('group')"><span class="mode-icon">&#x1F30D;</span><div class="mode-info"><h3 id="i18n-groupMed">Group Meditation</h3><p id="i18n-groupDesc">Meditate together. Send energy, share moods, chat and react.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="screen" id="screen-scene">
+  <button class="back-btn" onclick="goTo('mode')">&#x2190;</button>
+  <div class="overlay" style="text-align:center">
+    <div class="section-title" id="i18n-chooseWorld">Choose Your World</div>
+    <p style="color:var(--dim);margin-bottom:16px;font-size:.9rem" id="sceneDesc">Pick a scene for your meditation</p>
+    <div class="scene-grid" id="sceneGrid"></div>
+    <div class="btn-row" style="margin-top:20px"><button class="btn btn-p" onclick="launchMed()" id="i18n-enterWorld">Enter World</button></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-meditate" style="justify-content:flex-end">
+  <button class="back-btn" onclick="stopBack()">&#x2190;</button>
+  <div class="med-wrap" id="medWrap">
+    <div class="panel-toggle-row">
+      <button class="panel-toggle" id="panelToggle" onclick="togglePanel()">&#x25BC; Hide Controls</button>
+      <span class="mini-timer" id="miniTimer">05:00</span>
+    </div>
+    <div id="groupSec" style="display:none" class="group-panel">
+      <div class="group-count" id="groupCount"></div>
+      <div class="energy-bar-wrap">
+        <span class="energy-label" id="i18n-groupEnergy">Group Energy</span>
+        <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+        <span class="energy-val" id="energyVal">0%</span>
+      </div>
+      <button class="group-toggle" id="groupToggle" onclick="document.getElementById('groupExtra').classList.toggle('open');this.textContent=document.getElementById('groupExtra').classList.contains('open')?'▴ Hide interactions':'▾ Moods &amp; Reactions'">&#x25BE; Moods &amp; Reactions</button>
+      <div class="group-extra" id="groupExtra">
+      <div class="mood-row" id="moodRow">
+        <button class="mood-btn" onclick="setMood(this,0)" title="Peaceful">&#x1F60C;</button>
+        <button class="mood-btn" onclick="setMood(this,1)" title="Grateful">&#x1F64F;</button>
+        <button class="mood-btn" onclick="setMood(this,2)" title="Joyful">&#x1F60A;</button>
+        <button class="mood-btn" onclick="setMood(this,3)" title="Focused">&#x1F9D8;</button>
+        <button class="mood-btn" onclick="setMood(this,4)" title="Loving">&#x1F49C;</button>
+        <button class="mood-btn" onclick="setMood(this,5)" title="Sleepy">&#x1F634;</button>
+      </div>
+      <div class="interact-row">
+        <button class="action-btn" id="btnEnergy" onclick="sendEnergy()">&#x26A1; <span id="i18n-sendEnergy">Send Energy</span></button>
+        <button class="action-btn" id="btnWave" onclick="sendWave()">&#x1F44B; <span id="i18n-wave">Wave</span></button>
+        <button class="action-btn" id="btnBow" onclick="sendBow()">&#x1F647; <span id="i18n-bow">Bow</span></button>
+        <button class="action-btn" id="btnSync" onclick="triggerSync()">&#x1F300; <span id="i18n-groupSync">Group Sync</span></button>
+      </div>
+      <div class="interact-row">
+        <button class="react-btn" onclick="sendReact(this,'&#x2764;&#xFE0F;')">&#x2764;&#xFE0F;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x2728;')">&#x2728;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F64F;')">&#x1F64F;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F31F;')">&#x1F31F;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F338;')">&#x1F338;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F525;')">&#x1F525;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F308;')">&#x1F308;</button>
+        <button class="react-btn" onclick="sendReact(this,'&#x1F54A;&#xFE0F;')">&#x1F54A;&#xFE0F;</button>
+      </div>
+      </div>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="quick-row" id="quickRow"></div>
+      <div class="chat-input-row"><input class="chat-input" id="chatInput" placeholder="Send a message..." maxlength="80"><button class="chat-send" onclick="sendChat()" id="i18n-sendBtn">Send</button></div>
+    </div>
+
+    <div class="breath-label" id="breathLbl">Press play to begin</div>
+    <div class="med-timer" id="timer">05:00</div>
+    <div class="duration-picker" id="durPicker"></div>
+    <div class="med-controls">
+      <button class="ctrl ctrl-sec" onclick="skipTrack(-1)">&#x23EE;</button>
+      <button class="ctrl ctrl-play" id="playBtn" onclick="togglePlay()">&#x25B6;</button>
+      <button class="ctrl ctrl-sec" onclick="skipTrack(1)">&#x23ED;</button>
+    </div>
+    <select class="music-select" id="musicSelect" onchange="selTrack(this.selectedIndex-1)"></select>
+    <div class="vol-row"><span>&#x1F509;</span><input type="range" class="vol-s" id="vol" min="0" max="100" value="70" oninput="updVol()"><span>&#x1F50A;</span></div>
+  </div>
+</div>
+
+<div class="screen" id="screen-complete">
+  <div class="complete-wrap">
+    <div class="complete-icon">&#x2728;</div>
+    <div class="complete-title" id="i18n-completeTitle">Namaste</div>
+    <p style="color:var(--dim);max-width:300px;line-height:1.6;font-size:.95rem" id="i18n-completeDesc">Your spirit grows stronger with every session. Well done.</p>
+    <div class="stat-row">
+      <div class="stat-item"><div class="stat-val" id="statTime">5:00</div><div class="stat-lbl" id="i18n-statDur">Duration</div></div>
+      <div class="stat-item"><div class="stat-val" id="statSess">1</div><div class="stat-lbl" id="i18n-statSess">Sessions</div></div>
+      <div class="stat-item"><div class="stat-val" id="statEnergy">0</div><div class="stat-lbl" id="i18n-statEnergy">Energy</div></div>
+      <div class="stat-item"><div class="stat-val" id="statReacts">0</div><div class="stat-lbl" id="i18n-statReacts">Reactions</div></div>
+    </div>
+    <div class="btn-row"><button class="btn btn-g" onclick="goTo('home')" id="i18n-home">Home</button><button class="btn btn-p" onclick="goTo('mode')" id="i18n-medAgain">Meditate Again</button></div>
+    <button class="support-btn" onclick="openDonate()" style="margin:12px auto 0"><span>&#x1F375;</span><span id="i18n-supportUs2">Buy Us a Tea &#x1F375;</span></button>
+  </div>
+</div>
+
+<div class="screen" id="screen-fbsetup">
+  <button class="back-btn" onclick="goTo('mode')">&#x2190;</button>
+  <div class="overlay" style="text-align:center">
+    <div style="font-size:2.4rem;margin-bottom:8px">&#x1F30D;</div>
+    <div class="section-title" id="i18n-fbTitle">Group Meditation Setup</div>
+    <p style="color:var(--dim);margin-bottom:20px;line-height:1.6;font-size:.9rem" id="i18n-fbDesc">
+      To meditate with real people, connect a free Firebase project.
+    </p>
+    <div id="i18n-fbSteps" style="text-align:left;background:var(--bg-card);border-radius:var(--r);padding:20px;margin-bottom:16px;font-size:.85rem;line-height:2;color:var(--dim);border:1px solid rgba(255,255,255,.04)">
+      <b style="color:var(--text)">1.</b> Go to <b style="color:var(--accent)">console.firebase.google.com</b><br>
+      <b style="color:var(--text)">2.</b> Create a new project (free Spark plan)<br>
+      <b style="color:var(--text)">3.</b> Build &#x2192; Realtime Database &#x2192; Create Database &#x2192; <b style="color:var(--accent2)">Test mode</b><br>
+      <b style="color:var(--text)">4.</b> Project Settings &#x2192; Add Web App &#x2192; Copy the config<br>
+      <b style="color:var(--text)">5.</b> Paste the config object below
+    </div>
+    <textarea id="fbConfigInput" style="width:100%;height:110px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);border-radius:var(--rs);color:var(--text);font-family:monospace;font-size:.78rem;padding:12px;resize:none;outline:none;transition:border-color .3s" placeholder='Paste your Firebase config here, e.g.:
+{
+  apiKey: "AIzaSy...",
+  authDomain: "yourapp.firebaseapp.com",
+  databaseURL: "https://yourapp-default-rtdb.firebaseio.com",
+  projectId: "yourapp"
+}'></textarea>
+    <p id="fbError" style="color:#f06e8a;font-size:.82rem;min-height:1.2em;margin-top:6px"></p>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="skipFBSetup()" id="i18n-skipSim">Skip (Simulated)</button>
+      <button class="btn btn-p" onclick="saveFBConfig()" id="i18n-connect">Connect</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* I18N */
+let lang='en';
+const I18N={
+en:{appTitle:'Zen Garden',appSub:'Create your spirit. Find your peace.',startMed:'Begin Meditation',designChar:'Choose Your Spirit',pickCharDesc:'Pick a companion for your meditation journey',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'Cancel',saveAndContinue:'Continue',choosePath:'Choose Your Path',
+soloMed:'Solo Meditation',soloDesc:'A personal journey in your chosen world.',groupMed:'Group Meditation',groupDesc:'Meditate together. Send energy, share moods, chat and react.',
+chooseWorld:'Choose Your World',soloSceneDesc:'Pick a world for your solo journey',groupSceneDesc:'Pick a world for your group meditation',enterWorld:'Enter World',
+groupEnergy:'Group Energy',sendEnergy:'Send Energy',wave:'Wave',bow:'Bow',groupSync:'Group Sync',
+nickPlaceholder:'Your nickname',pressPlay:'Press play to begin',selectSound:'Select a sound',sendBtn:'Send',msgPlaceholder:'Send a message...',hideControls:'Hide Controls',showControls:'Show Controls',
+qNamaste:'Namaste',qPeaceful:'Peaceful',qThanks:'Thanks',qBeautiful:'Beautiful',qBreathe:'Breathe',qLove:'Love',
+qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Feeling peaceful ✨',qThanksMsg:'Thank you ❤️',qBeautifulMsg:'Beautiful energy \u{1F31F}',qBreatheMsg:'Deep breaths \u{1F32C}️',qLoveMsg:'Love & light \u{1F49C}',
+breatheIn:'Breathe in...',hold:'Hold...',breatheOut:'Breathe out...',rest:'Rest...',paused:'Paused',
+duration:'Duration',sessions:'Sessions',energy:'Energy',reactions:'Reactions',
+home:'Home',medAgain:'Meditate Again',completeTitle:'Namaste',completeDesc:'Your spirit grows stronger with every session. Well done.',
+min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Non-stop',
+spiritsMed:'spirits meditating together',spiritMed:'spirit meditating together',connecting:'Connecting...',
+connectedLive:'Connected to live group meditation!',welcomeGroup:'Welcome to group meditation!',
+groupSetupTitle:'Group Meditation Setup',groupSetupDesc:'To meditate with real people, connect a free Firebase project.',
+skipSim:'Skip (Simulated)',connect:'Connect',configNeedURL:'Config must include databaseURL',configInvalid:'Invalid config format. Paste the full config object.',
+moodPeaceful:'Peaceful',moodGrateful:'Grateful',moodJoyful:'Joyful',moodFocused:'Focused',moodLoving:'Loving',moodSleepy:'Sleepy',
+sentEnergy:'sent energy!',wavesAll:'waves at everyone',bowsResp:'bows respectfully',
+syncActivated:'Group sync activated! Everyone breathes together...',energyFull:'Group energy is at 100%! Everyone feels the resonance!',
+appeared:'appeared',joined:'joined the meditation',left:'left the meditation',
+setMoodTo:'You set your mood to',isFeeling:'is feeling',
+sceneNames:['Zen Garden','Cherry Blossom','Ocean Moonlight','Enchanted Forest','Cosmic Nebula','Golden Sunrise'],
+trackNames:['Gentle Rain','Ocean Waves','Singing Bowl','Night Crickets','Forest Birds','River Stream','Wind Chimes','Campfire'],
+fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Test mode',fbStep4:'Project Settings → Add Web App → Copy the config',fbStep5:'Paste the config object below',
+supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F64F} Make a Donation',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.'},
+zh:{appTitle:'禅意花园',appSub:'创造你的灵魂，寻找内心的平静。',startMed:'开始冥想',designChar:'选择你的灵魂',pickCharDesc:'为你的冥想旅程选择一个伙伴',
+charNames:['樱','海','月','菩提','星'],
+cancel:'取消',saveAndContinue:'继续',choosePath:'选择你的道路',
+soloMed:'独自冥想',soloDesc:'在你选择的世界中独自旅行。',groupMed:'团体冥想',groupDesc:'一起冥想，传递能量，分享心情，聊天互动。',
+chooseWorld:'选择你的世界',soloSceneDesc:'为你的独自旅程选择一个世界',groupSceneDesc:'为团体冥想选择一个世界',enterWorld:'进入世界',
+groupEnergy:'团体能量',sendEnergy:'传递能量',wave:'挥手',bow:'鞠躬',groupSync:'团体同步',
+nickPlaceholder:'你的昵称',pressPlay:'按下播放开始',selectSound:'选择音乐',sendBtn:'发送',msgPlaceholder:'发送消息...',hideControls:'隐藏控制',showControls:'显示控制',
+qNamaste:'合十',qPeaceful:'平静',qThanks:'感谢',qBeautiful:'美好',qBreathe:'呼吸',qLove:'爱',
+qNamasteMsg:'合十礼 \u{1F64F}',qPeacefulMsg:'感觉很平静 ✨',qThanksMsg:'谢谢 ❤️',qBeautifulMsg:'美好的能量 \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'爱与光 \u{1F49C}',
+breatheIn:'吸气...',hold:'屏息...',breatheOut:'呼气...',rest:'放松...',paused:'已暂停',
+duration:'时长',sessions:'次数',energy:'能量',reactions:'互动',
+home:'首页',medAgain:'再次冥想',completeTitle:'合十礼',completeDesc:'每一次冥想都让你的灵魂更加强大。做得好。',
+min5:'5分钟',min10:'10分钟',min15:'15分钟',min30:'30分钟',nonStop:'不间断',
+spiritsMed:'个灵魂一起冥想中',spiritMed:'个灵魂冥想中',connecting:'连接中...',
+connectedLive:'已连接到实时团体冥想！',welcomeGroup:'欢迎来到团体冥想！',
+groupSetupTitle:'团体冥想设置',groupSetupDesc:'要与真人一起冥想，请连接免费的Firebase项目。',
+skipSim:'跳过（模拟）',connect:'连接',configNeedURL:'配置必须包含 databaseURL',configInvalid:'配置格式无效。请粘贴完整的配置对象。',
+moodPeaceful:'平静',moodGrateful:'感恩',moodJoyful:'快乐',moodFocused:'专注',moodLoving:'慈爱',moodSleepy:'困倦',
+sentEnergy:'传递了能量！',wavesAll:'向大家挥手',bowsResp:'恭敬地鞠躬',
+syncActivated:'团体同步已激活！大家一起呼吸...',energyFull:'团体能量已满！所有人感受到共鸣！',
+appeared:'出现了',joined:'加入了冥想',left:'离开了冥想',
+setMoodTo:'你的心情设为',isFeeling:'感到',
+sceneNames:['禅意花园','樱花','海上月光','魔法森林','星际星云','金色日出'],
+trackNames:['细雨','海浪','颂钵','夜蟋蟀','林间鸟鸣','溪流','风铃','篝火'],
+fbStep1:'前往',fbStep2:'创建新项目（免费 Spark 计划）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'测试模式',fbStep4:'Project Settings → 添加 Web 应用 → 复制配置',fbStep5:'将配置对象粘贴到下面',
+supportUs:'请我们喝杯茶 \u{1F375}',donateTitle:'帮助禅意花园保持免费',donateDesc:'禅意花园对所有人免费开放。如果这片空间为你带来平静，一份小小的捐赠能帮助我们继续为全世界的冥想者守护这座花园。',donateBtn:'\u{1F64F} 捐赠支持',donateNote:'100% 用于维持禅意花园运营。通过 Stripe 安全支付。'},
+ms:{appTitle:'Taman Zen',appSub:'Cipta semangat anda. Cari ketenangan anda.',startMed:'Mula Meditasi',designChar:'Pilih Semangat Anda',pickCharDesc:'Pilih teman untuk perjalanan meditasi anda',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'Batal',saveAndContinue:'Teruskan',choosePath:'Pilih Laluan Anda',
+soloMed:'Meditasi Solo',soloDesc:'Perjalanan peribadi dalam dunia pilihan anda.',groupMed:'Meditasi Berkumpulan',groupDesc:'Meditasi bersama. Hantar tenaga, kongsi perasaan, berbual dan bereaksi.',
+chooseWorld:'Pilih Dunia Anda',soloSceneDesc:'Pilih dunia untuk perjalanan solo anda',groupSceneDesc:'Pilih dunia untuk meditasi berkumpulan',enterWorld:'Masuk Dunia',
+groupEnergy:'Tenaga Kumpulan',sendEnergy:'Hantar Tenaga',wave:'Lambai',bow:'Tunduk',groupSync:'Sinkron Kumpulan',
+nickPlaceholder:'Nama panggilan anda',pressPlay:'Tekan main untuk bermula',selectSound:'Pilih bunyi',sendBtn:'Hantar',msgPlaceholder:'Hantar mesej...',hideControls:'Sembunyikan Panel',showControls:'Tunjukkan Panel',
+qNamaste:'Namaste',qPeaceful:'Tenang',qThanks:'Terima Kasih',qBeautiful:'Cantik',qBreathe:'Bernafas',qLove:'Kasih',
+qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Rasa tenang ✨',qThanksMsg:'Terima kasih ❤️',qBeautifulMsg:'Tenaga yang cantik \u{1F31F}',qBreatheMsg:'Tarik nafas dalam \u{1F32C}️',qLoveMsg:'Kasih & cahaya \u{1F49C}',
+breatheIn:'Tarik nafas...',hold:'Tahan...',breatheOut:'Hembus nafas...',rest:'Rehat...',paused:'Dijeda',
+duration:'Tempoh',sessions:'Sesi',energy:'Tenaga',reactions:'Reaksi',
+home:'Utama',medAgain:'Meditasi Lagi',completeTitle:'Namaste',completeDesc:'Semangat anda semakin kuat dengan setiap sesi. Syabas.',
+min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Tanpa henti',
+spiritsMed:'semangat bermeditasi bersama',spiritMed:'semangat bermeditasi bersama',connecting:'Menyambung...',
+connectedLive:'Disambungkan ke meditasi kumpulan langsung!',welcomeGroup:'Selamat datang ke meditasi berkumpulan!',
+groupSetupTitle:'Persediaan Meditasi Berkumpulan',groupSetupDesc:'Untuk bermeditasi dengan orang sebenar, sambungkan projek Firebase percuma.',
+skipSim:'Langkau (Simulasi)',connect:'Sambung',configNeedURL:'Konfigurasi mesti termasuk databaseURL',configInvalid:'Format konfigurasi tidak sah. Tampal objek konfigurasi penuh.',
+moodPeaceful:'Tenang',moodGrateful:'Bersyukur',moodJoyful:'Gembira',moodFocused:'Fokus',moodLoving:'Penyayang',moodSleepy:'Mengantuk',
+sentEnergy:'menghantar tenaga!',wavesAll:'melambai kepada semua',bowsResp:'menunduk dengan hormat',
+syncActivated:'Sinkron kumpulan diaktifkan! Semua bernafas bersama...',energyFull:'Tenaga kumpulan di 100%! Semua merasai resonans!',
+appeared:'muncul',joined:'menyertai meditasi',left:'meninggalkan meditasi',
+setMoodTo:'Anda menetapkan mood kepada',isFeeling:'berasa',
+sceneNames:['Taman Zen','Bunga Sakura','Cahaya Bulan Lautan','Hutan Ajaib','Nebula Kosmik','Matahari Terbit Emas'],
+trackNames:['Hujan Lembut','Ombak Laut','Mangkuk Nyanyian','Cengkerik Malam','Burung Hutan','Aliran Sungai','Loceng Angin','Unggun Api'],
+fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Mod ujian',fbStep4:'Project Settings → Tambah Web App → Salin konfigurasi',fbStep5:'Tampal objek konfigurasi di bawah',
+supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F64F} Buat Derma',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.'},
+'zh-TW':{appTitle:'禪意花園',appSub:'創造你的靈魂，尋找內心的平靜。',startMed:'開始冥想',designChar:'選擇你的靈魂',pickCharDesc:'為你的冥想旅程選擇一個夥伴',
+charNames:['櫻','海','月','菩提','星'],
+cancel:'取消',saveAndContinue:'繼續',choosePath:'選擇你的道路',
+soloMed:'獨自冥想',soloDesc:'在你選擇的世界中獨自旅行。',groupMed:'團體冥想',groupDesc:'一起冥想，傳遞能量，分享心情，聊天互動。',
+chooseWorld:'選擇你的世界',soloSceneDesc:'為你的獨自旅程選擇一個世界',groupSceneDesc:'為團體冥想選擇一個世界',enterWorld:'進入世界',
+groupEnergy:'團體能量',sendEnergy:'傳遞能量',wave:'揮手',bow:'鞠躬',groupSync:'團體同步',
+nickPlaceholder:'你的暱稱',pressPlay:'按下播放開始',selectSound:'選擇音樂',sendBtn:'發送',msgPlaceholder:'發送訊息...',hideControls:'隱藏控制',showControls:'顯示控制',
+qNamaste:'合十',qPeaceful:'平靜',qThanks:'感謝',qBeautiful:'美好',qBreathe:'呼吸',qLove:'愛',
+qNamasteMsg:'合十禮 \u{1F64F}',qPeacefulMsg:'感覺很平靜 ✨',qThanksMsg:'謝謝 ❤️',qBeautifulMsg:'美好的能量 \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'愛與光 \u{1F49C}',
+breatheIn:'吸氣...',hold:'屏息...',breatheOut:'呼氣...',rest:'放鬆...',paused:'已暫停',
+duration:'時長',sessions:'次數',energy:'能量',reactions:'互動',
+home:'首頁',medAgain:'再次冥想',completeTitle:'合十禮',completeDesc:'每一次冥想都讓你的靈魂更加強大。做得好。',
+min5:'5分鐘',min10:'10分鐘',min15:'15分鐘',min30:'30分鐘',nonStop:'不間斷',
+spiritsMed:'個靈魂一起冥想中',spiritMed:'個靈魂冥想中',connecting:'連接中...',
+connectedLive:'已連接到即時團體冥想！',welcomeGroup:'歡迎來到團體冥想！',
+groupSetupTitle:'團體冥想設定',groupSetupDesc:'要與真人一起冥想，請連接免費的Firebase專案。',
+skipSim:'跳過（模擬）',connect:'連接',configNeedURL:'設定必須包含 databaseURL',configInvalid:'設定格式無效。請貼上完整的設定物件。',
+moodPeaceful:'平靜',moodGrateful:'感恩',moodJoyful:'快樂',moodFocused:'專注',moodLoving:'慈愛',moodSleepy:'困倦',
+sentEnergy:'傳遞了能量！',wavesAll:'向大家揮手',bowsResp:'恭敬地鞠躬',
+syncActivated:'團體同步已啟動！大家一起呼吸...',energyFull:'團體能量已滿！所有人感受到共鳴！',
+appeared:'出現了',joined:'加入了冥想',left:'離開了冥想',
+setMoodTo:'你的心情設為',isFeeling:'感到',
+sceneNames:['禪意花園','櫻花','海上月光','魔法森林','星際星雲','金色日出'],
+trackNames:['細雨','海浪','頌缽','夜蟋蟀','林間鳥鳴','溪流','風鈴','營火'],
+fbStep1:'前往',fbStep2:'建立新專案（免費 Spark 方案）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'測試模式',fbStep4:'Project Settings → 新增 Web 應用程式 → 複製設定',fbStep5:'將設定物件貼到下方',
+supportUs:'請我們喝杯茶 \u{1F375}',donateTitle:'幫助禪意花園保持免費',donateDesc:'禪意花園對所有人免費開放。如果這片空間為你帶來平靜，一份小小的捐贈能幫助我們繼續為全世界的冥想者守護這座花園。',donateBtn:'\u{1F64F} 捐贈支持',donateNote:'100% 用於維持禪意花園營運。透過 Stripe 安全付款。'},
+es:{appTitle:'Jardín Zen',appSub:'Crea tu espíritu. Encuentra tu paz.',startMed:'Comenzar Meditación',designChar:'Elige Tu Espíritu',pickCharDesc:'Elige un compañero para tu viaje de meditación',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Elige Tu Camino',
+soloMed:'Meditación Individual',soloDesc:'Un viaje personal en el mundo que elijas.',groupMed:'Meditación Grupal',groupDesc:'Mediten juntos. Envía energía, comparte estados de ánimo, chatea y reacciona.',
+chooseWorld:'Elige Tu Mundo',soloSceneDesc:'Elige un mundo para tu viaje individual',groupSceneDesc:'Elige un mundo para tu meditación grupal',enterWorld:'Entrar al Mundo',
+groupEnergy:'Energía Grupal',sendEnergy:'Enviar Energía',wave:'Saludar',bow:'Reverencia',groupSync:'Sincronía Grupal',
+nickPlaceholder:'Tu apodo',pressPlay:'Presiona play para comenzar',selectSound:'Selecciona un sonido',sendBtn:'Enviar',msgPlaceholder:'Enviar un mensaje...',hideControls:'Ocultar Controles',showControls:'Mostrar Controles',
+qNamaste:'Namasté',qPeaceful:'Paz',qThanks:'Gracias',qBeautiful:'Hermoso',qBreathe:'Respira',qLove:'Amor',
+qNamasteMsg:'Namasté \u{1F64F}',qPeacefulMsg:'Sintiendo paz ✨',qThanksMsg:'Gracias ❤️',qBeautifulMsg:'Energía hermosa \u{1F31F}',qBreatheMsg:'Respiraciones profundas \u{1F32C}️',qLoveMsg:'Amor y luz \u{1F49C}',
+breatheIn:'Inhala...',hold:'Sostén...',breatheOut:'Exhala...',rest:'Descansa...',paused:'Pausado',
+duration:'Duración',sessions:'Sesiones',energy:'Energía',reactions:'Reacciones',
+home:'Inicio',medAgain:'Meditar de Nuevo',completeTitle:'Namasté',completeDesc:'Tu espíritu se fortalece con cada sesión. Bien hecho.',
+min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Sin parar',
+spiritsMed:'espíritus meditando juntos',spiritMed:'espíritu meditando juntos',connecting:'Conectando...',
+connectedLive:'¡Conectado a meditación grupal en vivo!',welcomeGroup:'¡Bienvenido a la meditación grupal!',
+groupSetupTitle:'Configuración de Meditación Grupal',groupSetupDesc:'Para meditar con personas reales, conecta un proyecto Firebase gratuito.',
+skipSim:'Omitir (Simulado)',connect:'Conectar',configNeedURL:'La configuración debe incluir databaseURL',configInvalid:'Formato de configuración inválido. Pega el objeto de configuración completo.',
+moodPeaceful:'En paz',moodGrateful:'Agradecido',moodJoyful:'Alegre',moodFocused:'Enfocado',moodLoving:'Amoroso',moodSleepy:'Soñoliento',
+sentEnergy:'¡envió energía!',wavesAll:'saluda a todos',bowsResp:'hace una reverencia respetuosa',
+syncActivated:'¡Sincronía grupal activada! Todos respiran juntos...',energyFull:'¡La energía grupal está al 100%! ¡Todos sienten la resonancia!',
+appeared:'apareció',joined:'se unió a la meditación',left:'dejó la meditación',
+setMoodTo:'Estableciste tu estado de ánimo a',isFeeling:'se siente',
+sceneNames:['Jardín Zen','Flor de Cerezo','Luz de Luna Oceánica','Bosque Encantado','Nebulosa Cósmica','Amanecer Dorado'],
+trackNames:['Lluvia Suave','Olas del Mar','Cuenco Tibetano','Grillos Nocturnos','Aves del Bosque','Arroyo','Campanas de Viento','Fogata'],
+fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de prueba',fbStep4:'Project Settings → Agregar Web App → Copiar la configuración',fbStep5:'Pega el objeto de configuración abajo',
+supportUs:'Invítanos un Té \u{1F375}',donateTitle:'Ayuda a Mantener Jardín Zen Gratis',donateDesc:'Jardín Zen es gratis para todos. Si este espacio te brinda paz, una pequeña donación nos ayuda a mantener el jardín creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F64F} Hacer una Donación',donateNote:'100% se destina a mantener Jardín Zen. Pago seguro vía Stripe.'},
+pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espírito. Encontre a sua paz.',startMed:'Iniciar Meditação',designChar:'Escolha o Seu Espírito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditação',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Escolha o Seu Caminho',
+soloMed:'Meditação Individual',soloDesc:'Uma jornada pessoal no mundo que escolher.',groupMed:'Meditação em Grupo',groupDesc:'Meditem juntos. Envie energia, partilhe sentimentos, converse e reaja.',
+chooseWorld:'Escolha o Seu Mundo',soloSceneDesc:'Escolha um mundo para a sua jornada individual',groupSceneDesc:'Escolha um mundo para a meditação em grupo',enterWorld:'Entrar no Mundo',
+groupEnergy:'Energia do Grupo',sendEnergy:'Enviar Energia',wave:'Acenar',bow:'Reverência',groupSync:'Sincronia do Grupo',
+nickPlaceholder:'O seu apelido',pressPlay:'Prima play para começar',selectSound:'Selecione um som',sendBtn:'Enviar',msgPlaceholder:'Enviar uma mensagem...',hideControls:'Ocultar Controlos',showControls:'Mostrar Controlos',
+qNamaste:'Namasté',qPeaceful:'Paz',qThanks:'Obrigado',qBeautiful:'Bonito',qBreathe:'Respire',qLove:'Amor',
+qNamasteMsg:'Namasté \u{1F64F}',qPeacefulMsg:'Sentindo paz ✨',qThanksMsg:'Obrigado ❤️',qBeautifulMsg:'Energia bonita \u{1F31F}',qBreatheMsg:'Respirações profundas \u{1F32C}️',qLoveMsg:'Amor e luz \u{1F49C}',
+breatheIn:'Inspire...',hold:'Segure...',breatheOut:'Expire...',rest:'Descanse...',paused:'Pausado',
+duration:'Duração',sessions:'Sessões',energy:'Energia',reactions:'Reações',
+home:'Início',medAgain:'Meditar Novamente',completeTitle:'Namasté',completeDesc:'O seu espírito fortalece-se a cada sessão. Muito bem.',
+min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Sem parar',
+spiritsMed:'espíritos meditando juntos',spiritMed:'espírito meditando juntos',connecting:'A conectar...',
+connectedLive:'Conectado à meditação em grupo ao vivo!',welcomeGroup:'Bem-vindo à meditação em grupo!',
+groupSetupTitle:'Configuração de Meditação em Grupo',groupSetupDesc:'Para meditar com pessoas reais, conecte um projeto Firebase gratuito.',
+skipSim:'Pular (Simulado)',connect:'Conectar',configNeedURL:'A configuração deve incluir databaseURL',configInvalid:'Formato de configuração inválido. Cole o objeto de configuração completo.',
+moodPeaceful:'Em paz',moodGrateful:'Grato',moodJoyful:'Alegre',moodFocused:'Focado',moodLoving:'Amoroso',moodSleepy:'Sonolento',
+sentEnergy:'enviou energia!',wavesAll:'acena para todos',bowsResp:'faz uma reverência respeitosa',
+syncActivated:'Sincronia do grupo ativada! Todos respiram juntos...',energyFull:'A energia do grupo está a 100%! Todos sentem a ressonância!',
+appeared:'apareceu',joined:'juntou-se à meditação',left:'saiu da meditação',
+setMoodTo:'Definiu o seu estado de espírito para',isFeeling:'está sentindo',
+sceneNames:['Jardim Zen','Flor de Cerejeira','Luar Oceânico','Floresta Encantada','Nebulosa Cósmica','Nascer do Sol Dourado'],
+trackNames:['Chuva Suave','Ondas do Mar','Tigela Tibetana','Grilos Noturnos','Pássaros da Floresta','Riacho','Sinos de Vento','Fogueira'],
+fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de teste',fbStep4:'Project Settings → Adicionar Web App → Copiar a configuração',fbStep5:'Cole o objeto de configuração abaixo',
+supportUs:'Ofereça-nos um Chá \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen é gratuito para todos. Se este espaço lhe traz paz, uma pequena doação ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F64F} Fazer uma Doação',donateNote:'100% é destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
+hi:{appTitle:'ज़ेन गार्डन',appSub:'अपनी आत्मा बनाएँ। अपनी शांति पाएँ।',startMed:'ध्यान शुरू करें',designChar:'अपनी आत्मा चुनें',pickCharDesc:'अपनी ध्यान यात्रा के लिए एक साथी चुनें',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'रद्द करें',saveAndContinue:'जारी रखें',choosePath:'अपना मार्ग चुनें',
+soloMed:'एकल ध्यान',soloDesc:'अपनी चुनी हुई दुनिया में एक व्यक्तिगत यात्रा।',groupMed:'सामूहिक ध्यान',groupDesc:'एक साथ ध्यान करें। ऊर्जा भेजें, मनोदशा साझा करें, चैट करें और प्रतिक्रिया दें।',
+chooseWorld:'अपनी दुनिया चुनें',soloSceneDesc:'अपनी एकल यात्रा के लिए एक दुनिया चुनें',groupSceneDesc:'अपने सामूहिक ध्यान के लिए एक दुनिया चुनें',enterWorld:'दुनिया में प्रवेश करें',
+groupEnergy:'सामूहिक ऊर्जा',sendEnergy:'ऊर्जा भेजें',wave:'हाथ हिलाएँ',bow:'नमन',groupSync:'सामूहिक तालमेल',
+nickPlaceholder:'आपका उपनाम',pressPlay:'शुरू करने के लिए प्ले दबाएँ',selectSound:'एक ध्वनि चुनें',sendBtn:'भेजें',msgPlaceholder:'संदेश भेजें...',hideControls:'नियंत्रण छुपाएँ',showControls:'नियंत्रण दिखाएँ',
+qNamaste:'नमस्ते',qPeaceful:'शांत',qThanks:'धन्यवाद',qBeautiful:'सुंदर',qBreathe:'साँस',qLove:'प्रेम',
+qNamasteMsg:'नमस्ते \u{1F64F}',qPeacefulMsg:'शांति अनुभव कर रहे हैं ✨',qThanksMsg:'धन्यवाद ❤️',qBeautifulMsg:'सुंदर ऊर्जा \u{1F31F}',qBreatheMsg:'गहरी साँसें \u{1F32C}️',qLoveMsg:'प्रेम और प्रकाश \u{1F49C}',
+breatheIn:'साँस लें...',hold:'रोकें...',breatheOut:'साँस छोड़ें...',rest:'विश्राम...',paused:'रुका हुआ',
+duration:'अवधि',sessions:'सत्र',energy:'ऊर्जा',reactions:'प्रतिक्रियाएँ',
+home:'होम',medAgain:'फिर से ध्यान करें',completeTitle:'नमस्ते',completeDesc:'हर सत्र के साथ आपकी आत्मा और मज़बूत होती है। शाबाश।',
+min5:'5 मिनट',min10:'10 मिनट',min15:'15 मिनट',min30:'30 मिनट',nonStop:'लगातार',
+spiritsMed:'आत्माएँ एक साथ ध्यान कर रही हैं',spiritMed:'आत्मा ध्यान कर रही है',connecting:'जुड़ रहा है...',
+connectedLive:'लाइव सामूहिक ध्यान से जुड़ गए!',welcomeGroup:'सामूहिक ध्यान में स्वागत है!',
+groupSetupTitle:'सामूहिक ध्यान सेटअप',groupSetupDesc:'असली लोगों के साथ ध्यान करने के लिए, एक मुफ़्त Firebase प्रोजेक्ट कनेक्ट करें।',
+skipSim:'छोड़ें (सिम्युलेटेड)',connect:'कनेक्ट करें',configNeedURL:'कॉन्फ़िग में databaseURL होना चाहिए',configInvalid:'अमान्य कॉन्फ़िग प्रारूप। पूरा कॉन्फ़िग ऑब्जेक्ट पेस्ट करें।',
+moodPeaceful:'शांत',moodGrateful:'कृतज्ञ',moodJoyful:'प्रसन्न',moodFocused:'केंद्रित',moodLoving:'प्रेमपूर्ण',moodSleepy:'नींदासा',
+sentEnergy:'ऊर्जा भेजी!',wavesAll:'सभी को हाथ हिलाते हैं',bowsResp:'सम्मान से नमन करते हैं',
+syncActivated:'सामूहिक तालमेल सक्रिय! सभी एक साथ साँस लेते हैं...',energyFull:'सामूहिक ऊर्जा 100% पर है! सभी अनुनाद महसूस करते हैं!',
+appeared:'प्रकट हुए',joined:'ध्यान में शामिल हुए',left:'ध्यान से चले गए',
+setMoodTo:'आपने अपनी मनोदशा बदली',isFeeling:'महसूस कर रहे हैं',
+sceneNames:['ज़ेन गार्डन','चेरी ब्लॉसम','समुद्री चाँदनी','जादुई वन','ब्रह्मांडीय नीहारिका','सुनहरी सुबह'],
+trackNames:['हल्की बारिश','समुद्री लहरें','गायन कटोरा','रात के झींगुर','वन पक्षी','नदी धारा','पवन घंटियाँ','अलाव'],
+fbStep1:'जाएँ',fbStep2:'एक नया प्रोजेक्ट बनाएँ (मुफ़्त Spark प्लान)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'टेस्ट मोड',fbStep4:'Project Settings → Web App जोड़ें → कॉन्फ़िग कॉपी करें',fbStep5:'नीचे कॉन्फ़िग ऑब्जेक्ट पेस्ट करें',
+supportUs:'हमें एक चाय पिलाएँ \u{1F375}',donateTitle:'ज़ेन गार्डन को मुफ़्त रखने में मदद करें',donateDesc:'ज़ेन गार्डन सभी के लिए मुफ़्त है। अगर यह स्थान आपको शांति देता है, तो एक छोटा सा दान हमें दुनिया भर के ध्यानियों के लिए इस बगीचे को बनाए रखने में मदद करता है।',donateBtn:'\u{1F64F} दान करें',donateNote:'100% ज़ेन गार्डन के संचालन में जाता है। Stripe के माध्यम से सुरक्षित भुगतान।'},
+ja:{appTitle:'禅ガーデン',appSub:'あなたの魂を創り、心の平和を見つけましょう。',startMed:'瞑想を始める',designChar:'スピリットを選ぶ',pickCharDesc:'瞑想の旅のパートナーを選びましょう',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'キャンセル',saveAndContinue:'続ける',choosePath:'道を選ぶ',
+soloMed:'ソロ瞑想',soloDesc:'選んだ世界での個人的な旅。',groupMed:'グループ瞑想',groupDesc:'一緒に瞑想しましょう。エネルギーを送り、気分を共有し、チャットやリアクションを。',
+chooseWorld:'世界を選ぶ',soloSceneDesc:'ソロの旅のための世界を選びましょう',groupSceneDesc:'グループ瞑想のための世界を選びましょう',enterWorld:'世界に入る',
+groupEnergy:'グループエネルギー',sendEnergy:'エネルギーを送る',wave:'手を振る',bow:'お辞儀',groupSync:'グループシンクロ',
+nickPlaceholder:'ニックネーム',pressPlay:'再生を押して始めましょう',selectSound:'サウンドを選ぶ',sendBtn:'送信',msgPlaceholder:'メッセージを送る...',hideControls:'コントロールを隠す',showControls:'コントロールを表示',
+qNamaste:'ナマステ',qPeaceful:'穏やか',qThanks:'感謝',qBeautiful:'美しい',qBreathe:'呼吸',qLove:'愛',
+qNamasteMsg:'ナマステ \u{1F64F}',qPeacefulMsg:'穏やかな気持ち ✨',qThanksMsg:'ありがとう ❤️',qBeautifulMsg:'美しいエネルギー \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'愛と光 \u{1F49C}',
+breatheIn:'吸って...',hold:'止めて...',breatheOut:'吐いて...',rest:'休んで...',paused:'一時停止',
+duration:'時間',sessions:'セッション',energy:'エネルギー',reactions:'リアクション',
+home:'ホーム',medAgain:'もう一度瞑想',completeTitle:'ナマステ',completeDesc:'セッションを重ねるごとに、あなたの魂は強くなります。よくできました。',
+min5:'5分',min10:'10分',min15:'15分',min30:'30分',nonStop:'ノンストップ',
+spiritsMed:'人が一緒に瞑想中',spiritMed:'人が瞑想中',connecting:'接続中...',
+connectedLive:'ライブグループ瞑想に接続しました！',welcomeGroup:'グループ瞑想へようこそ！',
+groupSetupTitle:'グループ瞑想の設定',groupSetupDesc:'本物の人々と瞑想するには、無料のFirebaseプロジェクトを接続してください。',
+skipSim:'スキップ（シミュレーション）',connect:'接続',configNeedURL:'設定にdatabaseURLが必要です',configInvalid:'設定形式が無効です。完全な設定オブジェクトを貼り付けてください。',
+moodPeaceful:'穏やか',moodGrateful:'感謝',moodJoyful:'喜び',moodFocused:'集中',moodLoving:'愛情',moodSleepy:'眠い',
+sentEnergy:'エネルギーを送りました！',wavesAll:'みんなに手を振ります',bowsResp:'丁寧にお辞儀をします',
+syncActivated:'グループシンクロ発動！みんなで一緒に呼吸します...',energyFull:'グループエネルギーが100%に！全員が共鳴を感じています！',
+appeared:'現れました',joined:'瞑想に参加しました',left:'瞑想から退出しました',
+setMoodTo:'気分を設定しました',isFeeling:'の気分',
+sceneNames:['禅ガーデン','桜','海の月光','魔法の森','宇宙星雲','黄金の日の出'],
+trackNames:['やさしい雨','波の音','シンギングボウル','夜の虫','森の鳥','せせらぎ','風鈴','焚き火'],
+fbStep1:'アクセス',fbStep2:'新しいプロジェクトを作成（無料Sparkプラン）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'テストモード',fbStep4:'Project Settings → Webアプリを追加 → 設定をコピー',fbStep5:'以下に設定オブジェクトを貼り付け',
+supportUs:'お茶をおごってください \u{1F375}',donateTitle:'禅ガーデンを無料で維持するために',donateDesc:'禅ガーデンはすべての人に無料です。この空間があなたに平和をもたらすなら、小さな寄付が世界中の瞑想者のためにこの庭園を維持する助けになります。',donateBtn:'\u{1F64F} 寄付する',donateNote:'100%が禅ガーデンの運営に使われます。Stripeによる安全な決済。'},
+ko:{appTitle:'젠 가든',appSub:'당신의 영혼을 만들고, 평화를 찾으세요.',startMed:'명상 시작',designChar:'영혼 선택하기',pickCharDesc:'명상 여행을 위한 동반자를 선택하세요',
+charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
+cancel:'취소',saveAndContinue:'계속',choosePath:'길을 선택하세요',
+soloMed:'혼자 명상',soloDesc:'선택한 세계에서의 개인적인 여행.',groupMed:'그룹 명상',groupDesc:'함께 명상하세요. 에너지를 보내고, 기분을 공유하고, 채팅하고 반응하세요.',
+chooseWorld:'세계를 선택하세요',soloSceneDesc:'혼자 여행할 세계를 선택하세요',groupSceneDesc:'그룹 명상을 위한 세계를 선택하세요',enterWorld:'세계에 입장',
+groupEnergy:'그룹 에너지',sendEnergy:'에너지 보내기',wave:'손 흔들기',bow:'인사',groupSync:'그룹 싱크',
+nickPlaceholder:'닉네임',pressPlay:'재생을 눌러 시작하세요',selectSound:'소리를 선택하세요',sendBtn:'보내기',msgPlaceholder:'메시지 보내기...',hideControls:'컨트롤 숨기기',showControls:'컨트롤 보기',
+qNamaste:'나마스테',qPeaceful:'평화',qThanks:'감사',qBeautiful:'아름다워',qBreathe:'호흡',qLove:'사랑',
+qNamasteMsg:'나마스테 \u{1F64F}',qPeacefulMsg:'평화로움을 느껴요 ✨',qThanksMsg:'감사합니다 ❤️',qBeautifulMsg:'아름다운 에너지 \u{1F31F}',qBreatheMsg:'깊은 호흡 \u{1F32C}️',qLoveMsg:'사랑과 빛 \u{1F49C}',
+breatheIn:'들이쉬세요...',hold:'멈추세요...',breatheOut:'내쉬세요...',rest:'쉬세요...',paused:'일시정지',
+duration:'시간',sessions:'세션',energy:'에너지',reactions:'반응',
+home:'홈',medAgain:'다시 명상하기',completeTitle:'나마스테',completeDesc:'매 세션마다 당신의 영혼은 더 강해집니다. 잘하셨습니다.',
+min5:'5분',min10:'10분',min15:'15분',min30:'30분',nonStop:'논스톱',
+spiritsMed:'명이 함께 명상 중',spiritMed:'명이 명상 중',connecting:'연결 중...',
+connectedLive:'실시간 그룹 명상에 연결되었습니다!',welcomeGroup:'그룹 명상에 오신 것을 환영합니다!',
+groupSetupTitle:'그룹 명상 설정',groupSetupDesc:'실제 사람들과 명상하려면 무료 Firebase 프로젝트를 연결하세요.',
+skipSim:'건너뛰기 (시뮬레이션)',connect:'연결',configNeedURL:'설정에 databaseURL이 포함되어야 합니다',configInvalid:'잘못된 설정 형식입니다. 전체 설정 객체를 붙여넣으세요.',
+moodPeaceful:'평화로움',moodGrateful:'감사',moodJoyful:'기쁨',moodFocused:'집중',moodLoving:'사랑',moodSleepy:'졸림',
+sentEnergy:'에너지를 보냈습니다!',wavesAll:'모두에게 손을 흔듭니다',bowsResp:'정중하게 인사합니다',
+syncActivated:'그룹 싱크 활성화! 모두 함께 호흡합니다...',energyFull:'그룹 에너지가 100%입니다! 모두 공명을 느낍니다!',
+appeared:'나타났습니다',joined:'명상에 참여했습니다',left:'명상을 떠났습니다',
+setMoodTo:'기분을 설정했습니다',isFeeling:'기분',
+sceneNames:['젠 가든','벚꽃','바다 달빛','마법의 숲','우주 성운','황금빛 일출'],
+trackNames:['잔잔한 비','파도 소리','싱잉 볼','밤 귀뚜라미','숲속 새','시냇물','풍경','모닥불'],
+fbStep1:'이동',fbStep2:'새 프로젝트 만들기 (무료 Spark 플랜)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'테스트 모드',fbStep4:'Project Settings → 웹 앱 추가 → 설정 복사',fbStep5:'아래에 설정 객체를 붙여넣으세요',
+supportUs:'차 한 잔 사주세요 \u{1F375}',donateTitle:'젠 가든을 무료로 유지하도록 도와주세요',donateDesc:'젠 가든은 모두에게 무료입니다. 이 공간이 당신에게 평화를 준다면, 작은 기부가 전 세계 명상가들을 위해 이 정원을 유지하는 데 도움이 됩니다.',donateBtn:'\u{1F64F} 기부하기',donateNote:'100%가 젠 가든 운영에 사용됩니다. Stripe를 통한 안전한 결제.'}
+};
+function t(k){return I18N[lang][k]||I18N.en[k]||k;}
+function getMoods(){return[t('moodPeaceful'),t('moodGrateful'),t('moodJoyful'),t('moodFocused'),t('moodLoving'),t('moodSleepy')];}
+
+function setLang(l){
+  lang=l;try{localStorage.setItem('zenLang',l);}catch(e){}
+  document.querySelectorAll('.lang-btn').forEach(b=>{b.classList.toggle('sel',b.dataset.lang===l);});
+  applyLang();
+}
+
+function applyLang(){
+  const s=id=>document.getElementById(id);
+  if(s('i18n-title'))s('i18n-title').textContent=t('appTitle');
+  if(s('i18n-sub'))s('i18n-sub').textContent=t('appSub');
+  if(s('i18n-startMed'))s('i18n-startMed').textContent=t('startMed');
+  if(s('i18n-designChar'))s('i18n-designChar').textContent=t('designChar');
+  if(s('i18n-pickCharDesc'))s('i18n-pickCharDesc').textContent=t('pickCharDesc');
+  if(s('i18n-cancel'))s('i18n-cancel').textContent=t('cancel');
+  if(s('i18n-save'))s('i18n-save').textContent=t('saveAndContinue');
+  buildCharGrid();
+  if(s('i18n-choosePath'))s('i18n-choosePath').textContent=t('choosePath');
+  if(s('i18n-soloMed'))s('i18n-soloMed').textContent=t('soloMed');
+  if(s('i18n-soloDesc'))s('i18n-soloDesc').textContent=t('soloDesc');
+  if(s('i18n-groupMed'))s('i18n-groupMed').textContent=t('groupMed');
+  if(s('i18n-groupDesc'))s('i18n-groupDesc').textContent=t('groupDesc');
+  if(s('i18n-chooseWorld'))s('i18n-chooseWorld').textContent=t('chooseWorld');
+  if(s('i18n-enterWorld'))s('i18n-enterWorld').textContent=t('enterWorld');
+  if(s('i18n-groupEnergy'))s('i18n-groupEnergy').textContent=t('groupEnergy');
+  if(s('i18n-sendEnergy'))s('i18n-sendEnergy').textContent=t('sendEnergy');
+  if(s('i18n-wave'))s('i18n-wave').textContent=t('wave');
+  if(s('i18n-bow'))s('i18n-bow').textContent=t('bow');
+  if(s('i18n-groupSync'))s('i18n-groupSync').textContent=t('groupSync');
+  if(s('breathLbl')&&!isPlaying)s('breathLbl').textContent=t('pressPlay');
+  rebuildMusicList();
+  if(s('nickInput'))s('nickInput').placeholder=t('nickPlaceholder');
+  if(s('panelToggle')){const w=s('medWrap');const h=w&&w.classList.contains('hidden');s('panelToggle').innerHTML=h?'&#x25B2; '+t('showControls'):'&#x25BC; '+t('hideControls');}
+  if(s('chatInput'))s('chatInput').placeholder=t('msgPlaceholder');
+  if(s('i18n-sendBtn'))s('i18n-sendBtn').textContent=t('sendBtn');
+  if(s('i18n-completeTitle'))s('i18n-completeTitle').textContent=t('completeTitle');
+  if(s('i18n-completeDesc'))s('i18n-completeDesc').textContent=t('completeDesc');
+  if(s('i18n-statDur'))s('i18n-statDur').textContent=t('duration');
+  if(s('i18n-statSess'))s('i18n-statSess').textContent=t('sessions');
+  if(s('i18n-statEnergy'))s('i18n-statEnergy').textContent=t('energy');
+  if(s('i18n-statReacts'))s('i18n-statReacts').textContent=t('reactions');
+  if(s('i18n-home'))s('i18n-home').textContent=t('home');
+  if(s('i18n-medAgain'))s('i18n-medAgain').textContent=t('medAgain');
+  if(s('i18n-fbTitle'))s('i18n-fbTitle').textContent=t('groupSetupTitle');
+  if(s('i18n-fbDesc'))s('i18n-fbDesc').textContent=t('groupSetupDesc');
+  if(s('i18n-skipSim'))s('i18n-skipSim').textContent=t('skipSim');
+  if(s('i18n-connect'))s('i18n-connect').textContent=t('connect');
+  if(s('i18n-fbSteps')){s('i18n-fbSteps').innerHTML=
+    '<b style="color:var(--text)">1.</b> '+t('fbStep1')+' <b style="color:var(--accent)">console.firebase.google.com</b><br>'+
+    '<b style="color:var(--text)">2.</b> '+t('fbStep2')+'<br>'+
+    '<b style="color:var(--text)">3.</b> '+t('fbStep3t')+' <b style="color:var(--accent2)">'+t('fbStep3b')+'</b><br>'+
+    '<b style="color:var(--text)">4.</b> '+t('fbStep4')+'<br>'+
+    '<b style="color:var(--text)">5.</b> '+t('fbStep5');}
+  if(s('i18n-supportUs'))s('i18n-supportUs').textContent=t('supportUs');
+  if(s('i18n-supportUs2'))s('i18n-supportUs2').textContent=t('supportUs');
+  if(s('i18n-donateTitle'))s('i18n-donateTitle').textContent=t('donateTitle');
+  if(s('i18n-donateDesc'))s('i18n-donateDesc').textContent=t('donateDesc');
+  if(s('i18n-donateBtn'))s('i18n-donateBtn').innerHTML=t('donateBtn');
+  if(s('i18n-donateNote'))s('i18n-donateNote').textContent=t('donateNote');
+  document.querySelectorAll('.mood-btn').forEach((b,i)=>{b.title=getMoods()[i];});
+  rebuildDurPicker();
+  rebuildQuickBtns();
+  rebuildSceneGrid();
+  rebuildMusicList();
+  document.title=t('appTitle');
+}
+
+function rebuildDurPicker(){
+  const dp=document.getElementById('durPicker');if(!dp)return;
+  dp.innerHTML='';
+  [{d:300,k:'min5'},{d:600,k:'min10'},{d:900,k:'min15'},{d:1800,k:'min30'},{d:0,k:'nonStop'}].forEach(o=>{
+    const b=document.createElement('button');b.className='dur-opt'+(dur===o.d?' sel':'');b.dataset.d=o.d;b.textContent=t(o.k);
+    b.onclick=()=>{dp.querySelectorAll('.dur-opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');dur=o.d;if(dur===0){elapsed=0;}else{rem=dur;}updTimer();};
+    dp.appendChild(b);
+  });
+}
+
+function rebuildQuickBtns(){
+  const qr=document.getElementById('quickRow');if(!qr)return;
+  qr.innerHTML='';
+  [{k:'qNamaste',m:'qNamasteMsg'},{k:'qPeaceful',m:'qPeacefulMsg'},{k:'qThanks',m:'qThanksMsg'},{k:'qBeautiful',m:'qBeautifulMsg'},{k:'qBreathe',m:'qBreatheMsg'},{k:'qLove',m:'qLoveMsg'}].forEach(q=>{
+    const b=document.createElement('button');b.className='quick-btn';b.textContent=t(q.k);
+    b.onclick=()=>quickMsg(t(q.m));
+    qr.appendChild(b);
+  });
+}
+
+function rebuildSceneGrid(){
+  const grid=document.getElementById('sceneGrid');if(!grid)return;
+  grid.innerHTML='';
+  const names=t('sceneNames');
+  SCENES.forEach((s,i)=>{
+    const d=document.createElement('div');d.className='scene-card'+(i===cfg.scene?' sel':'');
+    d.style.background=s.grad;
+    d.innerHTML='<img src="'+s.img+'" alt="'+names[i]+'" loading="lazy" onerror="this.style.display=\'none\'"/><span>'+s.icon+' '+names[i]+'</span>';
+    d.onclick=()=>{grid.querySelectorAll('.scene-card').forEach(c=>c.classList.remove('sel'));d.classList.add('sel');cfg.scene=i;try{localStorage.setItem('zenCfg',JSON.stringify(cfg));}catch(e){}};
+    grid.appendChild(d);
+  });
+}
+
+function rebuildMusicList(){
+  const sel=document.getElementById('musicSelect');if(!sel)return;
+  const names=t('trackNames');
+  sel.innerHTML='<option value="-1">'+t('selectSound')+'</option>';
+  TRACKS.forEach((tr,i)=>{
+    const o=document.createElement('option');o.value=i;o.textContent=tr.icon+' '+names[i];
+    if(i===curTrack)o.selected=true;
+    sel.appendChild(o);
+  });
+  if(curTrack>=0)sel.selectedIndex=curTrack+1;
+}
+
+const BODIES=['Slim','Average','Strong'],HEADS=['Round','Oval','Square'];
+const SKINS=['#f5d0a9','#e8b88a','#c68e6a','#a0674b','#6b3f2a','#f9e4c8','#d4a07a','#8b5e3c'];
+const OUTFITS=['#7c6ef0','#56c4b8','#f0a06e','#f06e8a','#4ecdc4','#e8e8e8','#2d2d3d','#b06ef0'];
+const HAIRS=['None','Short','Long','Ponytail','Mohawk'];
+const HAIRCS=['#1a1a2e','#4a3728','#8b6914','#c0392b','#e8e8e8','#2c3e50','#d4a76a','#7c6ef0'];
+const AURAS=[{n:'Purple',c:'#7c6ef0'},{n:'Teal',c:'#56c4b8'},{n:'Gold',c:'#f0c06e'},{n:'Rose',c:'#f06e8a'},{n:'Blue',c:'#6eaef0'},{n:'Green',c:'#6ef0a0'},{n:'None',c:''}];
+const MOODS=['Peaceful','Grateful','Joyful','Focused','Loving','Sleepy'];
+const MOOD_EMOJI=['\u{1F60C}','\u{1F64F}','\u{1F60A}','\u{1F9D8}','\u{1F49C}','\u{1F634}'];
+const SND='https://moodist.mvze.net/sounds/';
+const TRACKS=[
+  {name:'Gentle Rain',icon:'\u{1F327}️',src:SND+'rain/light-rain.mp3'},
+  {name:'Ocean Waves',icon:'\u{1F30A}',src:SND+'nature/waves.mp3'},
+  {name:'Singing Bowl',icon:'\u{1FA87}',src:SND+'things/singing-bowl.mp3'},
+  {name:'Night Crickets',icon:'\u{1F303}',src:SND+'animals/crickets.mp3'},
+  {name:'Forest Birds',icon:'\u{1F333}',src:SND+'animals/birds.mp3'},
+  {name:'River Stream',icon:'⛰️',src:SND+'nature/river.mp3'},
+  {name:'Wind Chimes',icon:'\u{1F514}',src:SND+'things/wind-chimes.mp3'},
+  {name:'Campfire',icon:'\u{1F525}',src:SND+'nature/campfire.mp3'}
+];
+const BOT_NAMES=['Luna','Kai','Zen','Mochi','Sky','River','Sage'];
+const BOT_MSGS=['Feeling peaceful today','Namaste everyone','Love this energy','So calm right now','Grateful to be here','Deep breaths...','Beautiful session','Sending love to all','This scene is perfect','Thank you for sharing this space'];
+const BOT_REACT_MSGS=['sent you energy back!','feels your energy','bows to you','waves back','is in sync with the group','is feeling grateful','shared a moment of peace'];
+
+const SCENES=[
+  {n:'Zen Garden',icon:'\u{1F3EF}',bg:0x0a0e17,ground:0x0d1420,particle:0x8888cc,light:0xccccff,amb:0x404080,grad:'linear-gradient(135deg,#0d1420,#1a1a2e)',deco:'zen',
+   img:'https://images.unsplash.com/photo-1672758688257-a110c93de407?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1672758688257-a110c93de407?w=1920&h=1080&fit=crop&q=80'},
+  {n:'Cherry Blossom',icon:'\u{1F338}',bg:0x1a0a18,ground:0x1a0f18,particle:0xffaacc,light:0xffccdd,amb:0x604060,grad:'linear-gradient(135deg,#2a1028,#401838)',deco:'sakura',
+   img:'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1522383225653-ed111181a951?w=1920&h=1080&fit=crop&q=80'},
+  {n:'Ocean Moonlight',icon:'\u{1F30A}',bg:0x05101a,ground:0x061018,particle:0x66aadd,light:0xaaccff,amb:0x203050,grad:'linear-gradient(135deg,#05101a,#1a3050)',deco:'ocean',
+   img:'https://images.unsplash.com/photo-1566342088293-38debd381c63?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1566342088293-38debd381c63?w=1920&h=1080&fit=crop&q=80'},
+  {n:'Enchanted Forest',icon:'\u{1F333}',bg:0x0a150a,ground:0x0a120a,particle:0x88ff88,light:0xaaffaa,amb:0x204020,grad:'linear-gradient(135deg,#0a150a,#1a3a1a)',deco:'forest',
+   img:'https://images.unsplash.com/photo-1531563604488-859d53119a79?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1531563604488-859d53119a79?w=1920&h=1080&fit=crop&q=80'},
+  {n:'Cosmic Nebula',icon:'\u{1F30C}',bg:0x0a0520,ground:0x08041a,particle:0xaa88ff,light:0xccaaff,amb:0x302050,grad:'linear-gradient(135deg,#0a0520,#2a1050)',deco:'cosmic',
+   img:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&h=1080&fit=crop&q=80'},
+  {n:'Golden Sunrise',icon:'\u{1F305}',bg:0x1a1008,ground:0x18100a,particle:0xffcc66,light:0xffddaa,amb:0x503820,grad:'linear-gradient(135deg,#1a1008,#3a2010)',deco:'sunrise',
+   img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=250&fit=crop&q=80',
+   bgImg:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1920&h=1080&fit=crop&q=80'}
+];
+
+const CHARACTERS=[
+{name:'Sakura',emoji:'\u{1F338}',grad:'linear-gradient(135deg,#2d1b3d,#4a2060)',body:0,head:1,skin:5,outfit:3,hair:3,hairc:6,aura:3},
+{name:'Kai',emoji:'\u{1F30A}',grad:'linear-gradient(135deg,#0d2137,#1a3a5c)',body:1,head:0,skin:2,outfit:4,hair:1,hairc:5,aura:1},
+{name:'Luna',emoji:'\u{1F319}',grad:'linear-gradient(135deg,#1a1040,#2d1b69)',body:0,head:0,skin:3,outfit:0,hair:2,hairc:7,aura:0},
+{name:'Bodhi',emoji:'\u{1F333}',grad:'linear-gradient(135deg,#0d2a1a,#1a4a2e)',body:2,head:2,skin:4,outfit:1,hair:0,hairc:0,aura:5},
+{name:'Nova',emoji:'\u{2728}',grad:'linear-gradient(135deg,#2a1f0a,#4a3510)',body:1,head:1,skin:0,outfit:2,hair:4,hairc:2,aura:2}
+];
+let cfg={body:0,head:0,skin:0,outfit:0,hair:0,hairc:0,aura:0,name:'Sakura',scene:0,charIdx:0};
+let nickname='';
+function saveNick(v){nickname=v.trim();try{localStorage.setItem('zenNick',nickname);}catch(e){}}
+function getDisplayName(){return nickname||cfg.name||'Spirit';}
+let sessCount=0,medMode='solo';
+let isPlaying=false,dur=300,rem=300,elapsed=0;
+let timerInt,breathInt,curTrack=-1,chatTimer,botActionTimer;
+let audioEl=null;
+let groupEnergy=0,energySent=0,reactCount=0,myMood=-1;
+let fb=null,fbRoom=null,fbUid=null,fbUserChars={},useFB=false,fbListeners=[];
+let energyBeams=[],syncRing=null;
+
+function $(parent,child){parent.add(child);return child;}
+
+function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');if(id==='creator'){buildCharGrid();requestAnimationFrame(()=>requestAnimationFrame(renderCharPreviews));}}
+
+/* BG */
+let bgScene,bgCam,bgRenderer,bgParticles,bgAnim;
+function initBg(){
+  cancelAnimationFrame(bgAnim);cancelAnimationFrame(medAnimId);
+  const c=document.getElementById('bgCanvas');
+  if(bgRenderer){bgRenderer.dispose();}
+  bgRenderer=new THREE.WebGLRenderer({canvas:c,antialias:true,alpha:true});
+  bgRenderer.setPixelRatio(Math.min(devicePixelRatio,2));bgRenderer.setSize(innerWidth,innerHeight);
+  bgScene=new THREE.Scene();bgCam=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,1000);
+  bgCam.position.set(0,2,8);bgCam.lookAt(0,0,0);
+  const geo=new THREE.BufferGeometry();const n=600;const pos=new Float32Array(n*3);
+  for(let i=0;i<n*3;i++)pos[i]=(Math.random()-.5)*40;
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  bgParticles=new THREE.Points(geo,new THREE.PointsMaterial({size:.06,color:0x8888cc,transparent:true,opacity:.6}));
+  bgScene.add(bgParticles);bgScene.add(new THREE.AmbientLight(0x404060,.5));
+  medRenderer=null;
+  (function anim(){bgAnim=requestAnimationFrame(anim);bgParticles.rotation.y+=.0003;bgRenderer.render(bgScene,bgCam);})();
+}
+window.addEventListener('resize',()=>{
+  const r=bgRenderer||medRenderer;
+  if(r){r.setSize(innerWidth,innerHeight);}
+  if(bgCam){bgCam.aspect=innerWidth/innerHeight;bgCam.updateProjectionMatrix();}
+  if(medCam){medCam.aspect=innerWidth/innerHeight;medCam.updateProjectionMatrix();}
+});
+
+/* CHAR PICKER */
+function buildCharGrid(){
+  const grid=document.getElementById('charGrid');if(!grid)return;
+  grid.innerHTML='';
+  const names=t('charNames')||CHARACTERS.map(c=>c.name);
+  CHARACTERS.forEach((ch,i)=>{
+    const d=document.createElement('div');d.className='char-card'+(i===cfg.charIdx?' sel':'');
+    d.style.background=ch.grad;
+    d.innerHTML='<span class="char-emoji">'+ch.emoji+'</span><span class="char-name">'+names[i]+'</span>';
+    d.onclick=()=>{grid.querySelectorAll('.char-card').forEach(c=>c.classList.remove('sel'));d.classList.add('sel');cfg.charIdx=i;applyCharPreset(i);};
+    grid.appendChild(d);
+  });
+}
+
+let charPreviewCache={};
+function renderCharPreviews(){
+  if(typeof THREE==='undefined')return;
+  const sz=140;
+  const offC=document.createElement('canvas');offC.width=sz;offC.height=sz;
+  const r=new THREE.WebGLRenderer({canvas:offC,alpha:true,antialias:true});
+  r.setSize(sz,sz);r.setClearColor(0x000000,0);
+  const sc=new THREE.Scene();
+  sc.add(new THREE.AmbientLight(0xffffff,.9));
+  const dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(2,4,3);sc.add(dl);
+  const fl=new THREE.DirectionalLight(0xffffff,.3);fl.position.set(-2,2,-1);sc.add(fl);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  cam.position.set(0,.7,2.4);cam.lookAt(0,.45,0);
+  const cards=document.querySelectorAll('.char-card');
+  CHARACTERS.forEach((ch,i)=>{
+    if(charPreviewCache[i]){
+      const emoji=cards[i]&&cards[i].querySelector('.char-emoji');
+      if(emoji){const img=document.createElement('img');img.src=charPreviewCache[i];img.className='char-preview';emoji.replaceWith(img);}
+      return;
+    }
+    while(sc.children.length>3)sc.remove(sc.children[3]);
+    const g=new THREE.Group();
+    addChar(g,ch,false);
+    sc.add(g);
+    r.render(sc,cam);
+    const url=offC.toDataURL('image/png');
+    charPreviewCache[i]=url;
+    const emoji=cards[i]&&cards[i].querySelector('.char-emoji');
+    if(emoji){const img=document.createElement('img');img.src=url;img.className='char-preview';emoji.replaceWith(img);}
+  });
+  r.dispose();
+}
+
+function applyCharPreset(i){
+  const ch=CHARACTERS[i];
+  cfg.body=ch.body;cfg.head=ch.head;cfg.skin=ch.skin;cfg.outfit=ch.outfit;cfg.hair=ch.hair;cfg.hairc=ch.hairc;cfg.aura=ch.aura;cfg.name=ch.name;
+}
+
+function addChar(group,c,isMain){
+  const skin=new THREE.Color(SKINS[c.skin]),outfitC=new THREE.Color(OUTFITS[c.outfit]),hairC=new THREE.Color(HAIRCS[c.hairc]);
+  const sM=new THREE.MeshStandardMaterial({color:skin,roughness:.6,metalness:.05});
+  const oM=new THREE.MeshStandardMaterial({color:outfitC,roughness:.4,metalness:.1});
+  const hM=new THREE.MeshStandardMaterial({color:hairC,roughness:.7});
+  const bScale=[.9,1,1.1][c.body];
+  let m;
+
+  // cushion
+  m=new THREE.Mesh(new THREE.CylinderGeometry(.38,.42,.06,24),new THREE.MeshStandardMaterial({color:outfitC.clone().multiplyScalar(.5),roughness:.8}));
+  m.position.y=.03;group.add(m);
+
+  // crossed legs - one soft rounded blob
+  const legM=new THREE.MeshStandardMaterial({color:outfitC.clone().multiplyScalar(.8),roughness:.5});
+  m=new THREE.Mesh(new THREE.SphereGeometry(.35,20,16),legM);
+  m.position.set(0,.13,.02);m.scale.set(1.1*bScale,.35,.8);group.add(m);
+
+  // subtle knee bumps (soft round)
+  m=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),legM);
+  m.position.set(-.3*bScale,.14,.06);m.scale.set(1,.65,.85);group.add(m);
+  m=new THREE.Mesh(new THREE.SphereGeometry(.1,12,12),legM);
+  m.position.set(.3*bScale,.14,.06);m.scale.set(1,.65,.85);group.add(m);
+
+  // feet peaking out (small rounded)
+  m=new THREE.Mesh(new THREE.SphereGeometry(.06,10,10),sM);
+  m.position.set(.12,.08,.2);m.scale.set(1.2,.6,1);group.add(m);
+  m=new THREE.Mesh(new THREE.SphereGeometry(.06,10,10),sM);
+  m.position.set(-.12,.08,.2);m.scale.set(1.2,.6,1);group.add(m);
+
+  // torso (rounder chibi)
+  m=new THREE.Mesh(new THREE.SphereGeometry(.22,16,16),oM);
+  m.position.y=.43;m.scale.set(.85*bScale,1.05,.7);group.add(m);
+
+  // arms (short rounded stumps resting on legs)
+  m=new THREE.Mesh(new THREE.SphereGeometry(.065,10,10),sM);
+  m.position.set(-.24*bScale,.35,.08);m.scale.set(.8,1.5,.8);group.add(m);
+  m=new THREE.Mesh(new THREE.SphereGeometry(.065,10,10),sM);
+  m.position.set(.24*bScale,.35,.08);m.scale.set(.8,1.5,.8);group.add(m);
+
+  // hands (resting on knees)
+  m=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),sM);
+  m.position.set(-.28*bScale,.22,.12);m.scale.set(1,.5,1.1);group.add(m);
+  m=new THREE.Mesh(new THREE.SphereGeometry(.045,10,10),sM);
+  m.position.set(.28*bScale,.22,.12);m.scale.set(1,.5,1.1);group.add(m);
+
+  // neck
+  m=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.08,12),sM);
+  m.position.y=.69;group.add(m);
+
+  // head
+  let hg;if(c.head===0)hg=new THREE.SphereGeometry(.22,16,16);else if(c.head===1){hg=new THREE.SphereGeometry(.22,16,16);hg.scale(1,1.15,1);}else hg=new THREE.BoxGeometry(.38,.38,.34,4,4,4);
+  m=new THREE.Mesh(hg,sM);m.position.y=.92;group.add(m);
+
+  // eyes (closed, peaceful)
+  const eM=new THREE.MeshBasicMaterial({color:0x1a1a2e});
+  m=new THREE.Mesh(new THREE.BoxGeometry(.05,.01,.01),eM);m.position.set(-.08,.93,.2);group.add(m);
+  m=new THREE.Mesh(new THREE.BoxGeometry(.05,.01,.01),eM);m.position.set(.08,.93,.2);group.add(m);
+
+  // mouth (gentle smile)
+  m=new THREE.Mesh(new THREE.TorusGeometry(.03,.008,8,12,Math.PI),new THREE.MeshStandardMaterial({color:0xcc8866}));
+  m.position.set(0,.84,.19);m.rotation.x=Math.PI;group.add(m);
+
+  // hair
+  if(c.hair>0){
+    if(c.hair===1){m=new THREE.Mesh(new THREE.SphereGeometry(.23,16,16),hM);m.position.set(0,1.03,-.02);m.scale.set(1.05,.6,.95);group.add(m);}
+    else if(c.hair===2){m=new THREE.Mesh(new THREE.SphereGeometry(.23,16,16),hM);m.position.set(0,1.01,-.02);m.scale.set(1.08,.65,1.05);group.add(m);
+      m=new THREE.Mesh(new THREE.CylinderGeometry(.12,.07,.4,12),hM);m.position.set(0,.68,-.14);group.add(m);}
+    else if(c.hair===3){m=new THREE.Mesh(new THREE.SphereGeometry(.23,16,16),hM);m.position.set(0,1.03,-.02);m.scale.set(1.05,.6,.95);group.add(m);
+      m=new THREE.Mesh(new THREE.CylinderGeometry(.05,.03,.3,8),hM);m.position.set(0,1.08,-.22);m.rotation.x=.4;group.add(m);
+      m=new THREE.Mesh(new THREE.SphereGeometry(.04,8,8),hM);m.position.set(0,1.16,-.35);group.add(m);}
+    else if(c.hair===4){m=new THREE.Mesh(new THREE.CylinderGeometry(.025,.07,.22,8),hM);m.position.set(0,1.14,0);group.add(m);
+      m=new THREE.Mesh(new THREE.CylinderGeometry(.015,.04,.12,8),hM);m.position.set(0,1.1,.05);group.add(m);}
+  }
+
+  // aura
+  const ac=AURAS[c.aura];
+  if(ac&&ac.c){m=new THREE.Mesh(new THREE.SphereGeometry(.8,24,24),new THREE.MeshBasicMaterial({color:new THREE.Color(ac.c),transparent:true,opacity:.12,side:THREE.BackSide}));m.position.y=.5;group.add(m);if(isMain)charAura=m;}
+}
+
+/* SCENE PICKER */
+function initScenePicker(){rebuildSceneGrid();}
+
+/* MED 3D */
+let medScene,medCam,medRenderer,medGroup,medAura,medAnimId,medChars=[];
+
+function buildSceneDeco(sc,scene){
+  let m;
+  if(sc.deco==='zen'){
+    for(let i=1;i<=4;i++){m=new THREE.Mesh(new THREE.TorusGeometry(i*1.2,.01,8,64),new THREE.MeshBasicMaterial({color:0x1a2030,transparent:true,opacity:.4}));m.rotation.x=-Math.PI/2;scene.add(m);}
+    for(let i=0;i<8;i++){const a=Math.random()*Math.PI*2,r=3+Math.random()*4;m=new THREE.Mesh(new THREE.DodecahedronGeometry(.15+Math.random()*.3,0),new THREE.MeshStandardMaterial({color:0x2a2a3a,roughness:.9}));m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);m.rotation.set(Math.random(),Math.random(),Math.random());scene.add(m);}
+  } else if(sc.deco==='sakura'){
+    for(let i=0;i<5;i++){const a=Math.random()*Math.PI*2,r=4+Math.random()*5;
+      m=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,1.5+Math.random(),8),new THREE.MeshStandardMaterial({color:0x4a3020,roughness:.9}));m.position.set(Math.cos(a)*r,.75,Math.sin(a)*r);scene.add(m);
+      m=new THREE.Mesh(new THREE.SphereGeometry(.8+Math.random()*.5,12,12),new THREE.MeshStandardMaterial({color:0xff88aa,roughness:.8,transparent:true,opacity:.7}));m.position.set(Math.cos(a)*r,2+Math.random()*.5,Math.sin(a)*r);scene.add(m);}
+  } else if(sc.deco==='ocean'){
+    m=new THREE.Mesh(new THREE.PlaneGeometry(50,50,20,20),new THREE.MeshStandardMaterial({color:0x1a3050,roughness:.3,metalness:.4,transparent:true,opacity:.6}));m.position.set(0,-.05,0);m.rotation.x=-Math.PI/2;scene.add(m);
+    m=new THREE.Mesh(new THREE.SphereGeometry(.8,16,16),new THREE.MeshBasicMaterial({color:0xeeeeff}));m.position.set(-5,8,-10);scene.add(m);
+    m=new THREE.PointLight(0xaaccff,.5,30);m.position.set(-5,8,-10);scene.add(m);
+  } else if(sc.deco==='forest'){
+    for(let i=0;i<8;i++){const a=Math.random()*Math.PI*2,r=3+Math.random()*6;
+      m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.1,2+Math.random()*2,6),new THREE.MeshStandardMaterial({color:0x2a1a10,roughness:.9}));m.position.set(Math.cos(a)*r,1,Math.sin(a)*r);scene.add(m);
+      m=new THREE.Mesh(new THREE.ConeGeometry(.6+Math.random()*.4,1.5+Math.random(),8),new THREE.MeshStandardMaterial({color:0x1a4a1a,roughness:.8}));m.position.set(Math.cos(a)*r,2.5+Math.random(),Math.sin(a)*r);scene.add(m);}
+    for(let i=0;i<15;i++){m=new THREE.Mesh(new THREE.SphereGeometry(.03,6,6),new THREE.MeshBasicMaterial({color:0xaaff66}));m.position.set((Math.random()-.5)*12,Math.random()*3+.5,(Math.random()-.5)*12);scene.add(m);}
+  } else if(sc.deco==='cosmic'){
+    for(let i=0;i<3;i++){m=new THREE.Mesh(new THREE.SphereGeometry(2+Math.random()*3,16,16),new THREE.MeshBasicMaterial({color:[0x4422aa,0x662288,0x2244aa][i],transparent:true,opacity:.08,side:THREE.BackSide}));m.position.set((Math.random()-.5)*10,3+Math.random()*3,(Math.random()-.5)*10-5);scene.add(m);}
+    const stars=new THREE.BufferGeometry();const sp=new Float32Array(500*3);for(let i=0;i<500*3;i++)sp[i]=(Math.random()-.5)*40;
+    stars.setAttribute('position',new THREE.BufferAttribute(sp,3));scene.add(new THREE.Points(stars,new THREE.PointsMaterial({size:.08,color:0xffffff,transparent:true,opacity:.8})));
+  } else if(sc.deco==='sunrise'){
+    m=new THREE.Mesh(new THREE.SphereGeometry(1.5,16,16),new THREE.MeshBasicMaterial({color:0xffaa44}));m.position.set(0,1,-15);scene.add(m);
+    m=new THREE.PointLight(0xffaa44,.8,30);m.position.set(0,2,-12);scene.add(m);
+    for(let i=0;i<4;i++){m=new THREE.Mesh(new THREE.ConeGeometry(2+Math.random()*2,3+Math.random()*3,6),new THREE.MeshStandardMaterial({color:0x1a1510,roughness:.9}));m.position.set(-8+i*5,0,-10-Math.random()*5);scene.add(m);}
+    for(let i=0;i<6;i++){m=new THREE.Mesh(new THREE.SphereGeometry(.5+Math.random()*.5,8,8),new THREE.MeshBasicMaterial({color:0xffccaa,transparent:true,opacity:.15}));m.position.set((Math.random()-.5)*15,4+Math.random()*3,-8);m.scale.set(2,.4,1);scene.add(m);}
+  }
+}
+
+function initMedScene(mode){
+  cancelAnimationFrame(bgAnim);cancelAnimationFrame(medAnimId);
+  if(medRenderer){medRenderer.dispose();}
+  const bgC=document.getElementById('bgCanvas');const sc=SCENES[cfg.scene]||SCENES[0];
+  medScene=new THREE.Scene();medScene.fog=new THREE.FogExp2(sc.bg,.008);
+  medCam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);medCam.position.set(0,2.5,5);medCam.lookAt(0,.5,0);
+  medRenderer=new THREE.WebGLRenderer({canvas:bgC,antialias:true});
+  medRenderer.setPixelRatio(Math.min(devicePixelRatio,2));medRenderer.setSize(innerWidth,innerHeight);medRenderer.setClearColor(sc.bg);
+  medScene.add(new THREE.AmbientLight(sc.amb,.8));
+  const dir=new THREE.DirectionalLight(sc.light,1);dir.position.set(5,8,5);medScene.add(dir);
+  const fill=new THREE.DirectionalLight(sc.light,.3);fill.position.set(-3,4,-3);medScene.add(fill);
+  const ac=AURAS[cfg.aura];if(ac&&ac.c){const pl=new THREE.PointLight(new THREE.Color(ac.c),.6,10);pl.position.set(0,3,0);medScene.add(pl);}
+
+  // sky dome with real photo
+  const skyGeo=new THREE.SphereGeometry(60,64,32);
+  const skyMat=new THREE.MeshBasicMaterial({color:new THREE.Color(sc.bg).multiplyScalar(1.5),side:THREE.BackSide});
+  const sky=new THREE.Mesh(skyGeo,skyMat);medScene.add(sky);
+  if(sc.bgImg){
+    new THREE.TextureLoader().load(sc.bgImg,tex=>{
+      tex.mapping=THREE.EquirectangularReflectionMapping;
+      tex.colorSpace=THREE.SRGBColorSpace;
+      skyMat.map=tex;skyMat.color.set(0xffffff);skyMat.needsUpdate=true;
+    });
+  }
+
+  const ground=new THREE.Mesh(new THREE.CircleGeometry(30,48),new THREE.MeshStandardMaterial({color:new THREE.Color(sc.ground).multiplyScalar(1.3),roughness:.9,transparent:true,opacity:.6}));
+  ground.position.set(0,-.02,0);ground.rotation.x=-Math.PI/2;medScene.add(ground);
+
+  buildSceneDeco(sc,medScene);
+
+  const pGeo=new THREE.BufferGeometry();const pn=400;const pp=new Float32Array(pn*3);
+  for(let i=0;i<pn;i++){pp[i*3]=(Math.random()-.5)*24;pp[i*3+1]=Math.random()*10;pp[i*3+2]=(Math.random()-.5)*24;}
+  pGeo.setAttribute('position',new THREE.BufferAttribute(pp,3));
+  const particles=new THREE.Points(pGeo,new THREE.PointsMaterial({size:sc.deco==='cosmic'?.06:.04,color:sc.particle,transparent:true,opacity:.6}));
+  medScene.add(particles);
+
+  medGroup=new THREE.Group();medScene.add(medGroup);medAura=null;
+  addChar(medGroup,cfg,true);
+  medGroup.children.forEach(ch=>{if(ch.material&&ch.material.side===THREE.BackSide)medAura=ch;});
+
+  medChars=[];energyBeams=[];syncRing=null;fbUserChars={};
+  if(mode==='group'){
+    syncRing=new THREE.Mesh(new THREE.TorusGeometry(2.8,.03,8,64),new THREE.MeshBasicMaterial({color:sc.particle,transparent:true,opacity:0}));
+    syncRing.rotation.x=-Math.PI/2;syncRing.position.y=.1;medScene.add(syncRing);
+
+    if(useFB){
+      document.getElementById('groupCount').textContent=t('connecting');
+      joinRoom(cfg.scene);
+    } else {
+      const GS=[{body:1,head:0,skin:2,outfit:1,hair:2,hairc:3,aura:1},{body:0,head:1,skin:4,outfit:3,hair:1,hairc:0,aura:3},{body:2,head:2,skin:0,outfit:5,hair:4,hairc:6,aura:0},{body:1,head:0,skin:3,outfit:2,hair:3,hairc:4,aura:4},{body:0,head:0,skin:1,outfit:4,hair:3,hairc:1,aura:5}];
+      const count=3+Math.floor(Math.random()*3);
+      for(let i=0;i<count;i++){const g=new THREE.Group();const ang=(i/count)*Math.PI*2+Math.PI/4;g.position.set(Math.cos(ang)*2.2,0,Math.sin(ang)*2.2);g.lookAt(0,.5,0);addChar(g,GS[i%GS.length],false);g.scale.setScalar(.8);medScene.add(g);medChars.push(g);}
+      document.getElementById('groupCount').textContent=(count+1)+' '+t('spiritsMed');
+      startBotChat();startBotActions();
+    }
+  }
+
+  let tick=0;
+  (function anim(){medAnimId=requestAnimationFrame(anim);tick+=.005;
+    medGroup.position.y=Math.sin(tick*2)*.05;
+    if(medAura){medAura.material.opacity=.12+Math.sin(tick*3)*.06;medAura.scale.setScalar(1+Math.sin(tick*1.5)*.1);}
+    particles.rotation.y+=.0002;
+    const pa=particles.geometry.attributes.position.array;for(let i=1;i<pa.length;i+=3)pa[i]+=Math.sin(tick+i)*.001;particles.geometry.attributes.position.needsUpdate=true;
+    medChars.forEach((g,i)=>{g.position.y=Math.sin(tick*2+i)*.04;});
+    if(syncRing&&syncRing.material.opacity>0){syncRing.material.opacity*=.98;syncRing.scale.setScalar(1+(.3-syncRing.material.opacity*.5));if(syncRing.material.opacity<.01)syncRing.material.opacity=0;}
+    energyBeams=energyBeams.filter(b=>{b.life-=.02;if(b.life<=0){medScene.remove(b.mesh);return false;}b.mesh.material.opacity=b.life;b.mesh.scale.setScalar(1+(1-b.life)*.5);return true;});
+    medCam.position.x=Math.sin(tick*.3)*.5;medCam.lookAt(0,.5,0);medRenderer.render(medScene,medCam);})();
+}
+
+/* FIREBASE SETUP */
+const DEFAULT_FB_CONFIG={apiKey:"AIzaSyBKm1z3n0pij7zw2yo4bX8BpAahAHpS9IM",authDomain:"zen-garden-meditation.firebaseapp.com",databaseURL:"https://zen-garden-meditation-default-rtdb.firebaseio.com",projectId:"zen-garden-meditation",storageBucket:"zen-garden-meditation.firebasestorage.app",messagingSenderId:"550469973722",appId:"1:550469973722:web:c834880a0a9c2a899457e3",measurementId:"G-WVNQ278Y7S"};
+function getFBConfig(){try{const s=localStorage.getItem('zenFB');return s?JSON.parse(s):DEFAULT_FB_CONFIG;}catch(e){return DEFAULT_FB_CONFIG;}}
+
+function parseFBConfig(raw){
+  raw=raw.replace(/^[^{]*/,'').replace(/;?\s*$/,'');
+  raw=raw.replace(/'/g,'"').replace(/(\w+)\s*:/g,'"$1":').replace(/,\s*}/g,'}').replace(/""/g,'"');
+  return JSON.parse(raw);
+}
+
+function saveFBConfig(){
+  const raw=document.getElementById('fbConfigInput').value.trim();
+  const err=document.getElementById('fbError');
+  try{
+    const parsed=parseFBConfig(raw);
+    if(!parsed.databaseURL){err.textContent=t('configNeedURL');return;}
+    localStorage.setItem('zenFB',JSON.stringify(parsed));
+    localStorage.removeItem('zenFBSkip');
+    err.textContent='';useFB=true;launchMed();
+  }catch(e){err.textContent=t('configInvalid');}
+}
+
+function skipFBSetup(){localStorage.setItem('zenFBSkip','1');useFB=false;launchMed();}
+
+function initFirebase(){
+  const c=getFBConfig();if(!c)return false;
+  if(!fb){firebase.initializeApp(c);fb=firebase.database();}
+  fbUid=localStorage.getItem('zenUID');
+  if(!fbUid){fbUid='u_'+Math.random().toString(36).substr(2,9)+Date.now().toString(36);localStorage.setItem('zenUID',fbUid);}
+  return true;
+}
+
+function joinRoom(sceneId){
+  if(!initFirebase())return;
+  fbRoom=fb.ref('rooms/room_'+sceneId);
+  const me=fbRoom.child('users/'+fbUid);
+  me.set({name:getDisplayName(),cfg:{body:cfg.body,head:cfg.head,skin:cfg.skin,outfit:cfg.outfit,hair:cfg.hair,hairc:cfg.hairc,aura:cfg.aura},ts:firebase.database.ServerValue.TIMESTAMP});
+  me.onDisconnect().remove();
+
+  const usersRef=fbRoom.child('users');
+  usersRef.on('child_added',snap=>{if(snap.key===fbUid)return;spawnRemoteUser(snap.key,snap.val());updateUserCount();});
+  usersRef.on('child_removed',snap=>{if(snap.key===fbUid)return;removeRemoteUser(snap.key);updateUserCount();});
+  usersRef.once('value',snap=>{updateUserCount();});
+
+  const now=Date.now();
+  const msgsRef=fbRoom.child('messages').orderByChild('ts').startAt(now);
+  msgsRef.on('child_added',snap=>{const m=snap.val();if(m.type==='sys')addSysMsg(m.text);else addChatMsg(m.name,m.text);});
+
+  const actRef=fbRoom.child('actions').orderByChild('ts').startAt(now);
+  actRef.on('child_added',snap=>{const a=snap.val();if(a.uid===fbUid)return;handleRemoteAction(a);});
+
+  fbRoom.child('energy').on('value',snap=>{
+    const v=snap.val()||0;groupEnergy=v;
+    document.getElementById('energyFill').style.width=v+'%';
+    document.getElementById('energyVal').textContent=Math.round(v)+'%';
+    if(v>=100)triggerGroupResonance();
+  });
+
+  fbListeners=[usersRef,fbRoom.child('messages'),fbRoom.child('actions'),fbRoom.child('energy')];
+  fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:(getDisplayName())+' '+t('joined'),type:'sys',ts:firebase.database.ServerValue.TIMESTAMP});
+  addSysMsg(t('connectedLive'));
+}
+
+function leaveRoom(){
+  if(!fbRoom)return;
+  fbRoom.child('users/'+fbUid).remove();
+  fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:(getDisplayName())+' '+t('left'),type:'sys',ts:firebase.database.ServerValue.TIMESTAMP});
+  fbListeners.forEach(r=>{try{r.off();}catch(e){}});
+  fbListeners=[];fbRoom=null;
+  Object.keys(fbUserChars).forEach(removeRemoteUser);
+}
+
+function spawnRemoteUser(uid,data){
+  if(fbUserChars[uid]||!medScene)return;
+  const g=new THREE.Group();
+  const count=Object.keys(fbUserChars).length;
+  const ang=((count+1)/(count+3))*Math.PI*2+Math.PI/4;
+  g.position.set(Math.cos(ang)*2.2,0,Math.sin(ang)*2.2);g.lookAt(0,.5,0);
+  addChar(g,data.cfg||{body:0,head:0,skin:0,outfit:0,hair:0,hairc:0,aura:0},false);
+  g.scale.setScalar(.8);medScene.add(g);medChars.push(g);
+  fbUserChars[uid]={group:g,name:data.name||'Spirit'};
+  addSysMsg((data.name||'Spirit')+' '+t('appeared'));
+}
+
+function removeRemoteUser(uid){
+  const ch=fbUserChars[uid];if(!ch)return;
+  if(medScene)medScene.remove(ch.group);
+  const idx=medChars.indexOf(ch.group);if(idx>-1)medChars.splice(idx,1);
+  delete fbUserChars[uid];
+}
+
+function updateUserCount(){
+  const count=Object.keys(fbUserChars).length+1;
+  document.getElementById('groupCount').textContent=count+' '+(count!==1?t('spiritsMed'):t('spiritMed'));
+}
+
+function handleRemoteAction(a){
+  if(a.type==='energy'&&medChars.length){
+    const from=medChars[Math.floor(Math.random()*medChars.length)];
+    if(from){const s=from.position.clone();s.y+=.8;const e2=new THREE.Vector3(0,.8,0);
+      const m2=s.clone().lerp(e2,.5);m2.y+=1;
+      const c2=new THREE.QuadraticBezierCurve3(s,m2,e2);
+      const beam=new THREE.Line(new THREE.BufferGeometry().setFromPoints(c2.getPoints(15)),new THREE.LineBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.5}));
+      medScene.add(beam);energyBeams.push({mesh:beam,life:.8});}
+  }
+  if(a.type==='wave'&&medChars.length){
+    const g=medChars[Math.floor(Math.random()*medChars.length)];
+    if(g){let wt=0;const wi=setInterval(()=>{wt+=.15;g.rotation.z=Math.sin(wt*.8)*.12;if(wt>Math.PI*2){clearInterval(wi);g.rotation.z=0;}},25);}
+  }
+  if(a.type==='bow'&&medChars.length){
+    const g=medChars[Math.floor(Math.random()*medChars.length)];
+    if(g){let bt=0;const bi=setInterval(()=>{bt+=.08;g.rotation.x=Math.sin(bt)*.25;if(bt>Math.PI){clearInterval(bi);g.rotation.x=0;}},25);}
+  }
+  if(a.type==='sync'){
+    if(syncRing){syncRing.material.opacity=.8;syncRing.scale.setScalar(.8);}
+    medChars.forEach((g,i)=>{setTimeout(()=>{let st=0;const si=setInterval(()=>{st+=.06;g.position.y=Math.sin(st)*.12;if(st>Math.PI*4){clearInterval(si);}},25);},i*200);});
+  }
+  if(a.type==='react'&&a.data&&medChars.length){
+    const g=medChars[Math.floor(Math.random()*medChars.length)];
+    if(g){const sp=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.7}));
+      sp.position.copy(g.position);sp.position.y+=1.2;medScene.add(sp);
+      let fy=sp.position.y;const fi=setInterval(()=>{fy+=.02;sp.position.y=fy;sp.material.opacity-=.015;if(sp.material.opacity<=0){clearInterval(fi);medScene.remove(sp);}},25);}
+  }
+}
+
+function fbAddEnergy(amt){
+  if(!fbRoom)return;
+  fbRoom.child('energy').transaction(v=>{v=(v||0)+amt;if(v>100)v=100;return v;});
+}
+
+/* GROUP INTERACTIONS */
+function addGroupEnergy(amount){
+  if(useFB){fbAddEnergy(amount);return;}
+  groupEnergy=Math.min(100,groupEnergy+amount);
+  document.getElementById('energyFill').style.width=groupEnergy+'%';
+  document.getElementById('energyVal').textContent=Math.round(groupEnergy)+'%';
+  if(groupEnergy>=100){
+    addSysMsg(t('energyFull'));
+    triggerGroupResonance();
+    setTimeout(()=>{groupEnergy=0;document.getElementById('energyFill').style.width='0%';document.getElementById('energyVal').textContent='0%';},3000);
+  }
+}
+
+function triggerGroupResonance(){
+  if(!medScene)return;
+  for(let i=0;i<30;i++){
+    const sp=new THREE.Mesh(new THREE.SphereGeometry(.06,8,8),new THREE.MeshBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.8}));
+    const ang=Math.random()*Math.PI*2;const r=.5+Math.random()*3;
+    sp.position.set(Math.cos(ang)*r,.5+Math.random()*2,Math.sin(ang)*r);medScene.add(sp);
+    const vel={x:(Math.random()-.5)*.05,y:.02+Math.random()*.03,z:(Math.random()-.5)*.05};
+    const iv=setInterval(()=>{sp.position.x+=vel.x;sp.position.y+=vel.y;sp.position.z+=vel.z;sp.material.opacity-=.012;if(sp.material.opacity<=0){clearInterval(iv);medScene.remove(sp);}},25);
+  }
+  if(syncRing){syncRing.material.opacity=.6;syncRing.scale.setScalar(1);}
+  if(useFB){setTimeout(()=>{fbRoom.child('energy').set(0);},3000);}
+}
+
+function fireEnergyBeam(){
+  if(!medChars.length)return;
+  const target=medChars[Math.floor(Math.random()*medChars.length)];
+  const start=new THREE.Vector3(0,.8,0);const end=target.position.clone();end.y+=.8;
+  const mid=start.clone().lerp(end,.5);mid.y+=1.5;
+  const curve=new THREE.QuadraticBezierCurve3(start,mid,end);
+  const beamColor=AURAS[cfg.aura].c||'#7c6ef0';
+  const beam=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(20)),new THREE.LineBasicMaterial({color:new THREE.Color(beamColor),transparent:true,opacity:.8}));
+  medScene.add(beam);energyBeams.push({mesh:beam,life:1});
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(.08,8,8),new THREE.MeshBasicMaterial({color:new THREE.Color(beamColor),transparent:true,opacity:.9}));
+  medScene.add(orb);
+  let prog=0;const orbI=setInterval(()=>{prog+=.03;if(prog>=1){clearInterval(orbI);medScene.remove(orb);
+    const burst=new THREE.Mesh(new THREE.SphereGeometry(.3,12,12),new THREE.MeshBasicMaterial({color:new THREE.Color(beamColor),transparent:true,opacity:.5,side:THREE.BackSide}));
+    burst.position.copy(end);medScene.add(burst);
+    const bi=setInterval(()=>{burst.scale.multiplyScalar(1.05);burst.material.opacity-=.03;if(burst.material.opacity<=0){clearInterval(bi);medScene.remove(burst);}},25);
+    return;}const p=curve.getPoint(prog);orb.position.copy(p);},25);
+}
+
+function sendEnergy(){
+  energySent++;fireEnergyBeam();addGroupEnergy(8);pulseBtn('btnEnergy');
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:t('sentEnergy'),ts:firebase.database.ServerValue.TIMESTAMP});
+    fbRoom.child('actions').push({uid:fbUid,type:'energy',ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    const bot=BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)];
+    addChatMsg(bot,BOT_REACT_MSGS[0]);
+    setTimeout(()=>{addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],BOT_REACT_MSGS[1]);addGroupEnergy(3);},1500);
+  }
+}
+
+function sendWave(){
+  energySent++;addGroupEnergy(3);pulseBtn('btnWave');
+  if(medGroup){const origY=medGroup.rotation.z;let wt=0;const wi=setInterval(()=>{wt+=.15;medGroup.rotation.z=Math.sin(wt*.8)*.15;if(wt>Math.PI*2){clearInterval(wi);medGroup.rotation.z=origY;}},25);}
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:t('wavesAll'),ts:firebase.database.ServerValue.TIMESTAMP});
+    fbRoom.child('actions').push({uid:fbUid,type:'wave',ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addChatMsg(getDisplayName(),t('wavesAll'));
+    setTimeout(()=>{addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],BOT_REACT_MSGS[3]);addGroupEnergy(2);},1500);
+  }
+}
+
+function sendBow(){
+  energySent++;addGroupEnergy(5);pulseBtn('btnBow');
+  if(medGroup){let bt=0;const bi=setInterval(()=>{bt+=.08;medGroup.rotation.x=Math.sin(bt)*.3;if(bt>Math.PI){clearInterval(bi);medGroup.rotation.x=0;}},25);}
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:t('bowsResp'),ts:firebase.database.ServerValue.TIMESTAMP});
+    fbRoom.child('actions').push({uid:fbUid,type:'bow',ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addChatMsg(getDisplayName(),t('bowsResp'));
+    setTimeout(()=>{addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],BOT_REACT_MSGS[2]);
+      if(medChars.length){const g=medChars[Math.floor(Math.random()*medChars.length)];let bt2=0;const bi2=setInterval(()=>{bt2+=.08;g.rotation.x=Math.sin(bt2)*.3;if(bt2>Math.PI){clearInterval(bi2);g.rotation.x=0;}},25);}
+      addGroupEnergy(3);},2000);
+  }
+}
+
+function triggerSync(){
+  addGroupEnergy(15);pulseBtn('btnSync');
+  if(syncRing){syncRing.material.opacity=.8;syncRing.scale.setScalar(.8);}
+  medChars.forEach((g,i)=>{setTimeout(()=>{let st=0;const si=setInterval(()=>{st+=.06;g.position.y=Math.sin(st)*.12;if(st>Math.PI*4){clearInterval(si);}},25);},i*200);});
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:t('syncActivated'),type:'sys',ts:firebase.database.ServerValue.TIMESTAMP});
+    fbRoom.child('actions').push({uid:fbUid,type:'sync',ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addSysMsg(t('syncActivated'));
+    setTimeout(()=>{addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],'I can feel the sync!');addGroupEnergy(5);},2000);
+    setTimeout(()=>{addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],'Beautiful harmony...');},3500);
+  }
+}
+
+function setMood(btn,idx){
+  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');myMood=idx;
+  addGroupEnergy(2);
+  if(useFB){
+    fbRoom.child('users/'+fbUid+'/mood').set(idx);
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:t('isFeeling')+' '+getMoods()[idx]+' '+MOOD_EMOJI[idx],ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addSysMsg(t('setMoodTo')+' '+MOOD_EMOJI[idx]+' '+getMoods()[idx]);
+    setTimeout(()=>{const bot=BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)];const bm=Math.floor(Math.random()*MOODS.length);
+      addChatMsg(bot,t('isFeeling')+' '+getMoods()[bm]+' '+MOOD_EMOJI[bm]);addGroupEnergy(1);},2000+Math.random()*2000);
+  }
+}
+
+function pulseBtn(id){const b=document.getElementById(id);if(!b)return;b.classList.add('active');b.classList.add('pulse-anim');
+  setTimeout(()=>{b.classList.remove('pulse-anim');},600);setTimeout(()=>{b.classList.remove('active');},2000);}
+
+function addSysMsg(t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<span class="sys">'+t+'</span>';box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
+
+/* CHAT */
+function startBotChat(){if(chatTimer)clearInterval(chatTimer);document.getElementById('chatBox').innerHTML='';addSysMsg(t('welcomeGroup'));
+  chatTimer=setInterval(()=>{if(!isPlaying)return;addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],BOT_MSGS[Math.floor(Math.random()*BOT_MSGS.length)]);addGroupEnergy(1);},10000+Math.random()*15000);}
+
+function startBotActions(){if(botActionTimer)clearInterval(botActionTimer);
+  botActionTimer=setInterval(()=>{if(!isPlaying||!medChars.length)return;
+    const action=Math.random();
+    if(action<.3){
+      const from=medChars[Math.floor(Math.random()*medChars.length)];const to=Math.random()>.5?medGroup:medChars[Math.floor(Math.random()*medChars.length)];
+      if(from!==to){const start2=from.position.clone();start2.y+=.8;const end2=to.position.clone();end2.y+=.8;const mid2=start2.clone().lerp(end2,.5);mid2.y+=1;
+        const curve2=new THREE.QuadraticBezierCurve3(start2,mid2,end2);const pts2=curve2.getPoints(15);
+        const beam2=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts2),new THREE.LineBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.5}));
+        medScene.add(beam2);energyBeams.push({mesh:beam2,life:.8});
+        addChatMsg(BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)],BOT_REACT_MSGS[Math.floor(Math.random()*BOT_REACT_MSGS.length)]);addGroupEnergy(2);}
+    } else if(action<.5){
+      const g=medChars[Math.floor(Math.random()*medChars.length)];let bt3=0;
+      const bi3=setInterval(()=>{bt3+=.1;g.rotation.z=Math.sin(bt3)*.1;if(bt3>Math.PI*2){clearInterval(bi3);g.rotation.z=0;}},25);
+    }
+  },6000+Math.random()*8000);
+}
+
+function addChatMsg(n,t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<b>'+n+':</b> '+t;box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
+
+function sendChat(){const inp=document.getElementById('chatInput');const v=inp.value.trim();if(!v)return;inp.value='';
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:v,ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addChatMsg(getDisplayName(),v);addGroupEnergy(2);
+    setTimeout(()=>{const bot=BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)];
+      const responses=['Namaste!','So true!','Feeling that too','Peace','Beautiful','I agree!','Thank you for sharing','Sending love','Yes!','Wonderful'];
+      addChatMsg(bot,responses[Math.floor(Math.random()*responses.length)]);addGroupEnergy(1);},1500+Math.random()*3000);
+  }
+}
+
+function quickMsg(msg){
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:msg,ts:firebase.database.ServerValue.TIMESTAMP});
+    addGroupEnergy(3);
+  } else {
+    addChatMsg(getDisplayName(),msg);addGroupEnergy(3);
+    setTimeout(()=>{const bot=BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)];addChatMsg(bot,['Namaste!','Same here!','Feeling it!','Beautiful!','Thank you!'][Math.floor(Math.random()*5)]);addGroupEnergy(1);},1500+Math.random()*2000);
+  }
+}
+
+function sendReact(btn,emoji){btn.classList.toggle('reacted');reactCount++;addGroupEnergy(4);
+  if(medScene){for(let r=0;r<3;r++){const sp=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.8}));
+    sp.position.set((Math.random()-.5)*2,1+(Math.random()*.5),(Math.random()-.5)*2);medScene.add(sp);
+    let fy=sp.position.y;const fi=setInterval(()=>{fy+=.025;sp.position.y=fy;sp.position.x+=Math.sin(fy*3)*.01;sp.material.opacity-=.012;if(sp.material.opacity<=0){clearInterval(fi);medScene.remove(sp);}},25);}}
+  if(useFB){
+    fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:emoji,ts:firebase.database.ServerValue.TIMESTAMP});
+    fbRoom.child('actions').push({uid:fbUid,type:'react',data:emoji,ts:firebase.database.ServerValue.TIMESTAMP});
+  } else {
+    addChatMsg(getDisplayName(),emoji);
+    setTimeout(()=>{const bot=BOT_NAMES[Math.floor(Math.random()*BOT_NAMES.length)];addChatMsg(bot,emoji);addGroupEnergy(2);
+      if(medChars.length){const g=medChars[Math.floor(Math.random()*medChars.length)];const sp2=new THREE.Mesh(new THREE.SphereGeometry(.05,6,6),new THREE.MeshBasicMaterial({color:SCENES[cfg.scene].particle,transparent:true,opacity:.7}));
+        sp2.position.copy(g.position);sp2.position.y+=1.2;medScene.add(sp2);
+        let fy2=sp2.position.y;const fi2=setInterval(()=>{fy2+=.02;sp2.position.y=fy2;sp2.material.opacity-=.015;if(sp2.material.opacity<=0){clearInterval(fi2);medScene.remove(sp2);}},25);}
+    },1000+Math.random()*2000);
+  }
+}
+
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat();});
+
+/* OPTIONS */
+function saveChar(){applyCharPreset(cfg.charIdx);
+  try{localStorage.setItem('zenCfg',JSON.stringify(cfg));localStorage.setItem('zenS',sessCount);}catch(e){}goTo('mode');}
+
+/* MUSIC */
+function initMusic(){rebuildMusicList();rebuildDurPicker();
+  document.getElementById('vol').addEventListener('input',updVol);}
+
+function selTrack(i){if(i<0)return;curTrack=i;
+  const sel=document.getElementById('musicSelect');if(sel)sel.selectedIndex=i+1;
+  if(isPlaying){stopAudio();playAudio();}}
+
+function updVol(){const v=document.getElementById('vol').value/100;if(audioEl)audioEl.volume=v;}
+
+function playAudio(){if(curTrack<0)selTrack(0);
+  stopAudio();
+  const t=TRACKS[curTrack],vol=document.getElementById('vol').value/100;
+  audioEl=new Audio(t.src);
+  audioEl.loop=true;
+  audioEl.volume=vol;
+  audioEl.crossOrigin='anonymous';
+  audioEl.play().catch(()=>{});
+}
+
+function stopAudio(){
+  if(audioEl){audioEl.pause();audioEl.src='';audioEl=null;}
+}
+
+function togglePlay(){
+  if(isPlaying){
+    isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);
+    if(audioEl)audioEl.pause();
+    document.getElementById('playBtn').innerHTML='&#x25B6;';
+    document.getElementById('breathLbl').textContent=t('paused');
+  } else {
+    isPlaying=true;if(dur===0){if(!elapsed)elapsed=0;}else if(rem<=0){rem=dur;}
+    if(audioEl&&audioEl.src&&audioEl.src!==''){audioEl.play().catch(()=>{});}
+    else{playAudio();}
+    document.getElementById('playBtn').innerHTML='&#x23F8;';
+    startTimer();startBreath();
+  }
+}
+
+function startTimer(){updTimer();timerInt=setInterval(()=>{if(dur===0){elapsed++;updTimer();}else{rem--;updTimer();if(rem<=0){clearInterval(timerInt);clearTimeout(breathInt);isPlaying=false;stopAudio();sessCount++;if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();}}},1000);}
+function updTimer(){let display;if(dur===0){const m=Math.floor(elapsed/60),s=elapsed%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}else{const m=Math.floor(rem/60),s=rem%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}document.getElementById('timer').textContent=display;const mt=document.getElementById('miniTimer');if(mt)mt.textContent=display;}
+
+function togglePanel(){const w=document.getElementById('medWrap');const b=document.getElementById('panelToggle');if(w.classList.contains('hidden')){w.classList.remove('hidden');b.innerHTML='&#x25BC; '+t('hideControls');}else{w.classList.add('hidden');b.innerHTML='&#x25B2; '+t('showControls');}}
+function startBreath(){const lbl=document.getElementById('breathLbl');const tm=[4000,4000,6000,2000];let p=0;function next(){const ph=[t('breatheIn'),t('hold'),t('breatheOut'),t('rest')];lbl.textContent=ph[p];breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
+function skipTrack(dir){let n=curTrack+dir;if(n<0)n=TRACKS.length-1;if(n>=TRACKS.length)n=0;selTrack(n);}
+
+function startMed(mode){medMode=mode;
+  document.getElementById('sceneDesc').textContent=mode==='group'?t('groupSceneDesc'):t('soloSceneDesc');
+  goTo('scene');}
+
+function launchMed(){
+  if(medMode==='group'){
+    const fbCfg=getFBConfig();
+    if(!fbCfg&&!localStorage.getItem('zenFBSkip')){goTo('fbsetup');return;}
+    useFB=!!fbCfg;
+  } else {useFB=false;}
+  if(dur===0){elapsed=0;}else{rem=dur;}updTimer();groupEnergy=0;energySent=0;reactCount=0;myMood=-1;
+  document.getElementById('groupSec').style.display=medMode==='group'?'':'none';
+  if(medMode==='group'){document.getElementById('energyFill').style.width='0%';document.getElementById('energyVal').textContent='0%';document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('sel'));}
+  document.getElementById('playBtn').innerHTML='&#x25B6;';document.getElementById('breathLbl').textContent=t('pressPlay');
+  isPlaying=false;try{initMedScene(medMode);}catch(e){console.error('Scene init error:',e);}goTo('meditate');}
+
+function stopBack(){if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAudio();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
+function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
+
+/* DONATE */
+let donateAmt=5;
+const STRIPE_LINK='https://buy.stripe.com/YOUR_STRIPE_PAYMENT_LINK';
+function openDonate(){const o=document.getElementById('donateOverlay');o.style.display='flex';requestAnimationFrame(()=>o.classList.add('show'));}
+function closeDonate(){const o=document.getElementById('donateOverlay');o.classList.remove('show');setTimeout(()=>{o.style.display='none';},300);}
+function selDonateAmt(btn,amt){donateAmt=amt;document.getElementById('donateCustom').value='';document.querySelectorAll('.donate-amt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
+function selCustomAmt(){const v=parseInt(document.getElementById('donateCustom').value);if(v>0){donateAmt=v;document.querySelectorAll('.donate-amt').forEach(b=>b.classList.remove('sel'));}}
+function processDonate(){window.open(STRIPE_LINK+'?prefilled_amount='+donateAmt*100,'_blank');closeDonate();}
+
+/* INIT */
+function init(){try{const s=localStorage.getItem('zenCfg');if(s){cfg=JSON.parse(s);}const sv=localStorage.getItem('zenS');if(sv)sessCount=parseInt(sv)||0;const sl=localStorage.getItem('zenLang');if(sl&&I18N[sl])lang=sl;const sn=localStorage.getItem('zenNick');if(sn)nickname=sn;}catch(e){}
+  document.querySelectorAll('.lang-btn').forEach(b=>{b.classList.toggle('sel',b.dataset.lang===lang);});
+  if(nickname){const ni=document.getElementById('nickInput');if(ni)ni.value=nickname;}
+  if(cfg.charIdx!==undefined)applyCharPreset(cfg.charIdx);initMusic();initScenePicker();initBg();applyLang();}
+init();
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==='U')||(e.ctrlKey&&e.key.toUpperCase()==='S')){e.preventDefault();return false;}});
+document.addEventListener('selectstart',e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')e.preventDefault();});
+document.addEventListener('dragstart',e=>e.preventDefault());
+</script>
+</body>
+</html>
