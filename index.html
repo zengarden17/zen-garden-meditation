@@ -199,14 +199,14 @@ canvas.three{position:fixed;inset:0;z-index:0}
     </div>
     <div class="lang-row">
       <button class="lang-btn sel" data-lang="en" onclick="setLang('en')">English</button>
-      <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">简体</button>
-      <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體</button>
+      <button class="lang-btn" data-lang="zh" onclick="setLang('zh')">ç®ä½</button>
+      <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">ç¹é«</button>
       <button class="lang-btn" data-lang="ms" onclick="setLang('ms')">Bahasa</button>
-      <button class="lang-btn" data-lang="es" onclick="setLang('es')">Español</button>
-      <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">Português</button>
-      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
-      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
-      <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+      <button class="lang-btn" data-lang="es" onclick="setLang('es')">EspaÃ±ol</button>
+      <button class="lang-btn" data-lang="pt" onclick="setLang('pt')">PortuguÃªs</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">à¤¹à¤¿à¤¨à¥à¤¦à¥</button>
+      <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">æ¥æ¬èª</button>
+      <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">íêµ­ì´</button>
     </div>
     <button class="menu-btn" onclick="goTo('creator')"><span class="icon">&#x1F9D8;</span><span class="label" id="i18n-startMed">Begin Meditation</span><span class="arrow">&#x203A;</span></button>
     <button class="support-btn" onclick="openDonate()" style="margin:16px auto 0"><span>&#x1F375;</span><span id="i18n-supportUs">Buy Us a Tea &#x1F375;</span></button>
@@ -273,7 +273,7 @@ canvas.three{position:fixed;inset:0;z-index:0}
         <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
         <span class="energy-val" id="energyVal">0%</span>
       </div>
-      <button class="group-toggle" id="groupToggle" onclick="document.getElementById('groupExtra').classList.toggle('open');this.textContent=document.getElementById('groupExtra').classList.contains('open')?'▴ Hide interactions':'▾ Moods &amp; Reactions'">&#x25BE; Moods &amp; Reactions</button>
+      <button class="group-toggle" id="groupToggle" onclick="document.getElementById('groupExtra').classList.toggle('open');this.textContent=document.getElementById('groupExtra').classList.contains('open')?'â´ Hide interactions':'â¾ Moods &amp; Reactions'">&#x25BE; Moods &amp; Reactions</button>
       <div class="group-extra" id="groupExtra">
       <div class="mood-row" id="moodRow">
         <button class="mood-btn" onclick="setMood(this,0)" title="Peaceful">&#x1F60C;</button>
@@ -376,7 +376,7 @@ chooseWorld:'Choose Your World',soloSceneDesc:'Pick a world for your solo journe
 groupEnergy:'Group Energy',sendEnergy:'Send Energy',wave:'Wave',bow:'Bow',groupSync:'Group Sync',
 nickPlaceholder:'Your nickname',pressPlay:'Press play to begin',selectSound:'Select a sound',sendBtn:'Send',msgPlaceholder:'Send a message...',hideControls:'Hide Controls',showControls:'Show Controls',
 qNamaste:'Namaste',qPeaceful:'Peaceful',qThanks:'Thanks',qBeautiful:'Beautiful',qBreathe:'Breathe',qLove:'Love',
-qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Feeling peaceful ✨',qThanksMsg:'Thank you ❤️',qBeautifulMsg:'Beautiful energy \u{1F31F}',qBreatheMsg:'Deep breaths \u{1F32C}️',qLoveMsg:'Love & light \u{1F49C}',
+qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Feeling peaceful â¨',qThanksMsg:'Thank you â¤ï¸',qBeautifulMsg:'Beautiful energy \u{1F31F}',qBreatheMsg:'Deep breaths \u{1F32C}ï¸',qLoveMsg:'Love & light \u{1F49C}',
 breatheIn:'Breathe in...',hold:'Hold...',breatheOut:'Breathe out...',rest:'Rest...',paused:'Paused',
 duration:'Duration',sessions:'Sessions',energy:'Energy',reactions:'Reactions',
 home:'Home',medAgain:'Meditate Again',completeTitle:'Namaste',completeDesc:'Your spirit grows stronger with every session. Well done.',
@@ -392,34 +392,34 @@ appeared:'appeared',joined:'joined the meditation',left:'left the meditation',
 setMoodTo:'You set your mood to',isFeeling:'is feeling',
 sceneNames:['Zen Garden','Cherry Blossom','Ocean Moonlight','Enchanted Forest','Cosmic Nebula','Golden Sunrise'],
 trackNames:['Gentle Rain','Ocean Waves','Singing Bowl','Night Crickets','Forest Birds','River Stream','Wind Chimes','Campfire'],
-fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Test mode',fbStep4:'Project Settings → Add Web App → Copy the config',fbStep5:'Paste the config object below',
+fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Test mode',fbStep4:'Project Settings â Add Web App â Copy the config',fbStep5:'Paste the config object below',
 supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F375} Buy Us a Tea',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.'},
-zh:{appTitle:'禅意花园',appSub:'创造你的灵魂，寻找内心的平静。',startMed:'开始冥想',designChar:'选择你的灵魂',pickCharDesc:'为你的冥想旅程选择一个伙伴',
-charNames:['樱','海','月','菩提','星'],
-cancel:'取消',saveAndContinue:'继续',choosePath:'选择你的道路',
-soloMed:'独自冥想',soloDesc:'在你选择的世界中独自旅行。',groupMed:'团体冥想',groupDesc:'一起冥想，传递能量，分享心情，聊天互动。',
-chooseWorld:'选择你的世界',soloSceneDesc:'为你的独自旅程选择一个世界',groupSceneDesc:'为团体冥想选择一个世界',enterWorld:'进入世界',
-groupEnergy:'团体能量',sendEnergy:'传递能量',wave:'挥手',bow:'鞠躬',groupSync:'团体同步',
-nickPlaceholder:'你的昵称',pressPlay:'按下播放开始',selectSound:'选择音乐',sendBtn:'发送',msgPlaceholder:'发送消息...',hideControls:'隐藏控制',showControls:'显示控制',
-qNamaste:'合十',qPeaceful:'平静',qThanks:'感谢',qBeautiful:'美好',qBreathe:'呼吸',qLove:'爱',
-qNamasteMsg:'合十礼 \u{1F64F}',qPeacefulMsg:'感觉很平静 ✨',qThanksMsg:'谢谢 ❤️',qBeautifulMsg:'美好的能量 \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'爱与光 \u{1F49C}',
-breatheIn:'吸气...',hold:'屏息...',breatheOut:'呼气...',rest:'放松...',paused:'已暂停',
-duration:'时长',sessions:'次数',energy:'能量',reactions:'互动',
-home:'首页',medAgain:'再次冥想',completeTitle:'合十礼',completeDesc:'每一次冥想都让你的灵魂更加强大。做得好。',
-min5:'5分钟',min10:'10分钟',min15:'15分钟',min30:'30分钟',nonStop:'不间断',
-spiritsMed:'个灵魂一起冥想中',spiritMed:'个灵魂冥想中',connecting:'连接中...',
-connectedLive:'已连接到实时团体冥想！',welcomeGroup:'欢迎来到团体冥想！',
-groupSetupTitle:'团体冥想设置',groupSetupDesc:'要与真人一起冥想，请连接免费的Firebase项目。',
-skipSim:'跳过（模拟）',connect:'连接',configNeedURL:'配置必须包含 databaseURL',configInvalid:'配置格式无效。请粘贴完整的配置对象。',
-moodPeaceful:'平静',moodGrateful:'感恩',moodJoyful:'快乐',moodFocused:'专注',moodLoving:'慈爱',moodSleepy:'困倦',
-sentEnergy:'传递了能量！',wavesAll:'向大家挥手',bowsResp:'恭敬地鞠躬',
-syncActivated:'团体同步已激活！大家一起呼吸...',energyFull:'团体能量已满！所有人感受到共鸣！',
-appeared:'出现了',joined:'加入了冥想',left:'离开了冥想',
-setMoodTo:'你的心情设为',isFeeling:'感到',
-sceneNames:['禅意花园','樱花','海上月光','魔法森林','星际星云','金色日出'],
-trackNames:['细雨','海浪','颂钵','夜蟋蟀','林间鸟鸣','溪流','风铃','篝火'],
-fbStep1:'前往',fbStep2:'创建新项目（免费 Spark 计划）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'测试模式',fbStep4:'Project Settings → 添加 Web 应用 → 复制配置',fbStep5:'将配置对象粘贴到下面',
-supportUs:'请我们喝杯茶 \u{1F375}',donateTitle:'帮助禅意花园保持免费',donateDesc:'禅意花园对所有人免费开放。如果这片空间为你带来平静，一份小小的捐赠能帮助我们继续为全世界的冥想者守护这座花园。',donateBtn:'\u{1F375} 请我们喝杯茶',donateNote:'100% 用于维持禅意花园运营。通过 Stripe 安全支付。'},
+zh:{appTitle:'ç¦æè±å­',appSub:'åé ä½ ççµé­ï¼å¯»æ¾åå¿çå¹³éã',startMed:'å¼å§å¥æ³',designChar:'éæ©ä½ ççµé­',pickCharDesc:'ä¸ºä½ çå¥æ³æç¨éæ©ä¸ä¸ªä¼ä¼´',
+charNames:['æ¨±','æµ·','æ','è©æ','æ'],
+cancel:'åæ¶',saveAndContinue:'ç»§ç»­',choosePath:'éæ©ä½ çéè·¯',
+soloMed:'ç¬èªå¥æ³',soloDesc:'å¨ä½ éæ©çä¸çä¸­ç¬èªæè¡ã',groupMed:'å¢ä½å¥æ³',groupDesc:'ä¸èµ·å¥æ³ï¼ä¼ éè½éï¼åäº«å¿æï¼èå¤©äºå¨ã',
+chooseWorld:'éæ©ä½ çä¸ç',soloSceneDesc:'ä¸ºä½ çç¬èªæç¨éæ©ä¸ä¸ªä¸ç',groupSceneDesc:'ä¸ºå¢ä½å¥æ³éæ©ä¸ä¸ªä¸ç',enterWorld:'è¿å¥ä¸ç',
+groupEnergy:'å¢ä½è½é',sendEnergy:'ä¼ éè½é',wave:'æ¥æ',bow:'é èº¬',groupSync:'å¢ä½åæ­¥',
+nickPlaceholder:'ä½ çæµç§°',pressPlay:'æä¸æ­æ¾å¼å§',selectSound:'éæ©é³ä¹',sendBtn:'åé',msgPlaceholder:'åéæ¶æ¯...',hideControls:'éèæ§å¶',showControls:'æ¾ç¤ºæ§å¶',
+qNamaste:'åå',qPeaceful:'å¹³é',qThanks:'æè°¢',qBeautiful:'ç¾å¥½',qBreathe:'å¼å¸',qLove:'ç±',
+qNamasteMsg:'ååç¤¼ \u{1F64F}',qPeacefulMsg:'æè§å¾å¹³é â¨',qThanksMsg:'è°¢è°¢ â¤ï¸',qBeautifulMsg:'ç¾å¥½çè½é \u{1F31F}',qBreatheMsg:'æ·±å¼å¸ \u{1F32C}ï¸',qLoveMsg:'ç±ä¸å \u{1F49C}',
+breatheIn:'å¸æ°...',hold:'å±æ¯...',breatheOut:'å¼æ°...',rest:'æ¾æ¾...',paused:'å·²æå',
+duration:'æ¶é¿',sessions:'æ¬¡æ°',energy:'è½é',reactions:'äºå¨',
+home:'é¦é¡µ',medAgain:'åæ¬¡å¥æ³',completeTitle:'ååç¤¼',completeDesc:'æ¯ä¸æ¬¡å¥æ³é½è®©ä½ ççµé­æ´å å¼ºå¤§ãåå¾å¥½ã',
+min5:'5åé',min10:'10åé',min15:'15åé',min30:'30åé',nonStop:'ä¸é´æ­',
+spiritsMed:'ä¸ªçµé­ä¸èµ·å¥æ³ä¸­',spiritMed:'ä¸ªçµé­å¥æ³ä¸­',connecting:'è¿æ¥ä¸­...',
+connectedLive:'å·²è¿æ¥å°å®æ¶å¢ä½å¥æ³ï¼',welcomeGroup:'æ¬¢è¿æ¥å°å¢ä½å¥æ³ï¼',
+groupSetupTitle:'å¢ä½å¥æ³è®¾ç½®',groupSetupDesc:'è¦ä¸çäººä¸èµ·å¥æ³ï¼è¯·è¿æ¥åè´¹çFirebaseé¡¹ç®ã',
+skipSim:'è·³è¿ï¼æ¨¡æï¼',connect:'è¿æ¥',configNeedURL:'éç½®å¿é¡»åå« databaseURL',configInvalid:'éç½®æ ¼å¼æ æãè¯·ç²è´´å®æ´çéç½®å¯¹è±¡ã',
+moodPeaceful:'å¹³é',moodGrateful:'ææ©',moodJoyful:'å¿«ä¹',moodFocused:'ä¸æ³¨',moodLoving:'æç±',moodSleepy:'å°å¦',
+sentEnergy:'ä¼ éäºè½éï¼',wavesAll:'åå¤§å®¶æ¥æ',bowsResp:'æ­æ¬å°é èº¬',
+syncActivated:'å¢ä½åæ­¥å·²æ¿æ´»ï¼å¤§å®¶ä¸èµ·å¼å¸...',energyFull:'å¢ä½è½éå·²æ»¡ï¼ææäººæåå°å±é¸£ï¼',
+appeared:'åºç°äº',joined:'å å¥äºå¥æ³',left:'ç¦»å¼äºå¥æ³',
+setMoodTo:'ä½ çå¿æè®¾ä¸º',isFeeling:'æå°',
+sceneNames:['ç¦æè±å­','æ¨±è±','æµ·ä¸æå','é­æ³æ£®æ','æéæäº','éè²æ¥åº'],
+trackNames:['ç»é¨','æµ·æµª','é¢éµ','å¤èè','æé´é¸é¸£','æºªæµ','é£é','ç¯ç«'],
+fbStep1:'åå¾',fbStep2:'åå»ºæ°é¡¹ç®ï¼åè´¹ Spark è®¡åï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'æµè¯æ¨¡å¼',fbStep4:'Project Settings â æ·»å  Web åºç¨ â å¤å¶éç½®',fbStep5:'å°éç½®å¯¹è±¡ç²è´´å°ä¸é¢',
+supportUs:'è¯·æä»¬åæ¯è¶ \u{1F375}',donateTitle:'å¸®å©ç¦æè±å­ä¿æåè´¹',donateDesc:'ç¦æè±å­å¯¹ææäººåè´¹å¼æ¾ãå¦æè¿çç©ºé´ä¸ºä½ å¸¦æ¥å¹³éï¼ä¸ä»½å°å°çæèµ è½å¸®å©æä»¬ç»§ç»­ä¸ºå¨ä¸ççå¥æ³èå®æ¤è¿åº§è±å­ã',donateBtn:'\u{1F375} è¯·æä»¬åæ¯è¶',donateNote:'100% ç¨äºç»´æç¦æè±å­è¿è¥ãéè¿ Stripe å®å¨æ¯ä»ã'},
 ms:{appTitle:'Taman Zen',appSub:'Cipta semangat anda. Cari ketenangan anda.',startMed:'Mula Meditasi',designChar:'Pilih Semangat Anda',pickCharDesc:'Pilih teman untuk perjalanan meditasi anda',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Batal',saveAndContinue:'Teruskan',choosePath:'Pilih Laluan Anda',
@@ -428,7 +428,7 @@ chooseWorld:'Pilih Dunia Anda',soloSceneDesc:'Pilih dunia untuk perjalanan solo 
 groupEnergy:'Tenaga Kumpulan',sendEnergy:'Hantar Tenaga',wave:'Lambai',bow:'Tunduk',groupSync:'Sinkron Kumpulan',
 nickPlaceholder:'Nama panggilan anda',pressPlay:'Tekan main untuk bermula',selectSound:'Pilih bunyi',sendBtn:'Hantar',msgPlaceholder:'Hantar mesej...',hideControls:'Sembunyikan Panel',showControls:'Tunjukkan Panel',
 qNamaste:'Namaste',qPeaceful:'Tenang',qThanks:'Terima Kasih',qBeautiful:'Cantik',qBreathe:'Bernafas',qLove:'Kasih',
-qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Rasa tenang ✨',qThanksMsg:'Terima kasih ❤️',qBeautifulMsg:'Tenaga yang cantik \u{1F31F}',qBreatheMsg:'Tarik nafas dalam \u{1F32C}️',qLoveMsg:'Kasih & cahaya \u{1F49C}',
+qNamasteMsg:'Namaste \u{1F64F}',qPeacefulMsg:'Rasa tenang â¨',qThanksMsg:'Terima kasih â¤ï¸',qBeautifulMsg:'Tenaga yang cantik \u{1F31F}',qBreatheMsg:'Tarik nafas dalam \u{1F32C}ï¸',qLoveMsg:'Kasih & cahaya \u{1F49C}',
 breatheIn:'Tarik nafas...',hold:'Tahan...',breatheOut:'Hembus nafas...',rest:'Rehat...',paused:'Dijeda',
 duration:'Tempoh',sessions:'Sesi',energy:'Tenaga',reactions:'Reaksi',
 home:'Utama',medAgain:'Meditasi Lagi',completeTitle:'Namaste',completeDesc:'Semangat anda semakin kuat dengan setiap sesi. Syabas.',
@@ -444,164 +444,164 @@ appeared:'muncul',joined:'menyertai meditasi',left:'meninggalkan meditasi',
 setMoodTo:'Anda menetapkan mood kepada',isFeeling:'berasa',
 sceneNames:['Taman Zen','Bunga Sakura','Cahaya Bulan Lautan','Hutan Ajaib','Nebula Kosmik','Matahari Terbit Emas'],
 trackNames:['Hujan Lembut','Ombak Laut','Mangkuk Nyanyian','Cengkerik Malam','Burung Hutan','Aliran Sungai','Loceng Angin','Unggun Api'],
-fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Mod ujian',fbStep4:'Project Settings → Tambah Web App → Salin konfigurasi',fbStep5:'Tampal objek konfigurasi di bawah',
+fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Mod ujian',fbStep4:'Project Settings â Tambah Web App â Salin konfigurasi',fbStep5:'Tampal objek konfigurasi di bawah',
 supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F375} Belanja Kami Teh',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.'},
-'zh-TW':{appTitle:'禪意花園',appSub:'創造你的靈魂，尋找內心的平靜。',startMed:'開始冥想',designChar:'選擇你的靈魂',pickCharDesc:'為你的冥想旅程選擇一個夥伴',
-charNames:['櫻','海','月','菩提','星'],
-cancel:'取消',saveAndContinue:'繼續',choosePath:'選擇你的道路',
-soloMed:'獨自冥想',soloDesc:'在你選擇的世界中獨自旅行。',groupMed:'團體冥想',groupDesc:'一起冥想，傳遞能量，分享心情，聊天互動。',
-chooseWorld:'選擇你的世界',soloSceneDesc:'為你的獨自旅程選擇一個世界',groupSceneDesc:'為團體冥想選擇一個世界',enterWorld:'進入世界',
-groupEnergy:'團體能量',sendEnergy:'傳遞能量',wave:'揮手',bow:'鞠躬',groupSync:'團體同步',
-nickPlaceholder:'你的暱稱',pressPlay:'按下播放開始',selectSound:'選擇音樂',sendBtn:'發送',msgPlaceholder:'發送訊息...',hideControls:'隱藏控制',showControls:'顯示控制',
-qNamaste:'合十',qPeaceful:'平靜',qThanks:'感謝',qBeautiful:'美好',qBreathe:'呼吸',qLove:'愛',
-qNamasteMsg:'合十禮 \u{1F64F}',qPeacefulMsg:'感覺很平靜 ✨',qThanksMsg:'謝謝 ❤️',qBeautifulMsg:'美好的能量 \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'愛與光 \u{1F49C}',
-breatheIn:'吸氣...',hold:'屏息...',breatheOut:'呼氣...',rest:'放鬆...',paused:'已暫停',
-duration:'時長',sessions:'次數',energy:'能量',reactions:'互動',
-home:'首頁',medAgain:'再次冥想',completeTitle:'合十禮',completeDesc:'每一次冥想都讓你的靈魂更加強大。做得好。',
-min5:'5分鐘',min10:'10分鐘',min15:'15分鐘',min30:'30分鐘',nonStop:'不間斷',
-spiritsMed:'個靈魂一起冥想中',spiritMed:'個靈魂冥想中',connecting:'連接中...',
-connectedLive:'已連接到即時團體冥想！',welcomeGroup:'歡迎來到團體冥想！',
-groupSetupTitle:'團體冥想設定',groupSetupDesc:'要與真人一起冥想，請連接免費的Firebase專案。',
-skipSim:'跳過（模擬）',connect:'連接',configNeedURL:'設定必須包含 databaseURL',configInvalid:'設定格式無效。請貼上完整的設定物件。',
-moodPeaceful:'平靜',moodGrateful:'感恩',moodJoyful:'快樂',moodFocused:'專注',moodLoving:'慈愛',moodSleepy:'困倦',
-sentEnergy:'傳遞了能量！',wavesAll:'向大家揮手',bowsResp:'恭敬地鞠躬',
-syncActivated:'團體同步已啟動！大家一起呼吸...',energyFull:'團體能量已滿！所有人感受到共鳴！',
-appeared:'出現了',joined:'加入了冥想',left:'離開了冥想',
-setMoodTo:'你的心情設為',isFeeling:'感到',
-sceneNames:['禪意花園','櫻花','海上月光','魔法森林','星際星雲','金色日出'],
-trackNames:['細雨','海浪','頌缽','夜蟋蟀','林間鳥鳴','溪流','風鈴','營火'],
-fbStep1:'前往',fbStep2:'建立新專案（免費 Spark 方案）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'測試模式',fbStep4:'Project Settings → 新增 Web 應用程式 → 複製設定',fbStep5:'將設定物件貼到下方',
-supportUs:'請我們喝杯茶 \u{1F375}',donateTitle:'幫助禪意花園保持免費',donateDesc:'禪意花園對所有人免費開放。如果這片空間為你帶來平靜，一份小小的捐贈能幫助我們繼續為全世界的冥想者守護這座花園。',donateBtn:'\u{1F375} 請我們喝杯茶',donateNote:'100% 用於維持禪意花園營運。透過 Stripe 安全付款。'},
-es:{appTitle:'Jardín Zen',appSub:'Crea tu espíritu. Encuentra tu paz.',startMed:'Comenzar Meditación',designChar:'Elige Tu Espíritu',pickCharDesc:'Elige un compañero para tu viaje de meditación',
+'zh-TW':{appTitle:'ç¦ªæè±å',appSub:'åµé ä½ çéé­ï¼å°æ¾å§å¿çå¹³éã',startMed:'éå§å¥æ³',designChar:'é¸æä½ çéé­',pickCharDesc:'çºä½ çå¥æ³æç¨é¸æä¸åå¤¥ä¼´',
+charNames:['æ«»','æµ·','æ','è©æ','æ'],
+cancel:'åæ¶',saveAndContinue:'ç¹¼çº',choosePath:'é¸æä½ çéè·¯',
+soloMed:'ç¨èªå¥æ³',soloDesc:'å¨ä½ é¸æçä¸çä¸­ç¨èªæè¡ã',groupMed:'åé«å¥æ³',groupDesc:'ä¸èµ·å¥æ³ï¼å³éè½éï¼åäº«å¿æï¼èå¤©äºåã',
+chooseWorld:'é¸æä½ çä¸ç',soloSceneDesc:'çºä½ çç¨èªæç¨é¸æä¸åä¸ç',groupSceneDesc:'çºåé«å¥æ³é¸æä¸åä¸ç',enterWorld:'é²å¥ä¸ç',
+groupEnergy:'åé«è½é',sendEnergy:'å³éè½é',wave:'æ®æ',bow:'é èº¬',groupSync:'åé«åæ­¥',
+nickPlaceholder:'ä½ çæ±ç¨±',pressPlay:'æä¸æ­æ¾éå§',selectSound:'é¸æé³æ¨',sendBtn:'ç¼é',msgPlaceholder:'ç¼éè¨æ¯...',hideControls:'é±èæ§å¶',showControls:'é¡¯ç¤ºæ§å¶',
+qNamaste:'åå',qPeaceful:'å¹³é',qThanks:'æè¬',qBeautiful:'ç¾å¥½',qBreathe:'å¼å¸',qLove:'æ',
+qNamasteMsg:'ååç¦® \u{1F64F}',qPeacefulMsg:'æè¦ºå¾å¹³é â¨',qThanksMsg:'è¬è¬ â¤ï¸',qBeautifulMsg:'ç¾å¥½çè½é \u{1F31F}',qBreatheMsg:'æ·±å¼å¸ \u{1F32C}ï¸',qLoveMsg:'æèå \u{1F49C}',
+breatheIn:'å¸æ°£...',hold:'å±æ¯...',breatheOut:'å¼æ°£...',rest:'æ¾é¬...',paused:'å·²æ«å',
+duration:'æé·',sessions:'æ¬¡æ¸',energy:'è½é',reactions:'äºå',
+home:'é¦é ',medAgain:'åæ¬¡å¥æ³',completeTitle:'ååç¦®',completeDesc:'æ¯ä¸æ¬¡å¥æ³é½è®ä½ çéé­æ´å å¼·å¤§ãåå¾å¥½ã',
+min5:'5åé',min10:'10åé',min15:'15åé',min30:'30åé',nonStop:'ä¸éæ·',
+spiritsMed:'åéé­ä¸èµ·å¥æ³ä¸­',spiritMed:'åéé­å¥æ³ä¸­',connecting:'é£æ¥ä¸­...',
+connectedLive:'å·²é£æ¥å°å³æåé«å¥æ³ï¼',welcomeGroup:'æ­¡è¿ä¾å°åé«å¥æ³ï¼',
+groupSetupTitle:'åé«å¥æ³è¨­å®',groupSetupDesc:'è¦èçäººä¸èµ·å¥æ³ï¼è«é£æ¥åè²»çFirebaseå°æ¡ã',
+skipSim:'è·³éï¼æ¨¡æ¬ï¼',connect:'é£æ¥',configNeedURL:'è¨­å®å¿é åå« databaseURL',configInvalid:'è¨­å®æ ¼å¼ç¡æãè«è²¼ä¸å®æ´çè¨­å®ç©ä»¶ã',
+moodPeaceful:'å¹³é',moodGrateful:'ææ©',moodJoyful:'å¿«æ¨',moodFocused:'å°æ³¨',moodLoving:'ææ',moodSleepy:'å°å¦',
+sentEnergy:'å³éäºè½éï¼',wavesAll:'åå¤§å®¶æ®æ',bowsResp:'æ­æ¬å°é èº¬',
+syncActivated:'åé«åæ­¥å·²ååï¼å¤§å®¶ä¸èµ·å¼å¸...',energyFull:'åé«è½éå·²æ»¿ï¼ææäººæåå°å±é³´ï¼',
+appeared:'åºç¾äº',joined:'å å¥äºå¥æ³',left:'é¢éäºå¥æ³',
+setMoodTo:'ä½ çå¿æè¨­çº',isFeeling:'æå°',
+sceneNames:['ç¦ªæè±å','æ«»è±','æµ·ä¸æå','é­æ³æ£®æ','æéæé²','éè²æ¥åº'],
+trackNames:['ç´°é¨','æµ·æµª','é ç¼½','å¤èè','æéé³¥é³´','æºªæµ','é¢¨é´','çç«'],
+fbStep1:'åå¾',fbStep2:'å»ºç«æ°å°æ¡ï¼åè²» Spark æ¹æ¡ï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'æ¸¬è©¦æ¨¡å¼',fbStep4:'Project Settings â æ°å¢ Web æç¨ç¨å¼ â è¤è£½è¨­å®',fbStep5:'å°è¨­å®ç©ä»¶è²¼å°ä¸æ¹',
+supportUs:'è«æååæ¯è¶ \u{1F375}',donateTitle:'å¹«å©ç¦ªæè±åä¿æåè²»',donateDesc:'ç¦ªæè±åå°ææäººåè²»éæ¾ãå¦æéçç©ºéçºä½ å¸¶ä¾å¹³éï¼ä¸ä»½å°å°çæè´è½å¹«å©æåç¹¼çºçºå¨ä¸ççå¥æ³èå®è­·éåº§è±åã',donateBtn:'\u{1F375} è«æååæ¯è¶',donateNote:'100% ç¨æ¼ç¶­æç¦ªæè±åçéãéé Stripe å®å¨ä»æ¬¾ã'},
+es:{appTitle:'JardÃ­n Zen',appSub:'Crea tu espÃ­ritu. Encuentra tu paz.',startMed:'Comenzar MeditaciÃ³n',designChar:'Elige Tu EspÃ­ritu',pickCharDesc:'Elige un compaÃ±ero para tu viaje de meditaciÃ³n',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Elige Tu Camino',
-soloMed:'Meditación Individual',soloDesc:'Un viaje personal en el mundo que elijas.',groupMed:'Meditación Grupal',groupDesc:'Mediten juntos. Envía energía, comparte estados de ánimo, chatea y reacciona.',
-chooseWorld:'Elige Tu Mundo',soloSceneDesc:'Elige un mundo para tu viaje individual',groupSceneDesc:'Elige un mundo para tu meditación grupal',enterWorld:'Entrar al Mundo',
-groupEnergy:'Energía Grupal',sendEnergy:'Enviar Energía',wave:'Saludar',bow:'Reverencia',groupSync:'Sincronía Grupal',
+soloMed:'MeditaciÃ³n Individual',soloDesc:'Un viaje personal en el mundo que elijas.',groupMed:'MeditaciÃ³n Grupal',groupDesc:'Mediten juntos. EnvÃ­a energÃ­a, comparte estados de Ã¡nimo, chatea y reacciona.',
+chooseWorld:'Elige Tu Mundo',soloSceneDesc:'Elige un mundo para tu viaje individual',groupSceneDesc:'Elige un mundo para tu meditaciÃ³n grupal',enterWorld:'Entrar al Mundo',
+groupEnergy:'EnergÃ­a Grupal',sendEnergy:'Enviar EnergÃ­a',wave:'Saludar',bow:'Reverencia',groupSync:'SincronÃ­a Grupal',
 nickPlaceholder:'Tu apodo',pressPlay:'Presiona play para comenzar',selectSound:'Selecciona un sonido',sendBtn:'Enviar',msgPlaceholder:'Enviar un mensaje...',hideControls:'Ocultar Controles',showControls:'Mostrar Controles',
-qNamaste:'Namasté',qPeaceful:'Paz',qThanks:'Gracias',qBeautiful:'Hermoso',qBreathe:'Respira',qLove:'Amor',
-qNamasteMsg:'Namasté \u{1F64F}',qPeacefulMsg:'Sintiendo paz ✨',qThanksMsg:'Gracias ❤️',qBeautifulMsg:'Energía hermosa \u{1F31F}',qBreatheMsg:'Respiraciones profundas \u{1F32C}️',qLoveMsg:'Amor y luz \u{1F49C}',
-breatheIn:'Inhala...',hold:'Sostén...',breatheOut:'Exhala...',rest:'Descansa...',paused:'Pausado',
-duration:'Duración',sessions:'Sesiones',energy:'Energía',reactions:'Reacciones',
-home:'Inicio',medAgain:'Meditar de Nuevo',completeTitle:'Namasté',completeDesc:'Tu espíritu se fortalece con cada sesión. Bien hecho.',
+qNamaste:'NamastÃ©',qPeaceful:'Paz',qThanks:'Gracias',qBeautiful:'Hermoso',qBreathe:'Respira',qLove:'Amor',
+qNamasteMsg:'NamastÃ© \u{1F64F}',qPeacefulMsg:'Sintiendo paz â¨',qThanksMsg:'Gracias â¤ï¸',qBeautifulMsg:'EnergÃ­a hermosa \u{1F31F}',qBreatheMsg:'Respiraciones profundas \u{1F32C}ï¸',qLoveMsg:'Amor y luz \u{1F49C}',
+breatheIn:'Inhala...',hold:'SostÃ©n...',breatheOut:'Exhala...',rest:'Descansa...',paused:'Pausado',
+duration:'DuraciÃ³n',sessions:'Sesiones',energy:'EnergÃ­a',reactions:'Reacciones',
+home:'Inicio',medAgain:'Meditar de Nuevo',completeTitle:'NamastÃ©',completeDesc:'Tu espÃ­ritu se fortalece con cada sesiÃ³n. Bien hecho.',
 min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Sin parar',
-spiritsMed:'espíritus meditando juntos',spiritMed:'espíritu meditando juntos',connecting:'Conectando...',
-connectedLive:'¡Conectado a meditación grupal en vivo!',welcomeGroup:'¡Bienvenido a la meditación grupal!',
-groupSetupTitle:'Configuración de Meditación Grupal',groupSetupDesc:'Para meditar con personas reales, conecta un proyecto Firebase gratuito.',
-skipSim:'Omitir (Simulado)',connect:'Conectar',configNeedURL:'La configuración debe incluir databaseURL',configInvalid:'Formato de configuración inválido. Pega el objeto de configuración completo.',
-moodPeaceful:'En paz',moodGrateful:'Agradecido',moodJoyful:'Alegre',moodFocused:'Enfocado',moodLoving:'Amoroso',moodSleepy:'Soñoliento',
-sentEnergy:'¡envió energía!',wavesAll:'saluda a todos',bowsResp:'hace una reverencia respetuosa',
-syncActivated:'¡Sincronía grupal activada! Todos respiran juntos...',energyFull:'¡La energía grupal está al 100%! ¡Todos sienten la resonancia!',
-appeared:'apareció',joined:'se unió a la meditación',left:'dejó la meditación',
-setMoodTo:'Estableciste tu estado de ánimo a',isFeeling:'se siente',
-sceneNames:['Jardín Zen','Flor de Cerezo','Luz de Luna Oceánica','Bosque Encantado','Nebulosa Cósmica','Amanecer Dorado'],
+spiritsMed:'espÃ­ritus meditando juntos',spiritMed:'espÃ­ritu meditando juntos',connecting:'Conectando...',
+connectedLive:'Â¡Conectado a meditaciÃ³n grupal en vivo!',welcomeGroup:'Â¡Bienvenido a la meditaciÃ³n grupal!',
+groupSetupTitle:'ConfiguraciÃ³n de MeditaciÃ³n Grupal',groupSetupDesc:'Para meditar con personas reales, conecta un proyecto Firebase gratuito.',
+skipSim:'Omitir (Simulado)',connect:'Conectar',configNeedURL:'La configuraciÃ³n debe incluir databaseURL',configInvalid:'Formato de configuraciÃ³n invÃ¡lido. Pega el objeto de configuraciÃ³n completo.',
+moodPeaceful:'En paz',moodGrateful:'Agradecido',moodJoyful:'Alegre',moodFocused:'Enfocado',moodLoving:'Amoroso',moodSleepy:'SoÃ±oliento',
+sentEnergy:'Â¡enviÃ³ energÃ­a!',wavesAll:'saluda a todos',bowsResp:'hace una reverencia respetuosa',
+syncActivated:'Â¡SincronÃ­a grupal activada! Todos respiran juntos...',energyFull:'Â¡La energÃ­a grupal estÃ¡ al 100%! Â¡Todos sienten la resonancia!',
+appeared:'apareciÃ³',joined:'se uniÃ³ a la meditaciÃ³n',left:'dejÃ³ la meditaciÃ³n',
+setMoodTo:'Estableciste tu estado de Ã¡nimo a',isFeeling:'se siente',
+sceneNames:['JardÃ­n Zen','Flor de Cerezo','Luz de Luna OceÃ¡nica','Bosque Encantado','Nebulosa CÃ³smica','Amanecer Dorado'],
 trackNames:['Lluvia Suave','Olas del Mar','Cuenco Tibetano','Grillos Nocturnos','Aves del Bosque','Arroyo','Campanas de Viento','Fogata'],
-fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de prueba',fbStep4:'Project Settings → Agregar Web App → Copiar la configuración',fbStep5:'Pega el objeto de configuración abajo',
-supportUs:'Invítanos un Té \u{1F375}',donateTitle:'Ayuda a Mantener Jardín Zen Gratis',donateDesc:'Jardín Zen es gratis para todos. Si este espacio te brinda paz, una pequeña donación nos ayuda a mantener el jardín creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} Invítanos un Té',donateNote:'100% se destina a mantener Jardín Zen. Pago seguro vía Stripe.'},
-pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espírito. Encontre a sua paz.',startMed:'Iniciar Meditação',designChar:'Escolha o Seu Espírito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditação',
+fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Modo de prueba',fbStep4:'Project Settings â Agregar Web App â Copiar la configuraciÃ³n',fbStep5:'Pega el objeto de configuraciÃ³n abajo',
+supportUs:'InvÃ­tanos un TÃ© \u{1F375}',donateTitle:'Ayuda a Mantener JardÃ­n Zen Gratis',donateDesc:'JardÃ­n Zen es gratis para todos. Si este espacio te brinda paz, una pequeÃ±a donaciÃ³n nos ayuda a mantener el jardÃ­n creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} InvÃ­tanos un TÃ©',donateNote:'100% se destina a mantener JardÃ­n Zen. Pago seguro vÃ­a Stripe.'},
+pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espÃ­rito. Encontre a sua paz.',startMed:'Iniciar MeditaÃ§Ã£o',designChar:'Escolha o Seu EspÃ­rito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditaÃ§Ã£o',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Escolha o Seu Caminho',
-soloMed:'Meditação Individual',soloDesc:'Uma jornada pessoal no mundo que escolher.',groupMed:'Meditação em Grupo',groupDesc:'Meditem juntos. Envie energia, partilhe sentimentos, converse e reaja.',
-chooseWorld:'Escolha o Seu Mundo',soloSceneDesc:'Escolha um mundo para a sua jornada individual',groupSceneDesc:'Escolha um mundo para a meditação em grupo',enterWorld:'Entrar no Mundo',
-groupEnergy:'Energia do Grupo',sendEnergy:'Enviar Energia',wave:'Acenar',bow:'Reverência',groupSync:'Sincronia do Grupo',
-nickPlaceholder:'O seu apelido',pressPlay:'Prima play para começar',selectSound:'Selecione um som',sendBtn:'Enviar',msgPlaceholder:'Enviar uma mensagem...',hideControls:'Ocultar Controlos',showControls:'Mostrar Controlos',
-qNamaste:'Namasté',qPeaceful:'Paz',qThanks:'Obrigado',qBeautiful:'Bonito',qBreathe:'Respire',qLove:'Amor',
-qNamasteMsg:'Namasté \u{1F64F}',qPeacefulMsg:'Sentindo paz ✨',qThanksMsg:'Obrigado ❤️',qBeautifulMsg:'Energia bonita \u{1F31F}',qBreatheMsg:'Respirações profundas \u{1F32C}️',qLoveMsg:'Amor e luz \u{1F49C}',
+soloMed:'MeditaÃ§Ã£o Individual',soloDesc:'Uma jornada pessoal no mundo que escolher.',groupMed:'MeditaÃ§Ã£o em Grupo',groupDesc:'Meditem juntos. Envie energia, partilhe sentimentos, converse e reaja.',
+chooseWorld:'Escolha o Seu Mundo',soloSceneDesc:'Escolha um mundo para a sua jornada individual',groupSceneDesc:'Escolha um mundo para a meditaÃ§Ã£o em grupo',enterWorld:'Entrar no Mundo',
+groupEnergy:'Energia do Grupo',sendEnergy:'Enviar Energia',wave:'Acenar',bow:'ReverÃªncia',groupSync:'Sincronia do Grupo',
+nickPlaceholder:'O seu apelido',pressPlay:'Prima play para comeÃ§ar',selectSound:'Selecione um som',sendBtn:'Enviar',msgPlaceholder:'Enviar uma mensagem...',hideControls:'Ocultar Controlos',showControls:'Mostrar Controlos',
+qNamaste:'NamastÃ©',qPeaceful:'Paz',qThanks:'Obrigado',qBeautiful:'Bonito',qBreathe:'Respire',qLove:'Amor',
+qNamasteMsg:'NamastÃ© \u{1F64F}',qPeacefulMsg:'Sentindo paz â¨',qThanksMsg:'Obrigado â¤ï¸',qBeautifulMsg:'Energia bonita \u{1F31F}',qBreatheMsg:'RespiraÃ§Ãµes profundas \u{1F32C}ï¸',qLoveMsg:'Amor e luz \u{1F49C}',
 breatheIn:'Inspire...',hold:'Segure...',breatheOut:'Expire...',rest:'Descanse...',paused:'Pausado',
-duration:'Duração',sessions:'Sessões',energy:'Energia',reactions:'Reações',
-home:'Início',medAgain:'Meditar Novamente',completeTitle:'Namasté',completeDesc:'O seu espírito fortalece-se a cada sessão. Muito bem.',
+duration:'DuraÃ§Ã£o',sessions:'SessÃµes',energy:'Energia',reactions:'ReaÃ§Ãµes',
+home:'InÃ­cio',medAgain:'Meditar Novamente',completeTitle:'NamastÃ©',completeDesc:'O seu espÃ­rito fortalece-se a cada sessÃ£o. Muito bem.',
 min5:'5 min',min10:'10 min',min15:'15 min',min30:'30 min',nonStop:'Sem parar',
-spiritsMed:'espíritos meditando juntos',spiritMed:'espírito meditando juntos',connecting:'A conectar...',
-connectedLive:'Conectado à meditação em grupo ao vivo!',welcomeGroup:'Bem-vindo à meditação em grupo!',
-groupSetupTitle:'Configuração de Meditação em Grupo',groupSetupDesc:'Para meditar com pessoas reais, conecte um projeto Firebase gratuito.',
-skipSim:'Pular (Simulado)',connect:'Conectar',configNeedURL:'A configuração deve incluir databaseURL',configInvalid:'Formato de configuração inválido. Cole o objeto de configuração completo.',
+spiritsMed:'espÃ­ritos meditando juntos',spiritMed:'espÃ­rito meditando juntos',connecting:'A conectar...',
+connectedLive:'Conectado Ã  meditaÃ§Ã£o em grupo ao vivo!',welcomeGroup:'Bem-vindo Ã  meditaÃ§Ã£o em grupo!',
+groupSetupTitle:'ConfiguraÃ§Ã£o de MeditaÃ§Ã£o em Grupo',groupSetupDesc:'Para meditar com pessoas reais, conecte um projeto Firebase gratuito.',
+skipSim:'Pular (Simulado)',connect:'Conectar',configNeedURL:'A configuraÃ§Ã£o deve incluir databaseURL',configInvalid:'Formato de configuraÃ§Ã£o invÃ¡lido. Cole o objeto de configuraÃ§Ã£o completo.',
 moodPeaceful:'Em paz',moodGrateful:'Grato',moodJoyful:'Alegre',moodFocused:'Focado',moodLoving:'Amoroso',moodSleepy:'Sonolento',
-sentEnergy:'enviou energia!',wavesAll:'acena para todos',bowsResp:'faz uma reverência respeitosa',
-syncActivated:'Sincronia do grupo ativada! Todos respiram juntos...',energyFull:'A energia do grupo está a 100%! Todos sentem a ressonância!',
-appeared:'apareceu',joined:'juntou-se à meditação',left:'saiu da meditação',
-setMoodTo:'Definiu o seu estado de espírito para',isFeeling:'está sentindo',
-sceneNames:['Jardim Zen','Flor de Cerejeira','Luar Oceânico','Floresta Encantada','Nebulosa Cósmica','Nascer do Sol Dourado'],
-trackNames:['Chuva Suave','Ondas do Mar','Tigela Tibetana','Grilos Noturnos','Pássaros da Floresta','Riacho','Sinos de Vento','Fogueira'],
-fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de teste',fbStep4:'Project Settings → Adicionar Web App → Copiar a configuração',fbStep5:'Cole o objeto de configuração abaixo',
-supportUs:'Ofereça-nos um Chá \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen é gratuito para todos. Se este espaço lhe traz paz, uma pequena doação ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} Ofereça-nos um Chá',donateNote:'100% é destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
-hi:{appTitle:'ज़ेन गार्डन',appSub:'अपनी आत्मा बनाएँ। अपनी शांति पाएँ।',startMed:'ध्यान शुरू करें',designChar:'अपनी आत्मा चुनें',pickCharDesc:'अपनी ध्यान यात्रा के लिए एक साथी चुनें',
+sentEnergy:'enviou energia!',wavesAll:'acena para todos',bowsResp:'faz uma reverÃªncia respeitosa',
+syncActivated:'Sincronia do grupo ativada! Todos respiram juntos...',energyFull:'A energia do grupo estÃ¡ a 100%! Todos sentem a ressonÃ¢ncia!',
+appeared:'apareceu',joined:'juntou-se Ã  meditaÃ§Ã£o',left:'saiu da meditaÃ§Ã£o',
+setMoodTo:'Definiu o seu estado de espÃ­rito para',isFeeling:'estÃ¡ sentindo',
+sceneNames:['Jardim Zen','Flor de Cerejeira','Luar OceÃ¢nico','Floresta Encantada','Nebulosa CÃ³smica','Nascer do Sol Dourado'],
+trackNames:['Chuva Suave','Ondas do Mar','Tigela Tibetana','Grilos Noturnos','PÃ¡ssaros da Floresta','Riacho','Sinos de Vento','Fogueira'],
+fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Modo de teste',fbStep4:'Project Settings â Adicionar Web App â Copiar a configuraÃ§Ã£o',fbStep5:'Cole o objeto de configuraÃ§Ã£o abaixo',
+supportUs:'OfereÃ§a-nos um ChÃ¡ \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen Ã© gratuito para todos. Se este espaÃ§o lhe traz paz, uma pequena doaÃ§Ã£o ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} OfereÃ§a-nos um ChÃ¡',donateNote:'100% Ã© destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
+hi:{appTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨',appSub:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤¬à¤¨à¤¾à¤à¤à¥¤ à¤à¤ªà¤¨à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤ªà¤¾à¤à¤à¥¤',startMed:'à¤§à¥à¤¯à¤¾à¤¨ à¤¶à¥à¤°à¥ à¤à¤°à¥à¤',designChar:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤à¥à¤¨à¥à¤',pickCharDesc:'à¤à¤ªà¤¨à¥ à¤§à¥à¤¯à¤¾à¤¨ à¤¯à¤¾à¤¤à¥à¤°à¤¾ à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¸à¤¾à¤¥à¥ à¤à¥à¤¨à¥à¤',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
-cancel:'रद्द करें',saveAndContinue:'जारी रखें',choosePath:'अपना मार्ग चुनें',
-soloMed:'एकल ध्यान',soloDesc:'अपनी चुनी हुई दुनिया में एक व्यक्तिगत यात्रा।',groupMed:'सामूहिक ध्यान',groupDesc:'एक साथ ध्यान करें। ऊर्जा भेजें, मनोदशा साझा करें, चैट करें और प्रतिक्रिया दें।',
-chooseWorld:'अपनी दुनिया चुनें',soloSceneDesc:'अपनी एकल यात्रा के लिए एक दुनिया चुनें',groupSceneDesc:'अपने सामूहिक ध्यान के लिए एक दुनिया चुनें',enterWorld:'दुनिया में प्रवेश करें',
-groupEnergy:'सामूहिक ऊर्जा',sendEnergy:'ऊर्जा भेजें',wave:'हाथ हिलाएँ',bow:'नमन',groupSync:'सामूहिक तालमेल',
-nickPlaceholder:'आपका उपनाम',pressPlay:'शुरू करने के लिए प्ले दबाएँ',selectSound:'एक ध्वनि चुनें',sendBtn:'भेजें',msgPlaceholder:'संदेश भेजें...',hideControls:'नियंत्रण छुपाएँ',showControls:'नियंत्रण दिखाएँ',
-qNamaste:'नमस्ते',qPeaceful:'शांत',qThanks:'धन्यवाद',qBeautiful:'सुंदर',qBreathe:'साँस',qLove:'प्रेम',
-qNamasteMsg:'नमस्ते \u{1F64F}',qPeacefulMsg:'शांति अनुभव कर रहे हैं ✨',qThanksMsg:'धन्यवाद ❤️',qBeautifulMsg:'सुंदर ऊर्जा \u{1F31F}',qBreatheMsg:'गहरी साँसें \u{1F32C}️',qLoveMsg:'प्रेम और प्रकाश \u{1F49C}',
-breatheIn:'साँस लें...',hold:'रोकें...',breatheOut:'साँस छोड़ें...',rest:'विश्राम...',paused:'रुका हुआ',
-duration:'अवधि',sessions:'सत्र',energy:'ऊर्जा',reactions:'प्रतिक्रियाएँ',
-home:'होम',medAgain:'फिर से ध्यान करें',completeTitle:'नमस्ते',completeDesc:'हर सत्र के साथ आपकी आत्मा और मज़बूत होती है। शाबाश।',
-min5:'5 मिनट',min10:'10 मिनट',min15:'15 मिनट',min30:'30 मिनट',nonStop:'लगातार',
-spiritsMed:'आत्माएँ एक साथ ध्यान कर रही हैं',spiritMed:'आत्मा ध्यान कर रही है',connecting:'जुड़ रहा है...',
-connectedLive:'लाइव सामूहिक ध्यान से जुड़ गए!',welcomeGroup:'सामूहिक ध्यान में स्वागत है!',
-groupSetupTitle:'सामूहिक ध्यान सेटअप',groupSetupDesc:'असली लोगों के साथ ध्यान करने के लिए, एक मुफ़्त Firebase प्रोजेक्ट कनेक्ट करें।',
-skipSim:'छोड़ें (सिम्युलेटेड)',connect:'कनेक्ट करें',configNeedURL:'कॉन्फ़िग में databaseURL होना चाहिए',configInvalid:'अमान्य कॉन्फ़िग प्रारूप। पूरा कॉन्फ़िग ऑब्जेक्ट पेस्ट करें।',
-moodPeaceful:'शांत',moodGrateful:'कृतज्ञ',moodJoyful:'प्रसन्न',moodFocused:'केंद्रित',moodLoving:'प्रेमपूर्ण',moodSleepy:'नींदासा',
-sentEnergy:'ऊर्जा भेजी!',wavesAll:'सभी को हाथ हिलाते हैं',bowsResp:'सम्मान से नमन करते हैं',
-syncActivated:'सामूहिक तालमेल सक्रिय! सभी एक साथ साँस लेते हैं...',energyFull:'सामूहिक ऊर्जा 100% पर है! सभी अनुनाद महसूस करते हैं!',
-appeared:'प्रकट हुए',joined:'ध्यान में शामिल हुए',left:'ध्यान से चले गए',
-setMoodTo:'आपने अपनी मनोदशा बदली',isFeeling:'महसूस कर रहे हैं',
-sceneNames:['ज़ेन गार्डन','चेरी ब्लॉसम','समुद्री चाँदनी','जादुई वन','ब्रह्मांडीय नीहारिका','सुनहरी सुबह'],
-trackNames:['हल्की बारिश','समुद्री लहरें','गायन कटोरा','रात के झींगुर','वन पक्षी','नदी धारा','पवन घंटियाँ','अलाव'],
-fbStep1:'जाएँ',fbStep2:'एक नया प्रोजेक्ट बनाएँ (मुफ़्त Spark प्लान)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'टेस्ट मोड',fbStep4:'Project Settings → Web App जोड़ें → कॉन्फ़िग कॉपी करें',fbStep5:'नीचे कॉन्फ़िग ऑब्जेक्ट पेस्ट करें',
-supportUs:'हमें एक चाय पिलाएँ \u{1F375}',donateTitle:'ज़ेन गार्डन को मुफ़्त रखने में मदद करें',donateDesc:'ज़ेन गार्डन सभी के लिए मुफ़्त है। अगर यह स्थान आपको शांति देता है, तो एक छोटा सा दान हमें दुनिया भर के ध्यानियों के लिए इस बगीचे को बनाए रखने में मदद करता है।',donateBtn:'\u{1F375} हमें एक चाय पिलाएँ',donateNote:'100% ज़ेन गार्डन के संचालन में जाता है। Stripe के माध्यम से सुरक्षित भुगतान।'},
-ja:{appTitle:'禅ガーデン',appSub:'あなたの魂を創り、心の平和を見つけましょう。',startMed:'瞑想を始める',designChar:'スピリットを選ぶ',pickCharDesc:'瞑想の旅のパートナーを選びましょう',
+cancel:'à¤°à¤¦à¥à¤¦ à¤à¤°à¥à¤',saveAndContinue:'à¤à¤¾à¤°à¥ à¤°à¤à¥à¤',choosePath:'à¤à¤ªà¤¨à¤¾ à¤®à¤¾à¤°à¥à¤ à¤à¥à¤¨à¥à¤',
+soloMed:'à¤à¤à¤² à¤§à¥à¤¯à¤¾à¤¨',soloDesc:'à¤à¤ªà¤¨à¥ à¤à¥à¤¨à¥ à¤¹à¥à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤®à¥à¤ à¤à¤ à¤µà¥à¤¯à¤à¥à¤¤à¤¿à¤à¤¤ à¤¯à¤¾à¤¤à¥à¤°à¤¾à¥¤',groupMed:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤§à¥à¤¯à¤¾à¤¨',groupDesc:'à¤à¤ à¤¸à¤¾à¤¥ à¤§à¥à¤¯à¤¾à¤¨ à¤à¤°à¥à¤à¥¤ à¤à¤°à¥à¤à¤¾ à¤­à¥à¤à¥à¤, à¤®à¤¨à¥à¤¦à¤¶à¤¾ à¤¸à¤¾à¤à¤¾ à¤à¤°à¥à¤, à¤à¥à¤ à¤à¤°à¥à¤ à¤à¤° à¤ªà¥à¤°à¤¤à¤¿à¤à¥à¤°à¤¿à¤¯à¤¾ à¤¦à¥à¤à¥¤',
+chooseWorld:'à¤à¤ªà¤¨à¥ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤à¥à¤¨à¥à¤',soloSceneDesc:'à¤à¤ªà¤¨à¥ à¤à¤à¤² à¤¯à¤¾à¤¤à¥à¤°à¤¾ à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤à¥à¤¨à¥à¤',groupSceneDesc:'à¤à¤ªà¤¨à¥ à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤§à¥à¤¯à¤¾à¤¨ à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤à¥à¤¨à¥à¤',enterWorld:'à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤®à¥à¤ à¤ªà¥à¤°à¤µà¥à¤¶ à¤à¤°à¥à¤',
+groupEnergy:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤à¤°à¥à¤à¤¾',sendEnergy:'à¤à¤°à¥à¤à¤¾ à¤­à¥à¤à¥à¤',wave:'à¤¹à¤¾à¤¥ à¤¹à¤¿à¤²à¤¾à¤à¤',bow:'à¤¨à¤®à¤¨',groupSync:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤¤à¤¾à¤²à¤®à¥à¤²',
+nickPlaceholder:'à¤à¤ªà¤à¤¾ à¤à¤ªà¤¨à¤¾à¤®',pressPlay:'à¤¶à¥à¤°à¥ à¤à¤°à¤¨à¥ à¤à¥ à¤²à¤¿à¤ à¤ªà¥à¤²à¥ à¤¦à¤¬à¤¾à¤à¤',selectSound:'à¤à¤ à¤§à¥à¤µà¤¨à¤¿ à¤à¥à¤¨à¥à¤',sendBtn:'à¤­à¥à¤à¥à¤',msgPlaceholder:'à¤¸à¤à¤¦à¥à¤¶ à¤­à¥à¤à¥à¤...',hideControls:'à¤¨à¤¿à¤¯à¤à¤¤à¥à¤°à¤£ à¤à¥à¤ªà¤¾à¤à¤',showControls:'à¤¨à¤¿à¤¯à¤à¤¤à¥à¤°à¤£ à¤¦à¤¿à¤à¤¾à¤à¤',
+qNamaste:'à¤¨à¤®à¤¸à¥à¤¤à¥',qPeaceful:'à¤¶à¤¾à¤à¤¤',qThanks:'à¤§à¤¨à¥à¤¯à¤µà¤¾à¤¦',qBeautiful:'à¤¸à¥à¤à¤¦à¤°',qBreathe:'à¤¸à¤¾à¤à¤¸',qLove:'à¤ªà¥à¤°à¥à¤®',
+qNamasteMsg:'à¤¨à¤®à¤¸à¥à¤¤à¥ \u{1F64F}',qPeacefulMsg:'à¤¶à¤¾à¤à¤¤à¤¿ à¤à¤¨à¥à¤­à¤µ à¤à¤° à¤°à¤¹à¥ à¤¹à¥à¤ â¨',qThanksMsg:'à¤§à¤¨à¥à¤¯à¤µà¤¾à¤¦ â¤ï¸',qBeautifulMsg:'à¤¸à¥à¤à¤¦à¤° à¤à¤°à¥à¤à¤¾ \u{1F31F}',qBreatheMsg:'à¤à¤¹à¤°à¥ à¤¸à¤¾à¤à¤¸à¥à¤ \u{1F32C}ï¸',qLoveMsg:'à¤ªà¥à¤°à¥à¤® à¤à¤° à¤ªà¥à¤°à¤à¤¾à¤¶ \u{1F49C}',
+breatheIn:'à¤¸à¤¾à¤à¤¸ à¤²à¥à¤...',hold:'à¤°à¥à¤à¥à¤...',breatheOut:'à¤¸à¤¾à¤à¤¸ à¤à¥à¤¡à¤¼à¥à¤...',rest:'à¤µà¤¿à¤¶à¥à¤°à¤¾à¤®...',paused:'à¤°à¥à¤à¤¾ à¤¹à¥à¤',
+duration:'à¤à¤µà¤§à¤¿',sessions:'à¤¸à¤¤à¥à¤°',energy:'à¤à¤°à¥à¤à¤¾',reactions:'à¤ªà¥à¤°à¤¤à¤¿à¤à¥à¤°à¤¿à¤¯à¤¾à¤à¤',
+home:'à¤¹à¥à¤®',medAgain:'à¤«à¤¿à¤° à¤¸à¥ à¤§à¥à¤¯à¤¾à¤¨ à¤à¤°à¥à¤',completeTitle:'à¤¨à¤®à¤¸à¥à¤¤à¥',completeDesc:'à¤¹à¤° à¤¸à¤¤à¥à¤° à¤à¥ à¤¸à¤¾à¤¥ à¤à¤ªà¤à¥ à¤à¤¤à¥à¤®à¤¾ à¤à¤° à¤®à¤à¤¼à¤¬à¥à¤¤ à¤¹à¥à¤¤à¥ à¤¹à¥à¥¤ à¤¶à¤¾à¤¬à¤¾à¤¶à¥¤',
+min5:'5 à¤®à¤¿à¤¨à¤',min10:'10 à¤®à¤¿à¤¨à¤',min15:'15 à¤®à¤¿à¤¨à¤',min30:'30 à¤®à¤¿à¤¨à¤',nonStop:'à¤²à¤à¤¾à¤¤à¤¾à¤°',
+spiritsMed:'à¤à¤¤à¥à¤®à¤¾à¤à¤ à¤à¤ à¤¸à¤¾à¤¥ à¤§à¥à¤¯à¤¾à¤¨ à¤à¤° à¤°à¤¹à¥ à¤¹à¥à¤',spiritMed:'à¤à¤¤à¥à¤®à¤¾ à¤§à¥à¤¯à¤¾à¤¨ à¤à¤° à¤°à¤¹à¥ à¤¹à¥',connecting:'à¤à¥à¤¡à¤¼ à¤°à¤¹à¤¾ à¤¹à¥...',
+connectedLive:'à¤²à¤¾à¤à¤µ à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤§à¥à¤¯à¤¾à¤¨ à¤¸à¥ à¤à¥à¤¡à¤¼ à¤à¤!',welcomeGroup:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤§à¥à¤¯à¤¾à¤¨ à¤®à¥à¤ à¤¸à¥à¤µà¤¾à¤à¤¤ à¤¹à¥!',
+groupSetupTitle:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤§à¥à¤¯à¤¾à¤¨ à¤¸à¥à¤à¤à¤ª',groupSetupDesc:'à¤à¤¸à¤²à¥ à¤²à¥à¤à¥à¤ à¤à¥ à¤¸à¤¾à¤¥ à¤§à¥à¤¯à¤¾à¤¨ à¤à¤°à¤¨à¥ à¤à¥ à¤²à¤¿à¤, à¤à¤ à¤®à¥à¤«à¤¼à¥à¤¤ Firebase à¤ªà¥à¤°à¥à¤à¥à¤à¥à¤ à¤à¤¨à¥à¤à¥à¤ à¤à¤°à¥à¤à¥¤',
+skipSim:'à¤à¥à¤¡à¤¼à¥à¤ (à¤¸à¤¿à¤®à¥à¤¯à¥à¤²à¥à¤à¥à¤¡)',connect:'à¤à¤¨à¥à¤à¥à¤ à¤à¤°à¥à¤',configNeedURL:'à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤®à¥à¤ databaseURL à¤¹à¥à¤¨à¤¾ à¤à¤¾à¤¹à¤¿à¤',configInvalid:'à¤à¤®à¤¾à¤¨à¥à¤¯ à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤ªà¥à¤°à¤¾à¤°à¥à¤ªà¥¤ à¤ªà¥à¤°à¤¾ à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤à¤¬à¥à¤à¥à¤à¥à¤ à¤ªà¥à¤¸à¥à¤ à¤à¤°à¥à¤à¥¤',
+moodPeaceful:'à¤¶à¤¾à¤à¤¤',moodGrateful:'à¤à¥à¤¤à¤à¥à¤',moodJoyful:'à¤ªà¥à¤°à¤¸à¤¨à¥à¤¨',moodFocused:'à¤à¥à¤à¤¦à¥à¤°à¤¿à¤¤',moodLoving:'à¤ªà¥à¤°à¥à¤®à¤ªà¥à¤°à¥à¤£',moodSleepy:'à¤¨à¥à¤à¤¦à¤¾à¤¸à¤¾',
+sentEnergy:'à¤à¤°à¥à¤à¤¾ à¤­à¥à¤à¥!',wavesAll:'à¤¸à¤­à¥ à¤à¥ à¤¹à¤¾à¤¥ à¤¹à¤¿à¤²à¤¾à¤¤à¥ à¤¹à¥à¤',bowsResp:'à¤¸à¤®à¥à¤®à¤¾à¤¨ à¤¸à¥ à¤¨à¤®à¤¨ à¤à¤°à¤¤à¥ à¤¹à¥à¤',
+syncActivated:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤¤à¤¾à¤²à¤®à¥à¤² à¤¸à¤à¥à¤°à¤¿à¤¯! à¤¸à¤­à¥ à¤à¤ à¤¸à¤¾à¤¥ à¤¸à¤¾à¤à¤¸ à¤²à¥à¤¤à¥ à¤¹à¥à¤...',energyFull:'à¤¸à¤¾à¤®à¥à¤¹à¤¿à¤ à¤à¤°à¥à¤à¤¾ 100% à¤ªà¤° à¤¹à¥! à¤¸à¤­à¥ à¤à¤¨à¥à¤¨à¤¾à¤¦ à¤®à¤¹à¤¸à¥à¤¸ à¤à¤°à¤¤à¥ à¤¹à¥à¤!',
+appeared:'à¤ªà¥à¤°à¤à¤ à¤¹à¥à¤',joined:'à¤§à¥à¤¯à¤¾à¤¨ à¤®à¥à¤ à¤¶à¤¾à¤®à¤¿à¤² à¤¹à¥à¤',left:'à¤§à¥à¤¯à¤¾à¤¨ à¤¸à¥ à¤à¤²à¥ à¤à¤',
+setMoodTo:'à¤à¤ªà¤¨à¥ à¤à¤ªà¤¨à¥ à¤®à¤¨à¥à¤¦à¤¶à¤¾ à¤¬à¤¦à¤²à¥',isFeeling:'à¤®à¤¹à¤¸à¥à¤¸ à¤à¤° à¤°à¤¹à¥ à¤¹à¥à¤',
+sceneNames:['à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨','à¤à¥à¤°à¥ à¤¬à¥à¤²à¥à¤¸à¤®','à¤¸à¤®à¥à¤¦à¥à¤°à¥ à¤à¤¾à¤à¤¦à¤¨à¥','à¤à¤¾à¤¦à¥à¤ à¤µà¤¨','à¤¬à¥à¤°à¤¹à¥à¤®à¤¾à¤à¤¡à¥à¤¯ à¤¨à¥à¤¹à¤¾à¤°à¤¿à¤à¤¾','à¤¸à¥à¤¨à¤¹à¤°à¥ à¤¸à¥à¤¬à¤¹'],
+trackNames:['à¤¹à¤²à¥à¤à¥ à¤¬à¤¾à¤°à¤¿à¤¶','à¤¸à¤®à¥à¤¦à¥à¤°à¥ à¤²à¤¹à¤°à¥à¤','à¤à¤¾à¤¯à¤¨ à¤à¤à¥à¤°à¤¾','à¤°à¤¾à¤¤ à¤à¥ à¤à¥à¤à¤à¥à¤°','à¤µà¤¨ à¤ªà¤à¥à¤·à¥','à¤¨à¤¦à¥ à¤§à¤¾à¤°à¤¾','à¤ªà¤µà¤¨ à¤à¤à¤à¤¿à¤¯à¤¾à¤','à¤à¤²à¤¾à¤µ'],
+fbStep1:'à¤à¤¾à¤à¤',fbStep2:'à¤à¤ à¤¨à¤¯à¤¾ à¤ªà¥à¤°à¥à¤à¥à¤à¥à¤ à¤¬à¤¨à¤¾à¤à¤ (à¤®à¥à¤«à¤¼à¥à¤¤ Spark à¤ªà¥à¤²à¤¾à¤¨)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'à¤à¥à¤¸à¥à¤ à¤®à¥à¤¡',fbStep4:'Project Settings â Web App à¤à¥à¤¡à¤¼à¥à¤ â à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤à¥à¤ªà¥ à¤à¤°à¥à¤',fbStep5:'à¤¨à¥à¤à¥ à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤à¤¬à¥à¤à¥à¤à¥à¤ à¤ªà¥à¤¸à¥à¤ à¤à¤°à¥à¤',
+supportUs:'à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤ \u{1F375}',donateTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤®à¥à¤«à¤¼à¥à¤¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¥à¤',donateDesc:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤¸à¤­à¥ à¤à¥ à¤²à¤¿à¤ à¤®à¥à¤«à¤¼à¥à¤¤ à¤¹à¥à¥¤ à¤à¤à¤° à¤¯à¤¹ à¤¸à¥à¤¥à¤¾à¤¨ à¤à¤ªà¤à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤¦à¥à¤¤à¤¾ à¤¹à¥, à¤¤à¥ à¤à¤ à¤à¥à¤à¤¾ à¤¸à¤¾ à¤¦à¤¾à¤¨ à¤¹à¤®à¥à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤­à¤° à¤à¥ à¤§à¥à¤¯à¤¾à¤¨à¤¿à¤¯à¥à¤ à¤à¥ à¤²à¤¿à¤ à¤à¤¸ à¤¬à¤à¥à¤à¥ à¤à¥ à¤¬à¤¨à¤¾à¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¤¤à¤¾ à¤¹à¥à¥¤',donateBtn:'\u{1F375} à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤',donateNote:'100% à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤¸à¤à¤à¤¾à¤²à¤¨ à¤®à¥à¤ à¤à¤¾à¤¤à¤¾ à¤¹à¥à¥¤ Stripe à¤à¥ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥ à¤¸à¥à¤°à¤à¥à¤·à¤¿à¤¤ à¤­à¥à¤à¤¤à¤¾à¤¨à¥¤'},
+ja:{appTitle:'ç¦ã¬ã¼ãã³',appSub:'ããªãã®é­ãåµããå¿ã®å¹³åãè¦ã¤ãã¾ãããã',startMed:'çæ³ãå§ãã',designChar:'ã¹ããªãããé¸ã¶',pickCharDesc:'çæ³ã®æã®ãã¼ããã¼ãé¸ã³ã¾ããã',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
-cancel:'キャンセル',saveAndContinue:'続ける',choosePath:'道を選ぶ',
-soloMed:'ソロ瞑想',soloDesc:'選んだ世界での個人的な旅。',groupMed:'グループ瞑想',groupDesc:'一緒に瞑想しましょう。エネルギーを送り、気分を共有し、チャットやリアクションを。',
-chooseWorld:'世界を選ぶ',soloSceneDesc:'ソロの旅のための世界を選びましょう',groupSceneDesc:'グループ瞑想のための世界を選びましょう',enterWorld:'世界に入る',
-groupEnergy:'グループエネルギー',sendEnergy:'エネルギーを送る',wave:'手を振る',bow:'お辞儀',groupSync:'グループシンクロ',
-nickPlaceholder:'ニックネーム',pressPlay:'再生を押して始めましょう',selectSound:'サウンドを選ぶ',sendBtn:'送信',msgPlaceholder:'メッセージを送る...',hideControls:'コントロールを隠す',showControls:'コントロールを表示',
-qNamaste:'ナマステ',qPeaceful:'穏やか',qThanks:'感謝',qBeautiful:'美しい',qBreathe:'呼吸',qLove:'愛',
-qNamasteMsg:'ナマステ \u{1F64F}',qPeacefulMsg:'穏やかな気持ち ✨',qThanksMsg:'ありがとう ❤️',qBeautifulMsg:'美しいエネルギー \u{1F31F}',qBreatheMsg:'深呼吸 \u{1F32C}️',qLoveMsg:'愛と光 \u{1F49C}',
-breatheIn:'吸って...',hold:'止めて...',breatheOut:'吐いて...',rest:'休んで...',paused:'一時停止',
-duration:'時間',sessions:'セッション',energy:'エネルギー',reactions:'リアクション',
-home:'ホーム',medAgain:'もう一度瞑想',completeTitle:'ナマステ',completeDesc:'セッションを重ねるごとに、あなたの魂は強くなります。よくできました。',
-min5:'5分',min10:'10分',min15:'15分',min30:'30分',nonStop:'ノンストップ',
-spiritsMed:'人が一緒に瞑想中',spiritMed:'人が瞑想中',connecting:'接続中...',
-connectedLive:'ライブグループ瞑想に接続しました！',welcomeGroup:'グループ瞑想へようこそ！',
-groupSetupTitle:'グループ瞑想の設定',groupSetupDesc:'本物の人々と瞑想するには、無料のFirebaseプロジェクトを接続してください。',
-skipSim:'スキップ（シミュレーション）',connect:'接続',configNeedURL:'設定にdatabaseURLが必要です',configInvalid:'設定形式が無効です。完全な設定オブジェクトを貼り付けてください。',
-moodPeaceful:'穏やか',moodGrateful:'感謝',moodJoyful:'喜び',moodFocused:'集中',moodLoving:'愛情',moodSleepy:'眠い',
-sentEnergy:'エネルギーを送りました！',wavesAll:'みんなに手を振ります',bowsResp:'丁寧にお辞儀をします',
-syncActivated:'グループシンクロ発動！みんなで一緒に呼吸します...',energyFull:'グループエネルギーが100%に！全員が共鳴を感じています！',
-appeared:'現れました',joined:'瞑想に参加しました',left:'瞑想から退出しました',
-setMoodTo:'気分を設定しました',isFeeling:'の気分',
-sceneNames:['禅ガーデン','桜','海の月光','魔法の森','宇宙星雲','黄金の日の出'],
-trackNames:['やさしい雨','波の音','シンギングボウル','夜の虫','森の鳥','せせらぎ','風鈴','焚き火'],
-fbStep1:'アクセス',fbStep2:'新しいプロジェクトを作成（無料Sparkプラン）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'テストモード',fbStep4:'Project Settings → Webアプリを追加 → 設定をコピー',fbStep5:'以下に設定オブジェクトを貼り付け',
-supportUs:'お茶をおごってください \u{1F375}',donateTitle:'禅ガーデンを無料で維持するために',donateDesc:'禅ガーデンはすべての人に無料です。この空間があなたに平和をもたらすなら、小さな寄付が世界中の瞑想者のためにこの庭園を維持する助けになります。',donateBtn:'\u{1F375} お茶をおごってください',donateNote:'100%が禅ガーデンの運営に使われます。Stripeによる安全な決済。'},
-ko:{appTitle:'젠 가든',appSub:'당신의 영혼을 만들고, 평화를 찾으세요.',startMed:'명상 시작',designChar:'영혼 선택하기',pickCharDesc:'명상 여행을 위한 동반자를 선택하세요',
+cancel:'ã­ã£ã³ã»ã«',saveAndContinue:'ç¶ãã',choosePath:'éãé¸ã¶',
+soloMed:'ã½ã­çæ³',soloDesc:'é¸ãã ä¸çã§ã®åäººçãªæã',groupMed:'ã°ã«ã¼ãçæ³',groupDesc:'ä¸ç·ã«çæ³ãã¾ããããã¨ãã«ã®ã¼ãéããæ°åãå±æãããã£ããããªã¢ã¯ã·ã§ã³ãã',
+chooseWorld:'ä¸çãé¸ã¶',soloSceneDesc:'ã½ã­ã®æã®ããã®ä¸çãé¸ã³ã¾ããã',groupSceneDesc:'ã°ã«ã¼ãçæ³ã®ããã®ä¸çãé¸ã³ã¾ããã',enterWorld:'ä¸çã«å¥ã',
+groupEnergy:'ã°ã«ã¼ãã¨ãã«ã®ã¼',sendEnergy:'ã¨ãã«ã®ã¼ãéã',wave:'æãæ¯ã',bow:'ãè¾å',groupSync:'ã°ã«ã¼ãã·ã³ã¯ã­',
+nickPlaceholder:'ããã¯ãã¼ã ',pressPlay:'åçãæ¼ãã¦å§ãã¾ããã',selectSound:'ãµã¦ã³ããé¸ã¶',sendBtn:'éä¿¡',msgPlaceholder:'ã¡ãã»ã¼ã¸ãéã...',hideControls:'ã³ã³ãã­ã¼ã«ãé ã',showControls:'ã³ã³ãã­ã¼ã«ãè¡¨ç¤º',
+qNamaste:'ããã¹ã',qPeaceful:'ç©ãã',qThanks:'æè¬',qBeautiful:'ç¾ãã',qBreathe:'å¼å¸',qLove:'æ',
+qNamasteMsg:'ããã¹ã \u{1F64F}',qPeacefulMsg:'ç©ãããªæ°æã¡ â¨',qThanksMsg:'ãããã¨ã â¤ï¸',qBeautifulMsg:'ç¾ããã¨ãã«ã®ã¼ \u{1F31F}',qBreatheMsg:'æ·±å¼å¸ \u{1F32C}ï¸',qLoveMsg:'æã¨å \u{1F49C}',
+breatheIn:'å¸ã£ã¦...',hold:'æ­¢ãã¦...',breatheOut:'åãã¦...',rest:'ä¼ãã§...',paused:'ä¸æåæ­¢',
+duration:'æé',sessions:'ã»ãã·ã§ã³',energy:'ã¨ãã«ã®ã¼',reactions:'ãªã¢ã¯ã·ã§ã³',
+home:'ãã¼ã ',medAgain:'ããä¸åº¦çæ³',completeTitle:'ããã¹ã',completeDesc:'ã»ãã·ã§ã³ãéã­ããã¨ã«ãããªãã®é­ã¯å¼·ããªãã¾ããããã§ãã¾ããã',
+min5:'5å',min10:'10å',min15:'15å',min30:'30å',nonStop:'ãã³ã¹ããã',
+spiritsMed:'äººãä¸ç·ã«çæ³ä¸­',spiritMed:'äººãçæ³ä¸­',connecting:'æ¥ç¶ä¸­...',
+connectedLive:'ã©ã¤ãã°ã«ã¼ãçæ³ã«æ¥ç¶ãã¾ããï¼',welcomeGroup:'ã°ã«ã¼ãçæ³ã¸ããããï¼',
+groupSetupTitle:'ã°ã«ã¼ãçæ³ã®è¨­å®',groupSetupDesc:'æ¬ç©ã®äººãã¨çæ³ããã«ã¯ãç¡æã®Firebaseãã­ã¸ã§ã¯ããæ¥ç¶ãã¦ãã ããã',
+skipSim:'ã¹ã­ããï¼ã·ãã¥ã¬ã¼ã·ã§ã³ï¼',connect:'æ¥ç¶',configNeedURL:'è¨­å®ã«databaseURLãå¿è¦ã§ã',configInvalid:'è¨­å®å½¢å¼ãç¡å¹ã§ããå®å¨ãªè¨­å®ãªãã¸ã§ã¯ããè²¼ãä»ãã¦ãã ããã',
+moodPeaceful:'ç©ãã',moodGrateful:'æè¬',moodJoyful:'åã³',moodFocused:'éä¸­',moodLoving:'ææ',moodSleepy:'ç ã',
+sentEnergy:'ã¨ãã«ã®ã¼ãéãã¾ããï¼',wavesAll:'ã¿ããªã«æãæ¯ãã¾ã',bowsResp:'ä¸å¯§ã«ãè¾åããã¾ã',
+syncActivated:'ã°ã«ã¼ãã·ã³ã¯ã­çºåï¼ã¿ããªã§ä¸ç·ã«å¼å¸ãã¾ã...',energyFull:'ã°ã«ã¼ãã¨ãã«ã®ã¼ã100%ã«ï¼å¨å¡ãå±é³´ãæãã¦ãã¾ãï¼',
+appeared:'ç¾ãã¾ãã',joined:'çæ³ã«åå ãã¾ãã',left:'çæ³ããéåºãã¾ãã',
+setMoodTo:'æ°åãè¨­å®ãã¾ãã',isFeeling:'ã®æ°å',
+sceneNames:['ç¦ã¬ã¼ãã³','æ¡','æµ·ã®æå','é­æ³ã®æ£®','å®å®æé²','é»éã®æ¥ã®åº'],
+trackNames:['ããããé¨','æ³¢ã®é³','ã·ã³ã®ã³ã°ãã¦ã«','å¤ã®è«','æ£®ã®é³¥','ãããã','é¢¨é´','çãç«'],
+fbStep1:'ã¢ã¯ã»ã¹',fbStep2:'æ°ãããã­ã¸ã§ã¯ããä½æï¼ç¡æSparkãã©ã³ï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'ãã¹ãã¢ã¼ã',fbStep4:'Project Settings â Webã¢ããªãè¿½å  â è¨­å®ãã³ãã¼',fbStep5:'ä»¥ä¸ã«è¨­å®ãªãã¸ã§ã¯ããè²¼ãä»ã',
+supportUs:'ãè¶ãããã£ã¦ãã ãã \u{1F375}',donateTitle:'ç¦ã¬ã¼ãã³ãç¡æã§ç¶­æããããã«',donateDesc:'ç¦ã¬ã¼ãã³ã¯ãã¹ã¦ã®äººã«ç¡æã§ãããã®ç©ºéãããªãã«å¹³åããããããªããå°ããªå¯ä»ãä¸çä¸­ã®çæ³èã®ããã«ãã®åº­åãç¶­æããå©ãã«ãªãã¾ãã',donateBtn:'\u{1F375} ãè¶ãããã£ã¦ãã ãã',donateNote:'100%ãç¦ã¬ã¼ãã³ã®éå¶ã«ä½¿ããã¾ããStripeã«ããå®å¨ãªæ±ºæ¸ã'},
+ko:{appTitle:'ì   ê°ë ',appSub:'ë¹ì ì ìí¼ì ë§ë¤ê³ , ííë¥¼ ì°¾ì¼ì¸ì.',startMed:'ëªì ìì',designChar:'ìí¼ ì ííê¸°',pickCharDesc:'ëªì ì¬íì ìí ëë°ìë¥¼ ì ííì¸ì',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
-cancel:'취소',saveAndContinue:'계속',choosePath:'길을 선택하세요',
-soloMed:'혼자 명상',soloDesc:'선택한 세계에서의 개인적인 여행.',groupMed:'그룹 명상',groupDesc:'함께 명상하세요. 에너지를 보내고, 기분을 공유하고, 채팅하고 반응하세요.',
-chooseWorld:'세계를 선택하세요',soloSceneDesc:'혼자 여행할 세계를 선택하세요',groupSceneDesc:'그룹 명상을 위한 세계를 선택하세요',enterWorld:'세계에 입장',
-groupEnergy:'그룹 에너지',sendEnergy:'에너지 보내기',wave:'손 흔들기',bow:'인사',groupSync:'그룹 싱크',
-nickPlaceholder:'닉네임',pressPlay:'재생을 눌러 시작하세요',selectSound:'소리를 선택하세요',sendBtn:'보내기',msgPlaceholder:'메시지 보내기...',hideControls:'컨트롤 숨기기',showControls:'컨트롤 보기',
-qNamaste:'나마스테',qPeaceful:'평화',qThanks:'감사',qBeautiful:'아름다워',qBreathe:'호흡',qLove:'사랑',
-qNamasteMsg:'나마스테 \u{1F64F}',qPeacefulMsg:'평화로움을 느껴요 ✨',qThanksMsg:'감사합니다 ❤️',qBeautifulMsg:'아름다운 에너지 \u{1F31F}',qBreatheMsg:'깊은 호흡 \u{1F32C}️',qLoveMsg:'사랑과 빛 \u{1F49C}',
-breatheIn:'들이쉬세요...',hold:'멈추세요...',breatheOut:'내쉬세요...',rest:'쉬세요...',paused:'일시정지',
-duration:'시간',sessions:'세션',energy:'에너지',reactions:'반응',
-home:'홈',medAgain:'다시 명상하기',completeTitle:'나마스테',completeDesc:'매 세션마다 당신의 영혼은 더 강해집니다. 잘하셨습니다.',
-min5:'5분',min10:'10분',min15:'15분',min30:'30분',nonStop:'논스톱',
-spiritsMed:'명이 함께 명상 중',spiritMed:'명이 명상 중',connecting:'연결 중...',
-connectedLive:'실시간 그룹 명상에 연결되었습니다!',welcomeGroup:'그룹 명상에 오신 것을 환영합니다!',
-groupSetupTitle:'그룹 명상 설정',groupSetupDesc:'실제 사람들과 명상하려면 무료 Firebase 프로젝트를 연결하세요.',
-skipSim:'건너뛰기 (시뮬레이션)',connect:'연결',configNeedURL:'설정에 databaseURL이 포함되어야 합니다',configInvalid:'잘못된 설정 형식입니다. 전체 설정 객체를 붙여넣으세요.',
-moodPeaceful:'평화로움',moodGrateful:'감사',moodJoyful:'기쁨',moodFocused:'집중',moodLoving:'사랑',moodSleepy:'졸림',
-sentEnergy:'에너지를 보냈습니다!',wavesAll:'모두에게 손을 흔듭니다',bowsResp:'정중하게 인사합니다',
-syncActivated:'그룹 싱크 활성화! 모두 함께 호흡합니다...',energyFull:'그룹 에너지가 100%입니다! 모두 공명을 느낍니다!',
-appeared:'나타났습니다',joined:'명상에 참여했습니다',left:'명상을 떠났습니다',
-setMoodTo:'기분을 설정했습니다',isFeeling:'기분',
-sceneNames:['젠 가든','벚꽃','바다 달빛','마법의 숲','우주 성운','황금빛 일출'],
-trackNames:['잔잔한 비','파도 소리','싱잉 볼','밤 귀뚜라미','숲속 새','시냇물','풍경','모닥불'],
-fbStep1:'이동',fbStep2:'새 프로젝트 만들기 (무료 Spark 플랜)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'테스트 모드',fbStep4:'Project Settings → 웹 앱 추가 → 설정 복사',fbStep5:'아래에 설정 객체를 붙여넣으세요',
-supportUs:'차 한 잔 사주세요 \u{1F375}',donateTitle:'젠 가든을 무료로 유지하도록 도와주세요',donateDesc:'젠 가든은 모두에게 무료입니다. 이 공간이 당신에게 평화를 준다면, 작은 기부가 전 세계 명상가들을 위해 이 정원을 유지하는 데 도움이 됩니다.',donateBtn:'\u{1F375} 차 한 잔 사주세요',donateNote:'100%가 젠 가든 운영에 사용됩니다. Stripe를 통한 안전한 결제.'}
+cancel:'ì·¨ì',saveAndContinue:'ê³ì',choosePath:'ê¸¸ì ì ííì¸ì',
+soloMed:'í¼ì ëªì',soloDesc:'ì íí ì¸ê³ììì ê°ì¸ì ì¸ ì¬í.',groupMed:'ê·¸ë£¹ ëªì',groupDesc:'í¨ê» ëªìíì¸ì. ìëì§ë¥¼ ë³´ë´ê³ , ê¸°ë¶ì ê³µì íê³ , ì±ííê³  ë°ìíì¸ì.',
+chooseWorld:'ì¸ê³ë¥¼ ì ííì¸ì',soloSceneDesc:'í¼ì ì¬íí  ì¸ê³ë¥¼ ì ííì¸ì',groupSceneDesc:'ê·¸ë£¹ ëªìì ìí ì¸ê³ë¥¼ ì ííì¸ì',enterWorld:'ì¸ê³ì ìì¥',
+groupEnergy:'ê·¸ë£¹ ìëì§',sendEnergy:'ìëì§ ë³´ë´ê¸°',wave:'ì íë¤ê¸°',bow:'ì¸ì¬',groupSync:'ê·¸ë£¹ ì±í¬',
+nickPlaceholder:'ëë¤ì',pressPlay:'ì¬ìì ëë¬ ììíì¸ì',selectSound:'ìë¦¬ë¥¼ ì ííì¸ì',sendBtn:'ë³´ë´ê¸°',msgPlaceholder:'ë©ìì§ ë³´ë´ê¸°...',hideControls:'ì»¨í¸ë¡¤ ì¨ê¸°ê¸°',showControls:'ì»¨í¸ë¡¤ ë³´ê¸°',
+qNamaste:'ëë§ì¤í',qPeaceful:'íí',qThanks:'ê°ì¬',qBeautiful:'ìë¦ë¤ì',qBreathe:'í¸í¡',qLove:'ì¬ë',
+qNamasteMsg:'ëë§ì¤í \u{1F64F}',qPeacefulMsg:'ííë¡ìì ëê»´ì â¨',qThanksMsg:'ê°ì¬í©ëë¤ â¤ï¸',qBeautifulMsg:'ìë¦ë¤ì´ ìëì§ \u{1F31F}',qBreatheMsg:'ê¹ì í¸í¡ \u{1F32C}ï¸',qLoveMsg:'ì¬ëê³¼ ë¹ \u{1F49C}',
+breatheIn:'ë¤ì´ì¬ì¸ì...',hold:'ë©ì¶ì¸ì...',breatheOut:'ë´ì¬ì¸ì...',rest:'ì¬ì¸ì...',paused:'ì¼ìì ì§',
+duration:'ìê°',sessions:'ì¸ì',energy:'ìëì§',reactions:'ë°ì',
+home:'í',medAgain:'ë¤ì ëªìíê¸°',completeTitle:'ëë§ì¤í',completeDesc:'ë§¤ ì¸ìë§ë¤ ë¹ì ì ìí¼ì ë ê°í´ì§ëë¤. ìíì¨ìµëë¤.',
+min5:'5ë¶',min10:'10ë¶',min15:'15ë¶',min30:'30ë¶',nonStop:'ë¼ì¤í±',
+spiritsMed:'ëªì´ í¨ê» ëªì ì¤',spiritMed:'ëªì´ ëªì ì¤',connecting:'ì°ê²° ì¤...',
+connectedLive:'ì¤ìê° ê·¸ë£¹ ëªìì ì°ê²°ëììµëë¤!',welcomeGroup:'ê·¸ë£¹ ëªìì ì¤ì  ê²ì íìí©ëë¤!',
+groupSetupTitle:'ê·¸ë£¹ ëªì ì¤ì ',groupSetupDesc:'ì¤ì  ì¬ëë¤ê³¼ ëªìíë ¤ë©´ ë¬´ë£ Firebase íë¡ì í¸ë¥¼ ì°ê²°íì¸ì.',
+skipSim:'ê±´ëë°ê¸° (ìë®¬ë ì´ì)',connect:'ì°ê²°',configNeedURL:'ì¤ì ì databaseURLì´ í¬í¨ëì´ì¼ í©ëë¤',configInvalid:'ìëª»ë ì¤ì  íììëë¤. ì ì²´ ì¤ì  ê°ì²´ë¥¼ ë¶ì¬ë£ì¼ì¸ì.',
+moodPeaceful:'ííë¡ì',moodGrateful:'ê°ì¬',moodJoyful:'ê¸°ì¨',moodFocused:'ì§ì¤',moodLoving:'ì¬ë',moodSleepy:'ì¡¸ë¦¼',
+sentEnergy:'ìëì§ë¥¼ ë³´ëìµëë¤!',wavesAll:'ëª¨ëìê² ìì íë­ëë¤',bowsResp:'ì ì¤íê² ì¸ì¬í©ëë¤',
+syncActivated:'ê·¸ë£¹ ì±í¬ íì±í! ëª¨ë í¨ê» í¸í¡í©ëë¤...',energyFull:'ê·¸ë£¹ ìëì§ê° 100%ìëë¤! ëª¨ë ê³µëªì ëëëë¤!',
+appeared:'ëíë¬ìµëë¤',joined:'ëªìì ì°¸ì¬íìµëë¤',left:'ëªìì ë ë¬ìµëë¤',
+setMoodTo:'ê¸°ë¶ì ì¤ì íìµëë¤',isFeeling:'ê¸°ë¶',
+sceneNames:['ì   ê°ë ','ë²ê½','ë°ë¤ ë¬ë¹','ë§ë²ì ì²','ì°ì£¼ ì±ì´','í©ê¸ë¹ ì¼ì¶'],
+trackNames:['ììí ë¹','íë ìë¦¬','ì±ì ë³¼','ë°¤ ê·ëë¼ë¯¸','ì²ì ì','ìëë¬¼','íê²½','ëª¨ë¥ë¶'],
+fbStep1:'ì´ë',fbStep2:'ì íë¡ì í¸ ë§ë¤ê¸° (ë¬´ë£ Spark íë)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'íì¤í¸ ëª¨ë',fbStep4:'Project Settings â ì¹ ì± ì¶ê° â ì¤ì  ë³µì¬',fbStep5:'ìëì ì¤ì  ê°ì²´ë¥¼ ë¶ì¬ë£ì¼ì¸ì',
+supportUs:'ì°¨ í ì ì¬ì£¼ì¸ì \u{1F375}',donateTitle:'ì   ê°ë ì ë¬´ë£ë¡ ì ì§íëë¡ ëìì£¼ì¸ì',donateDesc:'ì   ê°ë ì ëª¨ëìê² ë¬´ë£ìëë¤. ì´ ê³µê°ì´ ë¹ì ìê² ííë¥¼ ì¤ë¤ë©´, ìì ê¸°ë¶ê° ì  ì¸ê³ ëªìê°ë¤ì ìí´ ì´ ì ìì ì ì§íë ë° ëìì´ ë©ëë¤.',donateBtn:'\u{1F375} ì°¨ í ì ì¬ì£¼ì¸ì',donateNote:'100%ê° ì   ê°ë  ì´ìì ì¬ì©ë©ëë¤. Stripeë¥¼ íµí ìì í ê²°ì .'}
 };
 function t(k){return I18N[lang][k]||I18N.en[k]||k;}
 function getMoods(){return[t('moodPeaceful'),t('moodGrateful'),t('moodJoyful'),t('moodFocused'),t('moodLoving'),t('moodSleepy')];}
@@ -727,12 +727,12 @@ const MOODS=['Peaceful','Grateful','Joyful','Focused','Loving','Sleepy'];
 const MOOD_EMOJI=['\u{1F60C}','\u{1F64F}','\u{1F60A}','\u{1F9D8}','\u{1F49C}','\u{1F634}'];
 const SND='https://moodist.mvze.net/sounds/';
 const TRACKS=[
-  {name:'Gentle Rain',icon:'\u{1F327}️',src:SND+'rain/light-rain.mp3'},
+  {name:'Gentle Rain',icon:'\u{1F327}ï¸',src:SND+'rain/light-rain.mp3'},
   {name:'Ocean Waves',icon:'\u{1F30A}',src:SND+'nature/waves.mp3'},
   {name:'Singing Bowl',icon:'\u{1FA87}',src:SND+'things/singing-bowl.mp3'},
   {name:'Night Crickets',icon:'\u{1F303}',src:SND+'animals/crickets.mp3'},
   {name:'Forest Birds',icon:'\u{1F333}',src:SND+'animals/birds.mp3'},
-  {name:'River Stream',icon:'⛰️',src:SND+'nature/river.mp3'},
+  {name:'River Stream',icon:'â°ï¸',src:SND+'nature/river.mp3'},
   {name:'Wind Chimes',icon:'\u{1F514}',src:SND+'things/wind-chimes.mp3'},
   {name:'Campfire',icon:'\u{1F525}',src:SND+'nature/campfire.mp3'}
 ];
@@ -1133,9 +1133,10 @@ function spawnRemoteUser(uid,data){
   const g=new THREE.Group();
   addChar(g,data.cfg||{body:0,head:0,skin:0,outfit:0,hair:0,hairc:0,aura:0},false);
   g.scale.setScalar(.8);medScene.add(g);medChars.push(g);
-  fbUserChars[uid]={group:g,name:data.name||'Spirit'};
+  const safeName=clamp(data.name||'Spirit',20);
+  fbUserChars[uid]={group:g,name:safeName};
   repositionChars();
-  addSysMsg((data.name||'Spirit')+' '+t('appeared'));
+  addSysMsg(safeName+' '+t('appeared'));
 }
 
 function removeRemoteUser(uid){
@@ -1297,7 +1298,10 @@ function setMood(btn,idx){
 function pulseBtn(id){const b=document.getElementById(id);if(!b)return;b.classList.add('active');b.classList.add('pulse-anim');
   setTimeout(()=>{b.classList.remove('pulse-anim');},600);setTimeout(()=>{b.classList.remove('active');},2000);}
 
-function addSysMsg(t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<span class="sys">'+t+'</span>';box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+function clamp(s,max){return typeof s==='string'&&s.length>max?s.slice(0,max)+'â¦':s||'';}
+let lastChatTime=0;
+function addSysMsg(t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<span class="sys">'+esc(clamp(t,200))+'</span>';box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
 
 /* CHAT */
 function startBotChat(){if(chatTimer)clearInterval(chatTimer);document.getElementById('chatBox').innerHTML='';addSysMsg(t('welcomeGroup'));
@@ -1320,9 +1324,9 @@ function startBotActions(){if(botActionTimer)clearInterval(botActionTimer);
   },6000+Math.random()*8000);
 }
 
-function addChatMsg(n,t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<b>'+n+':</b> '+t;box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
+function addChatMsg(n,t){const box=document.getElementById('chatBox');const d=document.createElement('div');d.className='chat-msg';d.innerHTML='<b>'+esc(clamp(n,20))+':</b> '+esc(clamp(t,200));box.appendChild(d);box.scrollTop=box.scrollHeight;if(box.children.length>30)box.removeChild(box.firstChild);}
 
-function sendChat(){const inp=document.getElementById('chatInput');const v=inp.value.trim();if(!v)return;inp.value='';
+function sendChat(){const inp=document.getElementById('chatInput');const v=inp.value.trim();if(!v)return;const now=Date.now();if(now-lastChatTime<2000)return;lastChatTime=now;inp.value='';
   if(useFB){
     fbRoom.child('messages').push({uid:fbUid,name:getDisplayName(),text:v,ts:firebase.database.ServerValue.TIMESTAMP});
   } else {
@@ -1435,7 +1439,7 @@ function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}e
 const STRIPE_LINK='https://buy.stripe.com/00wdR34DC9aPewu31XaR200';
 function openDonate(){const o=document.getElementById('donateOverlay');o.style.display='flex';requestAnimationFrame(()=>o.classList.add('show'));}
 function closeDonate(){const o=document.getElementById('donateOverlay');o.classList.remove('show');setTimeout(()=>{o.style.display='none';},300);}
-function processDonate(){window.open(STRIPE_LINK,'_blank');closeDonate();}
+function processDonate(){window.open(STRIPE_LINK,'_blank','noopener,noreferrer');closeDonate();}
 
 /* INIT */
 function init(){try{const s=localStorage.getItem('zenCfg');if(s){cfg=JSON.parse(s);}const sv=localStorage.getItem('zenS');if(sv)sessCount=parseInt(sv)||0;const sl=localStorage.getItem('zenLang');if(sl&&I18N[sl])lang=sl;const sn=localStorage.getItem('zenNick');if(sn)nickname=sn;}catch(e){}
