@@ -1059,14 +1059,14 @@ let medScene,medCam,medRenderer,medGroup,medAura,medAnimId,medChars=[];
 function buildSceneDeco(sc,scene){
   let m;
   if(sc.deco==='zen'){
-    for(let i=1;i<=4;i++){m=new THREE.Mesh(new THREE.TorusGeometry(i*1.2,.01,8,64),new THREE.MeshBasicMaterial({color:0x1a2030,transparent:true,opacity:.4}));m.rotation.x=-Math.PI/2;scene.add(m);}
+    if(!sc.bgImg){for(let i=1;i<=4;i++){m=new THREE.Mesh(new THREE.TorusGeometry(i*1.2,.01,8,64),new THREE.MeshBasicMaterial({color:0x1a2030,transparent:true,opacity:.4}));m.rotation.x=-Math.PI/2;scene.add(m);}}
     for(let i=0;i<8;i++){const a=Math.random()*Math.PI*2,r=3+Math.random()*4;m=new THREE.Mesh(new THREE.DodecahedronGeometry(.15+Math.random()*.3,0),new THREE.MeshStandardMaterial({color:0x2a2a3a,roughness:.9}));m.position.set(Math.cos(a)*r,0,Math.sin(a)*r);m.rotation.set(Math.random(),Math.random(),Math.random());scene.add(m);}
   } else if(sc.deco==='sakura'){
     for(let i=0;i<5;i++){const a=Math.random()*Math.PI*2,r=4+Math.random()*5;
       m=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,1.5+Math.random(),8),new THREE.MeshStandardMaterial({color:0x4a3020,roughness:.9}));m.position.set(Math.cos(a)*r,.75,Math.sin(a)*r);scene.add(m);
       m=new THREE.Mesh(new THREE.SphereGeometry(.8+Math.random()*.5,12,12),new THREE.MeshStandardMaterial({color:0xff88aa,roughness:.8,transparent:true,opacity:.7}));m.position.set(Math.cos(a)*r,2+Math.random()*.5,Math.sin(a)*r);scene.add(m);}
   } else if(sc.deco==='ocean'){
-    m=new THREE.Mesh(new THREE.PlaneGeometry(50,50,20,20),new THREE.MeshStandardMaterial({color:0x1a3050,roughness:.3,metalness:.4,transparent:true,opacity:.6}));m.position.set(0,-.05,0);m.rotation.x=-Math.PI/2;scene.add(m);
+    if(!sc.bgImg){m=new THREE.Mesh(new THREE.PlaneGeometry(50,50,20,20),new THREE.MeshStandardMaterial({color:0x1a3050,roughness:.3,metalness:.4,transparent:true,opacity:.6}));m.position.set(0,-.05,0);m.rotation.x=-Math.PI/2;scene.add(m);}
     m=new THREE.Mesh(new THREE.SphereGeometry(.8,16,16),new THREE.MeshBasicMaterial({color:0xeeeeff}));m.position.set(-5,8,-10);scene.add(m);
     m=new THREE.PointLight(0xaaccff,.5,30);m.position.set(-5,8,-10);scene.add(m);
   } else if(sc.deco==='forest'){
@@ -1090,7 +1090,7 @@ function initMedScene(mode){
   cancelAnimationFrame(bgAnim);cancelAnimationFrame(medAnimId);
   if(medRenderer){medRenderer.dispose();}
   const bgC=document.getElementById('bgCanvas');const sc=SCENES[cfg.scene]||SCENES[0];
-  medScene=new THREE.Scene();medScene.fog=new THREE.FogExp2(sc.bg,sc.bgImg?.003:.008);
+  medScene=new THREE.Scene();if(!sc.bgImg)medScene.fog=new THREE.FogExp2(sc.bg,.008);
   medCam=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,200);medCam.position.set(0,2.5,5);medCam.lookAt(0,.5,0);
   medRenderer=new THREE.WebGLRenderer({canvas:bgC,antialias:true});
   medRenderer.setPixelRatio(Math.min(devicePixelRatio,2));medRenderer.setSize(innerWidth,innerHeight);medRenderer.setClearColor(sc.bg);
