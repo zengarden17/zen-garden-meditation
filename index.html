@@ -218,16 +218,8 @@ canvas.three{position:fixed;inset:0;z-index:0}
     <div style="font-size:2.4rem;margin-bottom:8px">&#x1F375;</div>
     <div class="donate-title" id="i18n-donateTitle">Help Keep Zen Garden Free</div>
     <div class="donate-desc" id="i18n-donateDesc">Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.</div>
-    <div class="donate-amounts" id="donateAmounts">
-      <button class="donate-amt" onclick="selDonateAmt(this,3)" data-amt="3">$3</button>
-      <button class="donate-amt sel" onclick="selDonateAmt(this,5)" data-amt="5">$5</button>
-      <button class="donate-amt" onclick="selDonateAmt(this,10)" data-amt="10">$10</button>
-    </div>
-    <div class="donate-custom">
-      <span>$</span>
-      <input type="number" id="donateCustom" placeholder="Custom" min="1" max="999" oninput="selCustomAmt()">
-    </div>
-    <button class="donate-btn" onclick="processDonate()" id="i18n-donateBtn">&#x1F64F; Make a Donation</button>
+    <div style="font-size:1.1rem;color:var(--accent3);font-weight:700;margin-bottom:16px">RM10 ~ A Cup of Tea</div>
+    <button class="donate-btn" onclick="processDonate()" id="i18n-donateBtn">&#x1F375; Buy Us a Tea</button>
     <div class="donate-note" id="i18n-donateNote">100% goes to keeping Zen Garden running. Secure payment via Stripe.</div>
 
   </div>
@@ -400,7 +392,7 @@ setMoodTo:'You set your mood to',isFeeling:'is feeling',
 sceneNames:['Zen Garden','Cherry Blossom','Ocean Moonlight','Enchanted Forest','Cosmic Nebula','Golden Sunrise'],
 trackNames:['Gentle Rain','Ocean Waves','Singing Bowl','Night Crickets','Forest Birds','River Stream','Wind Chimes','Campfire'],
 fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Test mode',fbStep4:'Project Settings → Add Web App → Copy the config',fbStep5:'Paste the config object below',
-supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F64F} Make a Donation',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.'},
+supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F375} Buy Us a Tea',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.'},
 zh:{appTitle:'禅意花园',appSub:'创造你的灵魂，寻找内心的平静。',startMed:'开始冥想',designChar:'选择你的灵魂',pickCharDesc:'为你的冥想旅程选择一个伙伴',
 charNames:['樱','海','月','菩提','星'],
 cancel:'取消',saveAndContinue:'继续',choosePath:'选择你的道路',
@@ -426,7 +418,7 @@ setMoodTo:'你的心情设为',isFeeling:'感到',
 sceneNames:['禅意花园','樱花','海上月光','魔法森林','星际星云','金色日出'],
 trackNames:['细雨','海浪','颂钵','夜蟋蟀','林间鸟鸣','溪流','风铃','篝火'],
 fbStep1:'前往',fbStep2:'创建新项目（免费 Spark 计划）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'测试模式',fbStep4:'Project Settings → 添加 Web 应用 → 复制配置',fbStep5:'将配置对象粘贴到下面',
-supportUs:'请我们喝杯茶 \u{1F375}',donateTitle:'帮助禅意花园保持免费',donateDesc:'禅意花园对所有人免费开放。如果这片空间为你带来平静，一份小小的捐赠能帮助我们继续为全世界的冥想者守护这座花园。',donateBtn:'\u{1F64F} 捐赠支持',donateNote:'100% 用于维持禅意花园运营。通过 Stripe 安全支付。'},
+supportUs:'请我们喝杯茶 \u{1F375}',donateTitle:'帮助禅意花园保持免费',donateDesc:'禅意花园对所有人免费开放。如果这片空间为你带来平静，一份小小的捐赠能帮助我们继续为全世界的冥想者守护这座花园。',donateBtn:'\u{1F375} 请我们喝杯茶',donateNote:'100% 用于维持禅意花园运营。通过 Stripe 安全支付。'},
 ms:{appTitle:'Taman Zen',appSub:'Cipta semangat anda. Cari ketenangan anda.',startMed:'Mula Meditasi',designChar:'Pilih Semangat Anda',pickCharDesc:'Pilih teman untuk perjalanan meditasi anda',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Batal',saveAndContinue:'Teruskan',choosePath:'Pilih Laluan Anda',
@@ -452,7 +444,7 @@ setMoodTo:'Anda menetapkan mood kepada',isFeeling:'berasa',
 sceneNames:['Taman Zen','Bunga Sakura','Cahaya Bulan Lautan','Hutan Ajaib','Nebula Kosmik','Matahari Terbit Emas'],
 trackNames:['Hujan Lembut','Ombak Laut','Mangkuk Nyanyian','Cengkerik Malam','Burung Hutan','Aliran Sungai','Loceng Angin','Unggun Api'],
 fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Mod ujian',fbStep4:'Project Settings → Tambah Web App → Salin konfigurasi',fbStep5:'Tampal objek konfigurasi di bawah',
-supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F64F} Buat Derma',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.'},
+supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F375} Belanja Kami Teh',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.'},
 'zh-TW':{appTitle:'禪意花園',appSub:'創造你的靈魂，尋找內心的平靜。',startMed:'開始冥想',designChar:'選擇你的靈魂',pickCharDesc:'為你的冥想旅程選擇一個夥伴',
 charNames:['櫻','海','月','菩提','星'],
 cancel:'取消',saveAndContinue:'繼續',choosePath:'選擇你的道路',
@@ -478,7 +470,7 @@ setMoodTo:'你的心情設為',isFeeling:'感到',
 sceneNames:['禪意花園','櫻花','海上月光','魔法森林','星際星雲','金色日出'],
 trackNames:['細雨','海浪','頌缽','夜蟋蟀','林間鳥鳴','溪流','風鈴','營火'],
 fbStep1:'前往',fbStep2:'建立新專案（免費 Spark 方案）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'測試模式',fbStep4:'Project Settings → 新增 Web 應用程式 → 複製設定',fbStep5:'將設定物件貼到下方',
-supportUs:'請我們喝杯茶 \u{1F375}',donateTitle:'幫助禪意花園保持免費',donateDesc:'禪意花園對所有人免費開放。如果這片空間為你帶來平靜，一份小小的捐贈能幫助我們繼續為全世界的冥想者守護這座花園。',donateBtn:'\u{1F64F} 捐贈支持',donateNote:'100% 用於維持禪意花園營運。透過 Stripe 安全付款。'},
+supportUs:'請我們喝杯茶 \u{1F375}',donateTitle:'幫助禪意花園保持免費',donateDesc:'禪意花園對所有人免費開放。如果這片空間為你帶來平靜，一份小小的捐贈能幫助我們繼續為全世界的冥想者守護這座花園。',donateBtn:'\u{1F375} 請我們喝杯茶',donateNote:'100% 用於維持禪意花園營運。透過 Stripe 安全付款。'},
 es:{appTitle:'Jardín Zen',appSub:'Crea tu espíritu. Encuentra tu paz.',startMed:'Comenzar Meditación',designChar:'Elige Tu Espíritu',pickCharDesc:'Elige un compañero para tu viaje de meditación',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Elige Tu Camino',
@@ -504,7 +496,7 @@ setMoodTo:'Estableciste tu estado de ánimo a',isFeeling:'se siente',
 sceneNames:['Jardín Zen','Flor de Cerezo','Luz de Luna Oceánica','Bosque Encantado','Nebulosa Cósmica','Amanecer Dorado'],
 trackNames:['Lluvia Suave','Olas del Mar','Cuenco Tibetano','Grillos Nocturnos','Aves del Bosque','Arroyo','Campanas de Viento','Fogata'],
 fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de prueba',fbStep4:'Project Settings → Agregar Web App → Copiar la configuración',fbStep5:'Pega el objeto de configuración abajo',
-supportUs:'Invítanos un Té \u{1F375}',donateTitle:'Ayuda a Mantener Jardín Zen Gratis',donateDesc:'Jardín Zen es gratis para todos. Si este espacio te brinda paz, una pequeña donación nos ayuda a mantener el jardín creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F64F} Hacer una Donación',donateNote:'100% se destina a mantener Jardín Zen. Pago seguro vía Stripe.'},
+supportUs:'Invítanos un Té \u{1F375}',donateTitle:'Ayuda a Mantener Jardín Zen Gratis',donateDesc:'Jardín Zen es gratis para todos. Si este espacio te brinda paz, una pequeña donación nos ayuda a mantener el jardín creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} Invítanos un Té',donateNote:'100% se destina a mantener Jardín Zen. Pago seguro vía Stripe.'},
 pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espírito. Encontre a sua paz.',startMed:'Iniciar Meditação',designChar:'Escolha o Seu Espírito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditação',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Escolha o Seu Caminho',
@@ -530,7 +522,7 @@ setMoodTo:'Definiu o seu estado de espírito para',isFeeling:'está sentindo',
 sceneNames:['Jardim Zen','Flor de Cerejeira','Luar Oceânico','Floresta Encantada','Nebulosa Cósmica','Nascer do Sol Dourado'],
 trackNames:['Chuva Suave','Ondas do Mar','Tigela Tibetana','Grilos Noturnos','Pássaros da Floresta','Riacho','Sinos de Vento','Fogueira'],
 fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'Modo de teste',fbStep4:'Project Settings → Adicionar Web App → Copiar a configuração',fbStep5:'Cole o objeto de configuração abaixo',
-supportUs:'Ofereça-nos um Chá \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen é gratuito para todos. Se este espaço lhe traz paz, uma pequena doação ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F64F} Fazer uma Doação',donateNote:'100% é destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
+supportUs:'Ofereça-nos um Chá \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen é gratuito para todos. Se este espaço lhe traz paz, uma pequena doação ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} Ofereça-nos um Chá',donateNote:'100% é destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
 hi:{appTitle:'ज़ेन गार्डन',appSub:'अपनी आत्मा बनाएँ। अपनी शांति पाएँ।',startMed:'ध्यान शुरू करें',designChar:'अपनी आत्मा चुनें',pickCharDesc:'अपनी ध्यान यात्रा के लिए एक साथी चुनें',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'रद्द करें',saveAndContinue:'जारी रखें',choosePath:'अपना मार्ग चुनें',
@@ -556,7 +548,7 @@ setMoodTo:'आपने अपनी मनोदशा बदली',isFeeling:
 sceneNames:['ज़ेन गार्डन','चेरी ब्लॉसम','समुद्री चाँदनी','जादुई वन','ब्रह्मांडीय नीहारिका','सुनहरी सुबह'],
 trackNames:['हल्की बारिश','समुद्री लहरें','गायन कटोरा','रात के झींगुर','वन पक्षी','नदी धारा','पवन घंटियाँ','अलाव'],
 fbStep1:'जाएँ',fbStep2:'एक नया प्रोजेक्ट बनाएँ (मुफ़्त Spark प्लान)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'टेस्ट मोड',fbStep4:'Project Settings → Web App जोड़ें → कॉन्फ़िग कॉपी करें',fbStep5:'नीचे कॉन्फ़िग ऑब्जेक्ट पेस्ट करें',
-supportUs:'हमें एक चाय पिलाएँ \u{1F375}',donateTitle:'ज़ेन गार्डन को मुफ़्त रखने में मदद करें',donateDesc:'ज़ेन गार्डन सभी के लिए मुफ़्त है। अगर यह स्थान आपको शांति देता है, तो एक छोटा सा दान हमें दुनिया भर के ध्यानियों के लिए इस बगीचे को बनाए रखने में मदद करता है।',donateBtn:'\u{1F64F} दान करें',donateNote:'100% ज़ेन गार्डन के संचालन में जाता है। Stripe के माध्यम से सुरक्षित भुगतान।'},
+supportUs:'हमें एक चाय पिलाएँ \u{1F375}',donateTitle:'ज़ेन गार्डन को मुफ़्त रखने में मदद करें',donateDesc:'ज़ेन गार्डन सभी के लिए मुफ़्त है। अगर यह स्थान आपको शांति देता है, तो एक छोटा सा दान हमें दुनिया भर के ध्यानियों के लिए इस बगीचे को बनाए रखने में मदद करता है।',donateBtn:'\u{1F375} हमें एक चाय पिलाएँ',donateNote:'100% ज़ेन गार्डन के संचालन में जाता है। Stripe के माध्यम से सुरक्षित भुगतान।'},
 ja:{appTitle:'禅ガーデン',appSub:'あなたの魂を創り、心の平和を見つけましょう。',startMed:'瞑想を始める',designChar:'スピリットを選ぶ',pickCharDesc:'瞑想の旅のパートナーを選びましょう',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'キャンセル',saveAndContinue:'続ける',choosePath:'道を選ぶ',
@@ -582,7 +574,7 @@ setMoodTo:'気分を設定しました',isFeeling:'の気分',
 sceneNames:['禅ガーデン','桜','海の月光','魔法の森','宇宙星雲','黄金の日の出'],
 trackNames:['やさしい雨','波の音','シンギングボウル','夜の虫','森の鳥','せせらぎ','風鈴','焚き火'],
 fbStep1:'アクセス',fbStep2:'新しいプロジェクトを作成（無料Sparkプラン）',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'テストモード',fbStep4:'Project Settings → Webアプリを追加 → 設定をコピー',fbStep5:'以下に設定オブジェクトを貼り付け',
-supportUs:'お茶をおごってください \u{1F375}',donateTitle:'禅ガーデンを無料で維持するために',donateDesc:'禅ガーデンはすべての人に無料です。この空間があなたに平和をもたらすなら、小さな寄付が世界中の瞑想者のためにこの庭園を維持する助けになります。',donateBtn:'\u{1F64F} 寄付する',donateNote:'100%が禅ガーデンの運営に使われます。Stripeによる安全な決済。'},
+supportUs:'お茶をおごってください \u{1F375}',donateTitle:'禅ガーデンを無料で維持するために',donateDesc:'禅ガーデンはすべての人に無料です。この空間があなたに平和をもたらすなら、小さな寄付が世界中の瞑想者のためにこの庭園を維持する助けになります。',donateBtn:'\u{1F375} お茶をおごってください',donateNote:'100%が禅ガーデンの運営に使われます。Stripeによる安全な決済。'},
 ko:{appTitle:'젠 가든',appSub:'당신의 영혼을 만들고, 평화를 찾으세요.',startMed:'명상 시작',designChar:'영혼 선택하기',pickCharDesc:'명상 여행을 위한 동반자를 선택하세요',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'취소',saveAndContinue:'계속',choosePath:'길을 선택하세요',
@@ -608,7 +600,7 @@ setMoodTo:'기분을 설정했습니다',isFeeling:'기분',
 sceneNames:['젠 가든','벚꽃','바다 달빛','마법의 숲','우주 성운','황금빛 일출'],
 trackNames:['잔잔한 비','파도 소리','싱잉 볼','밤 귀뚜라미','숲속 새','시냇물','풍경','모닥불'],
 fbStep1:'이동',fbStep2:'새 프로젝트 만들기 (무료 Spark 플랜)',fbStep3t:'Build → Realtime Database → Create Database →',fbStep3b:'테스트 모드',fbStep4:'Project Settings → 웹 앱 추가 → 설정 복사',fbStep5:'아래에 설정 객체를 붙여넣으세요',
-supportUs:'차 한 잔 사주세요 \u{1F375}',donateTitle:'젠 가든을 무료로 유지하도록 도와주세요',donateDesc:'젠 가든은 모두에게 무료입니다. 이 공간이 당신에게 평화를 준다면, 작은 기부가 전 세계 명상가들을 위해 이 정원을 유지하는 데 도움이 됩니다.',donateBtn:'\u{1F64F} 기부하기',donateNote:'100%가 젠 가든 운영에 사용됩니다. Stripe를 통한 안전한 결제.'}
+supportUs:'차 한 잔 사주세요 \u{1F375}',donateTitle:'젠 가든을 무료로 유지하도록 도와주세요',donateDesc:'젠 가든은 모두에게 무료입니다. 이 공간이 당신에게 평화를 준다면, 작은 기부가 전 세계 명상가들을 위해 이 정원을 유지하는 데 도움이 됩니다.',donateBtn:'\u{1F375} 차 한 잔 사주세요',donateNote:'100%가 젠 가든 운영에 사용됩니다. Stripe를 통한 안전한 결제.'}
 };
 function t(k){return I18N[lang][k]||I18N.en[k]||k;}
 function getMoods(){return[t('moodPeaceful'),t('moodGrateful'),t('moodJoyful'),t('moodFocused'),t('moodLoving'),t('moodSleepy')];}
@@ -1429,13 +1421,10 @@ function stopBack(){if(isPlaying){isPlaying=false;clearInterval(timerInt);clearT
 function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
 
 /* DONATE */
-let donateAmt=5;
-const STRIPE_LINK='https://buy.stripe.com/YOUR_STRIPE_PAYMENT_LINK';
+const STRIPE_LINK='https://buy.stripe.com/00wdR34DC9aPewu31XaR200';
 function openDonate(){const o=document.getElementById('donateOverlay');o.style.display='flex';requestAnimationFrame(()=>o.classList.add('show'));}
 function closeDonate(){const o=document.getElementById('donateOverlay');o.classList.remove('show');setTimeout(()=>{o.style.display='none';},300);}
-function selDonateAmt(btn,amt){donateAmt=amt;document.getElementById('donateCustom').value='';document.querySelectorAll('.donate-amt').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');}
-function selCustomAmt(){const v=parseInt(document.getElementById('donateCustom').value);if(v>0){donateAmt=v;document.querySelectorAll('.donate-amt').forEach(b=>b.classList.remove('sel'));}}
-function processDonate(){window.open(STRIPE_LINK+'?prefilled_amount='+donateAmt*100,'_blank');closeDonate();}
+function processDonate(){window.open(STRIPE_LINK,'_blank');closeDonate();}
 
 /* INIT */
 function init(){try{const s=localStorage.getItem('zenCfg');if(s){cfg=JSON.parse(s);}const sv=localStorage.getItem('zenS');if(sv)sessCount=parseInt(sv)||0;const sl=localStorage.getItem('zenLang');if(sl&&I18N[sl])lang=sl;const sn=localStorage.getItem('zenNick');if(sn)nickname=sn;}catch(e){}
