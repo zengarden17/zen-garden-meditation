@@ -5,7 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="author" content="Zen Garden">
-<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="A free, open-source meditation app. No login, no ads, no data collection. Create your spirit, find your peace.">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Zen Garden Meditation">
+<meta property="og:description" content="Free meditation app with 3D characters, breathing exercises, sound mixing, and group meditation. No account required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zicheng6279-prog.github.io/zen-garden-meditation/">
 <title>Zen Garden</title>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
@@ -223,6 +228,14 @@ canvas.three{position:fixed;inset:0;z-index:0}
 .journal-area::placeholder{color:var(--dim)}
 .journal-label{font-size:.75rem;color:var(--dim);margin-bottom:4px;font-weight:600}
 
+/* TRUST FOOTER */
+.trust-footer{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.04);font-size:.68rem;color:var(--dim);flex-wrap:wrap}
+.trust-footer a{color:var(--accent);text-decoration:none;transition:color .2s;font-weight:600}
+.trust-footer a:hover{color:var(--accent2)}
+.trust-footer .trust-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.15)}
+.trust-footer .trust-lock{opacity:.5}
+.screen-home-active .trust-footer{display:flex}
+.screen.active:not(#screen-home)~.trust-footer{display:none}
 @media(max-width:560px){.char-grid{grid-template-columns:repeat(3,1fr);gap:10px}.char-card .char-emoji{font-size:2rem}.scene-grid{grid-template-columns:repeat(2,1fr)}.stat-row{gap:12px}.stat-item{padding:12px 16px}.home-title{font-size:2rem}.home-sub{margin-bottom:24px;font-size:.9rem}.section-title{font-size:1.2rem}.mode-card{padding:18px;gap:12px}.mode-icon{width:44px;height:44px;font-size:1.8rem}.med-timer{font-size:2.2rem}.ctrl{width:36px;height:36px;font-size:1rem}.ctrl-play{width:48px;height:48px;font-size:1.1rem}.dur-opt{padding:4px 12px;font-size:.72rem}.vol-row{width:min(180px,70%)}.mood-btn{width:28px;height:28px;font-size:.82rem}.react-btn{padding:3px 8px;font-size:.78rem}.action-btn{padding:3px 8px;font-size:.68rem}.chat-box{max-height:160px;min-height:60px}.chat-input{padding:6px 12px;font-size:.75rem}.chat-send{padding:6px 14px;font-size:.75rem}}
 @media(max-height:700px){.med-wrap{gap:3px;padding:6px 8px 8px}.med-timer{font-size:2rem}.breath-label{font-size:.82rem;min-height:1.1em}.ctrl{width:34px;height:34px}.ctrl-play{width:46px;height:46px}.group-panel{gap:3px;padding:6px}.mood-btn{width:26px;height:26px;font-size:.78rem}.react-btn{padding:2px 7px;font-size:.75rem}.action-btn{padding:3px 8px;font-size:.65rem}.chat-box{max-height:140px;min-height:50px}.dur-opt{padding:3px 10px;font-size:.7rem}.vol-row{width:min(160px,65%)}}
 </style>
@@ -230,6 +243,17 @@ canvas.three{position:fixed;inset:0;z-index:0}
 <body>
 <canvas class="three" id="bgCanvas"></canvas>
 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">&#x1F319;</button>
+
+<div class="trust-footer" id="trustFooter">
+  <span class="trust-lock">&#x1F512;</span>
+  <span id="i18n-trustPrivacy">No login required &middot; No data collected</span>
+  <span class="trust-dot"></span>
+  <a href="https://github.com/zicheng6279-prog/zen-garden-meditation" target="_blank" rel="noopener" id="i18n-trustSource">Open Source on GitHub</a>
+  <span class="trust-dot"></span>
+  <span id="i18n-trustFree">100% Free &middot; No Ads</span>
+  <span class="trust-dot"></span>
+  <span id="visitorCount" style="opacity:.6"></span>
+</div>
 
 <div class="screen active" id="screen-home">
   <div class="overlay" style="text-align:center">
@@ -448,7 +472,8 @@ fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build
 supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F375} Buy Us a Tea',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.',
 streakLabel:'day streak',intentionPH:'Set an intention for this session...',journalLabel:'\u{1F4DD} How do you feel? (optional)',journalPH:'Write a few words about your session...',shareBtn:'Share',
 breathDefault:'Default',breath478:'4-7-8',breathBox:'Box',breathWim:'Wim Hof',
-addSound:'+ Add Sound',remove:'Remove',volume:'Vol'},
+addSound:'+ Add Sound',remove:'Remove',volume:'Vol',
+trustPrivacy:'No login required Â· No data collected',trustSource:'Open Source on GitHub',trustFree:'100% Free Â· No Ads'},
 zh:{appTitle:'ç¦æè±å­',appSub:'åé ä½ ççµé­ï¼å¯»æ¾åå¿çå¹³éã',startMed:'å¼å§å¥æ³',designChar:'éæ©ä½ ççµé­',pickCharDesc:'ä¸ºä½ çå¥æ³æç¨éæ©ä¸ä¸ªä¼ä¼´',
 charNames:['æ¨±','æµ·','æ','è©æ','æ'],
 cancel:'åæ¶',saveAndContinue:'ç»§ç»­',choosePath:'éæ©ä½ çéè·¯',
@@ -477,7 +502,8 @@ fbStep1:'åå¾',fbStep2:'åå»ºæ°é¡¹ç®ï¼åè´¹
 supportUs:'è¯·æä»¬åæ¯è¶ \u{1F375}',donateTitle:'å¸®å©ç¦æè±å­ä¿æåè´¹',donateDesc:'ç¦æè±å­å¯¹ææäººåè´¹å¼æ¾ãå¦æè¿çç©ºé´ä¸ºä½ å¸¦æ¥å¹³éï¼ä¸ä»½å°å°çæèµ è½å¸®å©æä»¬ç»§ç»­ä¸ºå¨ä¸ççå¥æ³èå®æ¤è¿åº§è±å­ã',donateBtn:'\u{1F375} è¯·æä»¬åæ¯è¶',donateNote:'100% ç¨äºç»´æç¦æè±å­è¿è¥ãéè¿ Stripe å®å¨æ¯ä»ã',
 streakLabel:'å¤©è¿ç»­',intentionPH:'ä¸ºè¿æ¬¡å¥æ³è®¾å®ä¸ä¸ªæå¾...',journalLabel:'\u{1F4DD} ä½ æè§å¦ä½ï¼ï¼å¯éï¼',journalPH:'åä¸å å¥å³äºè¿æ¬¡å¥æ³çæå...',shareBtn:'åäº«',
 breathDefault:'é»è®¤',breath478:'4-7-8',breathBox:'ç®±å¼',breathWim:'ç»´å§Â·éå¤«',
-addSound:'+ æ·»å å£°é³',remove:'ç§»é¤',volume:'é³é'},
+addSound:'+ æ·»å å£°é³',remove:'ç§»é¤',volume:'é³é',
+trustPrivacy:'æ éç»å½ Â· ä¸æ¶éæ°æ®',trustSource:'å¨GitHubä¸å¼æº',trustFree:'100%åè´¹ Â· æ å¹¿å'},
 ms:{appTitle:'Taman Zen',appSub:'Cipta semangat anda. Cari ketenangan anda.',startMed:'Mula Meditasi',designChar:'Pilih Semangat Anda',pickCharDesc:'Pilih teman untuk perjalanan meditasi anda',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Batal',saveAndContinue:'Teruskan',choosePath:'Pilih Laluan Anda',
@@ -506,7 +532,8 @@ fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'B
 supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F375} Belanja Kami Teh',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.',
 streakLabel:'hari berturut-turut',intentionPH:'Tetapkan niat untuk sesi ini...',journalLabel:'\u{1F4DD} Bagaimana perasaan anda? (pilihan)',journalPH:'Tulis beberapa perkataan tentang sesi anda...',shareBtn:'Kongsi',
 breathDefault:'Lalai',breath478:'4-7-8',breathBox:'Kotak',breathWim:'Wim Hof',
-addSound:'+ Tambah Bunyi',remove:'Buang',volume:'Vol'},
+addSound:'+ Tambah Bunyi',remove:'Buang',volume:'Vol',
+trustPrivacy:'Tiada log masuk Â· Tiada data dikumpul',trustSource:'Sumber Terbuka di GitHub',trustFree:'100% Percuma Â· Tiada Iklan'},
 'zh-TW':{appTitle:'ç¦ªæè±å',appSub:'åµé ä½ çéé­ï¼å°æ¾å§å¿çå¹³éã',startMed:'éå§å¥æ³',designChar:'é¸æä½ çéé­',pickCharDesc:'çºä½ çå¥æ³æç¨é¸æä¸åå¤¥ä¼´',
 charNames:['æ«»','æµ·','æ','è©æ','æ'],
 cancel:'åæ¶',saveAndContinue:'ç¹¼çº',choosePath:'é¸æä½ çéè·¯',
@@ -535,7 +562,8 @@ fbStep1:'åå¾',fbStep2:'å»ºç«æ°å°æ¡ï¼åè²»
 supportUs:'è«æååæ¯è¶ \u{1F375}',donateTitle:'å¹«å©ç¦ªæè±åä¿æåè²»',donateDesc:'ç¦ªæè±åå°ææäººåè²»éæ¾ãå¦æéçç©ºéçºä½ å¸¶ä¾å¹³éï¼ä¸ä»½å°å°çæè´è½å¹«å©æåç¹¼çºçºå¨ä¸ççå¥æ³èå®è­·éåº§è±åã',donateBtn:'\u{1F375} è«æååæ¯è¶',donateNote:'100% ç¨æ¼ç¶­æç¦ªæè±åçéãéé Stripe å®å¨ä»æ¬¾ã',
 streakLabel:'å¤©é£çº',intentionPH:'çºéæ¬¡å¥æ³è¨­å®ä¸åæå...',journalLabel:'\u{1F4DD} ä½ æè¦ºå¦ä½ï¼ï¼å¯é¸ï¼',journalPH:'å¯«ä¸å¹¾å¥éæ¼éæ¬¡å¥æ³çæå...',shareBtn:'åäº«',
 breathDefault:'é è¨­',breath478:'4-7-8',breathBox:'ç®±å¼',breathWim:'ç¶­å§Â·éå¤«',
-addSound:'+ æ°å¢è²é³',remove:'ç§»é¤',volume:'é³é'},
+addSound:'+ æ°å¢è²é³',remove:'ç§»é¤',volume:'é³é',
+trustPrivacy:'ç¡éç»å¥ Â· ä¸æ¶éè³æ',trustSource:'å¨GitHubä¸éæº',trustFree:'100%åè²» Â· ç¡å»£å'},
 es:{appTitle:'JardÃ­n Zen',appSub:'Crea tu espÃ­ritu. Encuentra tu paz.',startMed:'Comenzar MeditaciÃ³n',designChar:'Elige Tu EspÃ­ritu',pickCharDesc:'Elige un compaÃ±ero para tu viaje de meditaciÃ³n',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Elige Tu Camino',
@@ -564,7 +592,8 @@ fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:
 supportUs:'InvÃ­tanos un TÃ© \u{1F375}',donateTitle:'Ayuda a Mantener JardÃ­n Zen Gratis',donateDesc:'JardÃ­n Zen es gratis para todos. Si este espacio te brinda paz, una pequeÃ±a donaciÃ³n nos ayuda a mantener el jardÃ­n creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} InvÃ­tanos un TÃ©',donateNote:'100% se destina a mantener JardÃ­n Zen. Pago seguro vÃ­a Stripe.',
 streakLabel:'dÃ­as de racha',intentionPH:'Establece una intenciÃ³n para esta sesiÃ³n...',journalLabel:'\u{1F4DD} Â¿CÃ³mo te sientes? (opcional)',journalPH:'Escribe unas palabras sobre tu sesiÃ³n...',shareBtn:'Compartir',
 breathDefault:'Predeterminado',breath478:'4-7-8',breathBox:'Caja',breathWim:'Wim Hof',
-addSound:'+ Agregar Sonido',remove:'Quitar',volume:'Vol'},
+addSound:'+ Agregar Sonido',remove:'Quitar',volume:'Vol',
+trustPrivacy:'Sin registro Â· Sin datos recopilados',trustSource:'CÃ³digo abierto en GitHub',trustFree:'100% Gratis Â· Sin Anuncios'},
 pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espÃ­rito. Encontre a sua paz.',startMed:'Iniciar MeditaÃ§Ã£o',designChar:'Escolha o Seu EspÃ­rito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditaÃ§Ã£o',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Escolha o Seu Caminho',
@@ -593,7 +622,8 @@ fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3
 supportUs:'OfereÃ§a-nos um ChÃ¡ \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen Ã© gratuito para todos. Se este espaÃ§o lhe traz paz, uma pequena doaÃ§Ã£o ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} OfereÃ§a-nos um ChÃ¡',donateNote:'100% Ã© destinado a manter o Jardim Zen. Pagamento seguro via Stripe.',
 streakLabel:'dias de sequÃªncia',intentionPH:'Defina uma intenÃ§Ã£o para esta sessÃ£o...',journalLabel:'\u{1F4DD} Como se sente? (opcional)',journalPH:'Escreva algumas palavras sobre a sua sessÃ£o...',shareBtn:'Partilhar',
 breathDefault:'PadrÃ£o',breath478:'4-7-8',breathBox:'Caixa',breathWim:'Wim Hof',
-addSound:'+ Adicionar Som',remove:'Remover',volume:'Vol'},
+addSound:'+ Adicionar Som',remove:'Remover',volume:'Vol',
+trustPrivacy:'Sem login Â· Sem coleta de dados',trustSource:'CÃ³digo aberto no GitHub',trustFree:'100% Gratuito Â· Sem AnÃºncios'},
 hi:{appTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨',appSub:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤¬à¤¨à¤¾à¤à¤à¥¤ à¤à¤ªà¤¨à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤ªà¤¾à¤à¤à¥¤',startMed:'à¤§à¥à¤¯à¤¾à¤¨ à¤¶à¥à¤°à¥ à¤à¤°à¥à¤',designChar:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤à¥à¤¨à¥à¤',pickCharDesc:'à¤à¤ªà¤¨à¥ à¤§à¥à¤¯à¤¾à¤¨ à¤¯à¤¾à¤¤à¥à¤°à¤¾ à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¸à¤¾à¤¥à¥ à¤à¥à¤¨à¥à¤',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'à¤°à¤¦à¥à¤¦ à¤à¤°à¥à¤',saveAndContinue:'à¤à¤¾à¤°à¥ à¤°à¤à¥à¤',choosePath:'à¤à¤ªà¤¨à¤¾ à¤®à¤¾à¤°à¥à¤ à¤à¥à¤¨à¥à¤',
@@ -622,7 +652,8 @@ fbStep1:'à¤à¤¾à¤à¤',fbStep2:'à¤à¤ à¤¨à¤¯à¤¾ à¤
 supportUs:'à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤ \u{1F375}',donateTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤®à¥à¤«à¤¼à¥à¤¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¥à¤',donateDesc:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤¸à¤­à¥ à¤à¥ à¤²à¤¿à¤ à¤®à¥à¤«à¤¼à¥à¤¤ à¤¹à¥à¥¤ à¤à¤à¤° à¤¯à¤¹ à¤¸à¥à¤¥à¤¾à¤¨ à¤à¤ªà¤à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤¦à¥à¤¤à¤¾ à¤¹à¥, à¤¤à¥ à¤à¤ à¤à¥à¤à¤¾ à¤¸à¤¾ à¤¦à¤¾à¤¨ à¤¹à¤®à¥à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤­à¤° à¤à¥ à¤§à¥à¤¯à¤¾à¤¨à¤¿à¤¯à¥à¤ à¤à¥ à¤²à¤¿à¤ à¤à¤¸ à¤¬à¤à¥à¤à¥ à¤à¥ à¤¬à¤¨à¤¾à¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¤¤à¤¾ à¤¹à¥à¥¤',donateBtn:'\u{1F375} à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤',donateNote:'100% à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤¸à¤à¤à¤¾à¤²à¤¨ à¤®à¥à¤ à¤à¤¾à¤¤à¤¾ à¤¹à¥à¥¤ Stripe à¤à¥ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥ à¤¸à¥à¤°à¤à¥à¤·à¤¿à¤¤ à¤­à¥à¤à¤¤à¤¾à¤¨à¥¤',
 streakLabel:'à¤¦à¤¿à¤¨ à¤à¥ à¤²à¤¯',intentionPH:'à¤à¤¸ à¤¸à¤¤à¥à¤° à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¸à¤à¤à¤²à¥à¤ª à¤¨à¤¿à¤°à¥à¤§à¤¾à¤°à¤¿à¤¤ à¤à¤°à¥à¤...',journalLabel:'\u{1F4DD} à¤à¤ª à¤à¥à¤¸à¤¾ à¤®à¤¹à¤¸à¥à¤¸ à¤à¤° à¤°à¤¹à¥ à¤¹à¥à¤? (à¤µà¥à¤à¤²à¥à¤ªà¤¿à¤)',journalPH:'à¤à¤ªà¤¨à¥ à¤¸à¤¤à¥à¤° à¤à¥ à¤¬à¤¾à¤°à¥ à¤®à¥à¤ à¤à¥à¤ à¤¶à¤¬à¥à¤¦ à¤²à¤¿à¤à¥à¤...',shareBtn:'à¤¸à¤¾à¤à¤¾ à¤à¤°à¥à¤',
 breathDefault:'à¤¡à¤¿à¤«à¤¼à¥à¤²à¥à¤',breath478:'4-7-8',breathBox:'à¤¬à¥à¤à¥à¤¸',breathWim:'à¤µà¤¿à¤® à¤¹à¥à¤«',
-addSound:'+ à¤§à¥à¤µà¤¨à¤¿ à¤à¥à¤¡à¤¼à¥à¤',remove:'à¤¹à¤à¤¾à¤à¤',volume:'à¤µà¥à¤²'},
+addSound:'+ à¤§à¥à¤µà¤¨à¤¿ à¤à¥à¤¡à¤¼à¥à¤',remove:'à¤¹à¤à¤¾à¤à¤',volume:'à¤µà¥à¤²',
+trustPrivacy:'à¤²à¥à¤à¤¿à¤¨ à¤¨à¤¹à¥à¤ Â· à¤à¥à¤ à¤¡à¥à¤à¤¾ à¤à¤à¤¤à¥à¤° à¤¨à¤¹à¥à¤',trustSource:'GitHub à¤ªà¤° à¤à¤ªà¤¨ à¤¸à¥à¤°à¥à¤¸',trustFree:'100% à¤®à¥à¤«à¤¼à¥à¤¤ Â· à¤à¥à¤ à¤µà¤¿à¤à¥à¤à¤¾à¤ªà¤¨ à¤¨à¤¹à¥à¤'},
 ja:{appTitle:'ç¦ã¬ã¼ãã³',appSub:'ããªãã®é­ãåµããå¿ã®å¹³åãè¦ã¤ãã¾ãããã',startMed:'çæ³ãå§ãã',designChar:'ã¹ããªãããé¸ã¶',pickCharDesc:'çæ³ã®æã®ãã¼ããã¼ãé¸ã³ã¾ããã',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'ã­ã£ã³ã»ã«',saveAndContinue:'ç¶ãã',choosePath:'éãé¸ã¶',
@@ -651,7 +682,8 @@ fbStep1:'ã¢ã¯ã»ã¹',fbStep2:'æ°ãããã­ã¸
 supportUs:'ãè¶ãããã£ã¦ãã ãã \u{1F375}',donateTitle:'ç¦ã¬ã¼ãã³ãç¡æã§ç¶­æããããã«',donateDesc:'ç¦ã¬ã¼ãã³ã¯ãã¹ã¦ã®äººã«ç¡æã§ãããã®ç©ºéãããªãã«å¹³åããããããªããå°ããªå¯ä»ãä¸çä¸­ã®çæ³èã®ããã«ãã®åº­åãç¶­æããå©ãã«ãªãã¾ãã',donateBtn:'\u{1F375} ãè¶ãããã£ã¦ãã ãã',donateNote:'100%ãç¦ã¬ã¼ãã³ã®éå¶ã«ä½¿ããã¾ããStripeã«ããå®å¨ãªæ±ºæ¸ã',
 streakLabel:'æ¥é£ç¶',intentionPH:'ãã®ã»ãã·ã§ã³ã®æå³ãè¨­å®...',journalLabel:'\u{1F4DD} æ°åã¯ãããã§ããï¼ï¼ä»»æï¼',journalPH:'ã»ãã·ã§ã³ã«ã¤ãã¦ä¸è¨...',shareBtn:'å±æ',
 breathDefault:'ããã©ã«ã',breath478:'4-7-8',breathBox:'ããã¯ã¹',breathWim:'ã´ã£ã ã»ãã',
-addSound:'+ ãµã¦ã³ãè¿½å ',remove:'åé¤',volume:'é³é'},
+addSound:'+ ãµã¦ã³ãè¿½å ',remove:'åé¤',volume:'é³é',
+trustPrivacy:'ã­ã°ã¤ã³ä¸è¦ Â· ãã¼ã¿åéãªã',trustSource:'GitHubã§ãªã¼ãã³ã½ã¼ã¹',trustFree:'100%ç¡æ Â· åºåãªã'},
 ko:{appTitle:'ì   ê°ë ',appSub:'ë¹ì ì ìí¼ì ë§ë¤ê³ , ííë¥¼ ì°¾ì¼ì¸ì.',startMed:'ëªì ìì',designChar:'ìí¼ ì ííê¸°',pickCharDesc:'ëªì ì¬íì ìí ëë°ìë¥¼ ì ííì¸ì',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'ì·¨ì',saveAndContinue:'ê³ì',choosePath:'ê¸¸ì ì ííì¸ì',
@@ -680,7 +712,8 @@ fbStep1:'ì´ë',fbStep2:'ì íë¡ì í¸ ë§ë¤ê¸
 supportUs:'ì°¨ í ì ì¬ì£¼ì¸ì \u{1F375}',donateTitle:'ì   ê°ë ì ë¬´ë£ë¡ ì ì§íëë¡ ëìì£¼ì¸ì',donateDesc:'ì   ê°ë ì ëª¨ëìê² ë¬´ë£ìëë¤. ì´ ê³µê°ì´ ë¹ì ìê² ííë¥¼ ì¤ë¤ë©´, ìì ê¸°ë¶ê° ì  ì¸ê³ ëªìê°ë¤ì ìí´ ì´ ì ìì ì ì§íë ë° ëìì´ ë©ëë¤.',donateBtn:'\u{1F375} ì°¨ í ì ì¬ì£¼ì¸ì',donateNote:'100%ê° ì   ê°ë  ì´ìì ì¬ì©ë©ëë¤. Stripeë¥¼ íµí ìì í ê²°ì .',
 streakLabel:'ì¼ ì°ì',intentionPH:'ì´ ì¸ìì ìëë¥¼ ì¤ì íì¸ì...',journalLabel:'\u{1F4DD} ê¸°ë¶ì´ ì´ë ì ê°ì? (ì í)',journalPH:'ì¸ìì ëí ëª ë§ëë¥¼ ì ì´ë³´ì¸ì...',shareBtn:'ê³µì ',
 breathDefault:'ê¸°ë³¸',breath478:'4-7-8',breathBox:'ë°ì¤',breathWim:'ë¹ í¸í',
-addSound:'+ ìë¦¬ ì¶ê°',remove:'ì ê±°',volume:'ìë'}
+addSound:'+ ìë¦¬ ì¶ê°',remove:'ì ê±°',volume:'ìë',
+trustPrivacy:'ë¡ê·¸ì¸ ë¶íì Â· ë°ì´í° ìì§ ìì',trustSource:'GitHubìì ì¤í ìì¤',trustFree:'100% ë¬´ë£ Â· ê´ê³  ìì'}
 };
 function t(k){return I18N[lang][k]||I18N.en[k]||k;}
 function getMoods(){return[t('moodPeaceful'),t('moodGrateful'),t('moodJoyful'),t('moodFocused'),t('moodLoving'),t('moodSleepy')];}
@@ -749,6 +782,9 @@ function applyLang(){
   if(s('i18n-shareBtn'))s('i18n-shareBtn').textContent=t('shareBtn');
   if(s('intentionInput'))s('intentionInput').placeholder=t('intentionPH');
   if(s('mixerAdd'))s('mixerAdd').textContent=t('addSound');
+  if(s('i18n-trustPrivacy'))s('i18n-trustPrivacy').innerHTML=t('trustPrivacy');
+  if(s('i18n-trustSource'))s('i18n-trustSource').textContent=t('trustSource');
+  if(s('i18n-trustFree'))s('i18n-trustFree').innerHTML=t('trustFree');
   rebuildDurPicker();
   rebuildBreathPicker();
   rebuildQuickBtns();
@@ -1673,6 +1709,30 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==='U')||(e.ctrlKey&&e.key.toUpperCase()==='S')){e.preventDefault();return false;}});
 document.addEventListener('selectstart',e=>{if(e.target.tagName!=='INPUT'&&e.target.tagName!=='TEXTAREA')e.preventDefault();});
 document.addEventListener('dragstart',e=>e.preventDefault());
+
+/* VISITOR COUNTER (using visitor-badge free API) */
+function updateVisitorBadge(){
+  const vc=document.getElementById('visitorCount');
+  if(vc){
+    const img=new Image();
+    img.src='https://api.visitorbadge.io/api/combined?path=https%3A%2F%2Fzicheng6279-prog.github.io%2Fzen-garden-meditation&countColor=%237c6ef0&style=flat-square&labelStyle=none';
+    img.style.cssText='height:16px;vertical-align:middle;border-radius:3px;';
+    img.alt='visitors';
+    vc.innerHTML='';
+    vc.appendChild(img);
+  }
+}
+updateVisitorBadge();
+
+/* SHOW/HIDE TRUST FOOTER */
+function updateTrustFooter(){
+  const f=document.getElementById('trustFooter');
+  if(!f)return;
+  const home=document.getElementById('screen-home');
+  f.style.display=home&&home.classList.contains('active')?'flex':'none';
+}
+const origGoTo=goTo;
+goTo=function(id){origGoTo(id);updateTrustFooter();};
 </script>
 </body>
 </html>
