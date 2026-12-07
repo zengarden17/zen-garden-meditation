@@ -180,7 +180,48 @@ canvas.three{position:fixed;inset:0;z-index:0}
 .donate-note{color:var(--dim);font-size:.75rem;margin-top:12px;opacity:.7}
 .support-btn{display:flex;align-items:center;gap:10px;background:rgba(240,160,110,.08);border:1px solid rgba(240,160,110,.2);padding:10px 20px;border-radius:50px;color:var(--accent3);font-family:var(--f);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .3s;margin-top:16px}
 .support-btn:hover{background:rgba(240,160,110,.15);border-color:var(--accent3);transform:translateY(-2px);box-shadow:0 4px 16px rgba(240,160,110,.2)}
-/* AD SLOT */
+/* LIGHT THEME */
+.light{--bg:#1a1a2e;--bg-card:rgba(255,255,255,0.08);--bg-card2:rgba(255,255,255,0.06);--bg-hover:rgba(255,255,255,0.12);--text:#f0ede8;--dim:#b8b0a0;--glow:rgba(255,220,160,0.25);--glow2:rgba(255,220,160,0.1);color-scheme:light}
+.light body::before{opacity:.18;background:url('https://images.unsplash.com/photo-1507400492013-162706c8c05e?w=1920&h=1080&fit=crop&q=80') center/cover no-repeat;filter:sepia(.3) brightness(1.2)}
+.light .med-wrap{background:rgba(40,35,50,.75)}
+.light .group-panel{background:rgba(255,255,255,.04)}
+.light .chat-box{background:rgba(255,255,255,.06)}
+.light .donate-modal{background:linear-gradient(145deg,rgba(40,35,55,.96),rgba(50,45,65,.96))}
+.light ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15)}
+.theme-toggle{position:fixed;top:16px;right:16px;z-index:50;background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:all .3s}
+.theme-toggle:hover{transform:scale(1.1);border-color:var(--accent)}
+/* STREAK */
+.streak-badge{display:flex;align-items:center;gap:8px;padding:8px 20px;border-radius:50px;background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06);margin-bottom:16px;font-size:.85rem;color:var(--dim);font-weight:500}
+.streak-badge .streak-num{font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,var(--accent3),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.streak-badge .streak-fire{font-size:1.2rem}
+/* BREATH PATTERN PICKER */
+.breath-picker{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.bp-opt{padding:4px 12px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:transparent;color:var(--dim);font-family:var(--f);font-size:.7rem;cursor:pointer;transition:all .25s;font-weight:500}
+.bp-opt:hover{border-color:var(--accent2);color:var(--text)}.bp-opt.sel{background:var(--accent2);border-color:var(--accent2);color:#fff;box-shadow:0 2px 10px rgba(86,196,184,.3)}
+/* SOUND MIXER */
+.mixer-panel{width:100%;display:flex;flex-direction:column;gap:6px}
+.mixer-slot{display:flex;align-items:center;gap:6px;width:100%}
+.mixer-slot select{flex:1;padding:5px 10px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:.75rem;outline:none;-webkit-appearance:none;appearance:none}
+.mixer-slot select option{background:var(--bg);color:var(--text)}
+.mixer-slot input[type=range]{width:60px;-webkit-appearance:none;appearance:none;height:3px;background:rgba(255,255,255,.1);border-radius:2px;outline:none}
+.mixer-slot input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--accent);cursor:pointer}
+.mixer-slot .mixer-rm{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.9rem;padding:2px 4px;transition:color .2s}
+.mixer-slot .mixer-rm:hover{color:#f06e8a}
+.mixer-add{padding:4px 14px;border-radius:50px;border:1px dashed rgba(255,255,255,.15);background:transparent;color:var(--dim);font-family:var(--f);font-size:.72rem;cursor:pointer;transition:all .25s;align-self:center}
+.mixer-add:hover{border-color:var(--accent);color:var(--text)}
+/* SHARE CARD */
+.share-btn{display:flex;align-items:center;gap:8px;padding:10px 24px;border-radius:50px;background:var(--bg-card);border:1px solid rgba(255,255,255,.08);color:var(--dim);font-family:var(--f);font-size:.88rem;font-weight:600;cursor:pointer;transition:all .3s}
+.share-btn:hover{background:var(--bg-hover);border-color:var(--accent);color:var(--text);transform:translateY(-2px);box-shadow:0 4px 16px var(--glow)}
+/* INTENTION / JOURNAL */
+.intention-row{width:100%;max-width:380px;margin:0 auto 12px}
+.intention-input{width:100%;padding:10px 16px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:.85rem;outline:none;transition:all .3s;text-align:center}
+.intention-input:focus{border-color:var(--accent2);box-shadow:0 0 16px rgba(86,196,184,.2)}
+.intention-input::placeholder{color:var(--dim)}
+.journal-wrap{width:100%;max-width:380px;margin-top:4px}
+.journal-area{width:100%;height:60px;padding:10px 14px;border-radius:var(--rs);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:var(--text);font-family:var(--f);font-size:.82rem;outline:none;resize:none;transition:border-color .3s}
+.journal-area:focus{border-color:var(--accent)}
+.journal-area::placeholder{color:var(--dim)}
+.journal-label{font-size:.75rem;color:var(--dim);margin-bottom:4px;font-weight:600}
 
 @media(max-width:560px){.char-grid{grid-template-columns:repeat(3,1fr);gap:10px}.char-card .char-emoji{font-size:2rem}.scene-grid{grid-template-columns:repeat(2,1fr)}.stat-row{gap:12px}.stat-item{padding:12px 16px}.home-title{font-size:2rem}.home-sub{margin-bottom:24px;font-size:.9rem}.section-title{font-size:1.2rem}.mode-card{padding:18px;gap:12px}.mode-icon{width:44px;height:44px;font-size:1.8rem}.med-timer{font-size:2.2rem}.ctrl{width:36px;height:36px;font-size:1rem}.ctrl-play{width:48px;height:48px;font-size:1.1rem}.dur-opt{padding:4px 12px;font-size:.72rem}.vol-row{width:min(180px,70%)}.mood-btn{width:28px;height:28px;font-size:.82rem}.react-btn{padding:3px 8px;font-size:.78rem}.action-btn{padding:3px 8px;font-size:.68rem}.chat-box{max-height:160px;min-height:60px}.chat-input{padding:6px 12px;font-size:.75rem}.chat-send{padding:6px 14px;font-size:.75rem}}
 @media(max-height:700px){.med-wrap{gap:3px;padding:6px 8px 8px}.med-timer{font-size:2rem}.breath-label{font-size:.82rem;min-height:1.1em}.ctrl{width:34px;height:34px}.ctrl-play{width:46px;height:46px}.group-panel{gap:3px;padding:6px}.mood-btn{width:26px;height:26px;font-size:.78rem}.react-btn{padding:2px 7px;font-size:.75rem}.action-btn{padding:3px 8px;font-size:.65rem}.chat-box{max-height:140px;min-height:50px}.dur-opt{padding:3px 10px;font-size:.7rem}.vol-row{width:min(160px,65%)}}
@@ -188,12 +229,14 @@ canvas.three{position:fixed;inset:0;z-index:0}
 </head>
 <body>
 <canvas class="three" id="bgCanvas"></canvas>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">&#x1F319;</button>
 
 <div class="screen active" id="screen-home">
   <div class="overlay" style="text-align:center">
     <div style="font-size:3rem;margin-bottom:12px">&#x1F338;</div>
     <div class="home-title" id="i18n-title">Zen Garden</div>
     <div class="home-sub" id="i18n-sub">Create your spirit. Find your peace.</div>
+    <div class="streak-badge" id="streakBadge" style="display:none"><span class="streak-fire">&#x1F525;</span><span><span class="streak-num" id="streakNum">0</span> <span id="i18n-streakLabel">day streak</span></span></div>
     <div class="nick-row">
       <input class="nick-input" id="nickInput" placeholder="Your nickname" maxlength="16" oninput="saveNick(this.value)">
     </div>
@@ -255,7 +298,8 @@ canvas.three{position:fixed;inset:0;z-index:0}
     <div class="section-title" id="i18n-chooseWorld">Choose Your World</div>
     <p style="color:var(--dim);margin-bottom:16px;font-size:.9rem" id="sceneDesc">Pick a scene for your meditation</p>
     <div class="scene-grid" id="sceneGrid"></div>
-    <div class="btn-row" style="margin-top:20px"><button class="btn btn-p" onclick="launchMed()" id="i18n-enterWorld">Enter World</button></div>
+    <div class="intention-row" style="margin-top:16px"><input class="intention-input" id="intentionInput" placeholder="Set an intention for this session..." maxlength="80"></div>
+    <div class="btn-row" style="margin-top:8px"><button class="btn btn-p" onclick="launchMed()" id="i18n-enterWorld">Enter World</button></div>
   </div>
 </div>
 
@@ -307,14 +351,13 @@ canvas.three{position:fixed;inset:0;z-index:0}
 
     <div class="breath-label" id="breathLbl">Press play to begin</div>
     <div class="med-timer" id="timer">05:00</div>
+    <div class="breath-picker" id="breathPicker"></div>
     <div class="duration-picker" id="durPicker"></div>
     <div class="med-controls">
-      <button class="ctrl ctrl-sec" onclick="skipTrack(-1)">&#x23EE;</button>
       <button class="ctrl ctrl-play" id="playBtn" onclick="togglePlay()">&#x25B6;</button>
-      <button class="ctrl ctrl-sec" onclick="skipTrack(1)">&#x23ED;</button>
     </div>
-    <select class="music-select" id="musicSelect" onchange="selTrack(this.selectedIndex-1)"></select>
-    <div class="vol-row"><span>&#x1F509;</span><input type="range" class="vol-s" id="vol" min="0" max="100" value="70" oninput="updVol()"><span>&#x1F50A;</span></div>
+    <div class="mixer-panel" id="mixerPanel"></div>
+    <button class="mixer-add" id="mixerAdd" onclick="addMixerSlot()">+ Add Sound</button>
   </div>
 </div>
 
@@ -329,10 +372,19 @@ canvas.three{position:fixed;inset:0;z-index:0}
       <div class="stat-item"><div class="stat-val" id="statEnergy">0</div><div class="stat-lbl" id="i18n-statEnergy">Energy</div></div>
       <div class="stat-item"><div class="stat-val" id="statReacts">0</div><div class="stat-lbl" id="i18n-statReacts">Reactions</div></div>
     </div>
-    <div class="btn-row"><button class="btn btn-g" onclick="goTo('home')" id="i18n-home">Home</button><button class="btn btn-p" onclick="goTo('mode')" id="i18n-medAgain">Meditate Again</button></div>
+    <div class="journal-wrap" id="journalWrap">
+      <div class="journal-label" id="i18n-journalLabel">&#x1F4DD; How do you feel? (optional)</div>
+      <textarea class="journal-area" id="journalArea" placeholder="Write a few words about your session..." maxlength="300"></textarea>
+    </div>
+    <div class="btn-row" style="gap:10px">
+      <button class="btn btn-g" onclick="goTo('home')" id="i18n-home">Home</button>
+      <button class="share-btn" onclick="shareCard()">&#x1F4F7; <span id="i18n-shareBtn">Share</span></button>
+      <button class="btn btn-p" onclick="goTo('mode')" id="i18n-medAgain">Meditate Again</button>
+    </div>
     <button class="support-btn" onclick="openDonate()" style="margin:12px auto 0"><span>&#x1F375;</span><span id="i18n-supportUs2">Buy Us a Tea &#x1F375;</span></button>
   </div>
 </div>
+<canvas id="shareCanvas" style="display:none" width="600" height="400"></canvas>
 
 <div class="screen" id="screen-fbsetup">
   <button class="back-btn" onclick="goTo('mode')">&#x2190;</button>
@@ -393,7 +445,10 @@ setMoodTo:'You set your mood to',isFeeling:'is feeling',
 sceneNames:['Zen Garden','Cherry Blossom','Ocean Moonlight','Enchanted Forest','Cosmic Nebula','Golden Sunrise'],
 trackNames:['Gentle Rain','Ocean Waves','Singing Bowl','Night Crickets','Forest Birds','River Stream','Wind Chimes','Campfire'],
 fbStep1:'Go to',fbStep2:'Create a new project (free Spark plan)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Test mode',fbStep4:'Project Settings â Add Web App â Copy the config',fbStep5:'Paste the config object below',
-supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F375} Buy Us a Tea',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.'},
+supportUs:'Buy Us a Tea \u{1F375}',donateTitle:'Help Keep Zen Garden Free',donateDesc:'Zen Garden is free for everyone. If this space brings you peace, a small donation helps us keep the candles lit and the garden growing for meditators worldwide.',donateBtn:'\u{1F375} Buy Us a Tea',donateNote:'100% goes to keeping Zen Garden running. Secure payment via Stripe.',
+streakLabel:'day streak',intentionPH:'Set an intention for this session...',journalLabel:'\u{1F4DD} How do you feel? (optional)',journalPH:'Write a few words about your session...',shareBtn:'Share',
+breathDefault:'Default',breath478:'4-7-8',breathBox:'Box',breathWim:'Wim Hof',
+addSound:'+ Add Sound',remove:'Remove',volume:'Vol'},
 zh:{appTitle:'ç¦æè±å­',appSub:'åé ä½ ççµé­ï¼å¯»æ¾åå¿çå¹³éã',startMed:'å¼å§å¥æ³',designChar:'éæ©ä½ ççµé­',pickCharDesc:'ä¸ºä½ çå¥æ³æç¨éæ©ä¸ä¸ªä¼ä¼´',
 charNames:['æ¨±','æµ·','æ','è©æ','æ'],
 cancel:'åæ¶',saveAndContinue:'ç»§ç»­',choosePath:'éæ©ä½ çéè·¯',
@@ -419,7 +474,10 @@ setMoodTo:'ä½ çå¿æè®¾ä¸º',isFeeling:'æå°',
 sceneNames:['ç¦æè±å­','æ¨±è±','æµ·ä¸æå','é­æ³æ£®æ','æéæäº','éè²æ¥åº'],
 trackNames:['ç»é¨','æµ·æµª','é¢éµ','å¤èè','æé´é¸é¸£','æºªæµ','é£é','ç¯ç«'],
 fbStep1:'åå¾',fbStep2:'åå»ºæ°é¡¹ç®ï¼åè´¹ Spark è®¡åï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'æµè¯æ¨¡å¼',fbStep4:'Project Settings â æ·»å  Web åºç¨ â å¤å¶éç½®',fbStep5:'å°éç½®å¯¹è±¡ç²è´´å°ä¸é¢',
-supportUs:'è¯·æä»¬åæ¯è¶ \u{1F375}',donateTitle:'å¸®å©ç¦æè±å­ä¿æåè´¹',donateDesc:'ç¦æè±å­å¯¹ææäººåè´¹å¼æ¾ãå¦æè¿çç©ºé´ä¸ºä½ å¸¦æ¥å¹³éï¼ä¸ä»½å°å°çæèµ è½å¸®å©æä»¬ç»§ç»­ä¸ºå¨ä¸ççå¥æ³èå®æ¤è¿åº§è±å­ã',donateBtn:'\u{1F375} è¯·æä»¬åæ¯è¶',donateNote:'100% ç¨äºç»´æç¦æè±å­è¿è¥ãéè¿ Stripe å®å¨æ¯ä»ã'},
+supportUs:'è¯·æä»¬åæ¯è¶ \u{1F375}',donateTitle:'å¸®å©ç¦æè±å­ä¿æåè´¹',donateDesc:'ç¦æè±å­å¯¹ææäººåè´¹å¼æ¾ãå¦æè¿çç©ºé´ä¸ºä½ å¸¦æ¥å¹³éï¼ä¸ä»½å°å°çæèµ è½å¸®å©æä»¬ç»§ç»­ä¸ºå¨ä¸ççå¥æ³èå®æ¤è¿åº§è±å­ã',donateBtn:'\u{1F375} è¯·æä»¬åæ¯è¶',donateNote:'100% ç¨äºç»´æç¦æè±å­è¿è¥ãéè¿ Stripe å®å¨æ¯ä»ã',
+streakLabel:'å¤©è¿ç»­',intentionPH:'ä¸ºè¿æ¬¡å¥æ³è®¾å®ä¸ä¸ªæå¾...',journalLabel:'\u{1F4DD} ä½ æè§å¦ä½ï¼ï¼å¯éï¼',journalPH:'åä¸å å¥å³äºè¿æ¬¡å¥æ³çæå...',shareBtn:'åäº«',
+breathDefault:'é»è®¤',breath478:'4-7-8',breathBox:'ç®±å¼',breathWim:'ç»´å§Â·éå¤«',
+addSound:'+ æ·»å å£°é³',remove:'ç§»é¤',volume:'é³é'},
 ms:{appTitle:'Taman Zen',appSub:'Cipta semangat anda. Cari ketenangan anda.',startMed:'Mula Meditasi',designChar:'Pilih Semangat Anda',pickCharDesc:'Pilih teman untuk perjalanan meditasi anda',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Batal',saveAndContinue:'Teruskan',choosePath:'Pilih Laluan Anda',
@@ -445,7 +503,10 @@ setMoodTo:'Anda menetapkan mood kepada',isFeeling:'berasa',
 sceneNames:['Taman Zen','Bunga Sakura','Cahaya Bulan Lautan','Hutan Ajaib','Nebula Kosmik','Matahari Terbit Emas'],
 trackNames:['Hujan Lembut','Ombak Laut','Mangkuk Nyanyian','Cengkerik Malam','Burung Hutan','Aliran Sungai','Loceng Angin','Unggun Api'],
 fbStep1:'Pergi ke',fbStep2:'Cipta projek baru (pelan Spark percuma)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Mod ujian',fbStep4:'Project Settings â Tambah Web App â Salin konfigurasi',fbStep5:'Tampal objek konfigurasi di bawah',
-supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F375} Belanja Kami Teh',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.'},
+supportUs:'Belanja Kami Teh \u{1F375}',donateTitle:'Bantu Taman Zen Kekal Percuma',donateDesc:'Taman Zen percuma untuk semua. Jika ruang ini memberi anda ketenangan, sedikit derma membantu kami terus menjaga taman ini untuk pengamal meditasi di seluruh dunia.',donateBtn:'\u{1F375} Belanja Kami Teh',donateNote:'100% digunakan untuk mengekalkan Taman Zen. Pembayaran selamat melalui Stripe.',
+streakLabel:'hari berturut-turut',intentionPH:'Tetapkan niat untuk sesi ini...',journalLabel:'\u{1F4DD} Bagaimana perasaan anda? (pilihan)',journalPH:'Tulis beberapa perkataan tentang sesi anda...',shareBtn:'Kongsi',
+breathDefault:'Lalai',breath478:'4-7-8',breathBox:'Kotak',breathWim:'Wim Hof',
+addSound:'+ Tambah Bunyi',remove:'Buang',volume:'Vol'},
 'zh-TW':{appTitle:'ç¦ªæè±å',appSub:'åµé ä½ çéé­ï¼å°æ¾å§å¿çå¹³éã',startMed:'éå§å¥æ³',designChar:'é¸æä½ çéé­',pickCharDesc:'çºä½ çå¥æ³æç¨é¸æä¸åå¤¥ä¼´',
 charNames:['æ«»','æµ·','æ','è©æ','æ'],
 cancel:'åæ¶',saveAndContinue:'ç¹¼çº',choosePath:'é¸æä½ çéè·¯',
@@ -471,7 +532,10 @@ setMoodTo:'ä½ çå¿æè¨­çº',isFeeling:'æå°',
 sceneNames:['ç¦ªæè±å','æ«»è±','æµ·ä¸æå','é­æ³æ£®æ','æéæé²','éè²æ¥åº'],
 trackNames:['ç´°é¨','æµ·æµª','é ç¼½','å¤èè','æéé³¥é³´','æºªæµ','é¢¨é´','çç«'],
 fbStep1:'åå¾',fbStep2:'å»ºç«æ°å°æ¡ï¼åè²» Spark æ¹æ¡ï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'æ¸¬è©¦æ¨¡å¼',fbStep4:'Project Settings â æ°å¢ Web æç¨ç¨å¼ â è¤è£½è¨­å®',fbStep5:'å°è¨­å®ç©ä»¶è²¼å°ä¸æ¹',
-supportUs:'è«æååæ¯è¶ \u{1F375}',donateTitle:'å¹«å©ç¦ªæè±åä¿æåè²»',donateDesc:'ç¦ªæè±åå°ææäººåè²»éæ¾ãå¦æéçç©ºéçºä½ å¸¶ä¾å¹³éï¼ä¸ä»½å°å°çæè´è½å¹«å©æåç¹¼çºçºå¨ä¸ççå¥æ³èå®è­·éåº§è±åã',donateBtn:'\u{1F375} è«æååæ¯è¶',donateNote:'100% ç¨æ¼ç¶­æç¦ªæè±åçéãéé Stripe å®å¨ä»æ¬¾ã'},
+supportUs:'è«æååæ¯è¶ \u{1F375}',donateTitle:'å¹«å©ç¦ªæè±åä¿æåè²»',donateDesc:'ç¦ªæè±åå°ææäººåè²»éæ¾ãå¦æéçç©ºéçºä½ å¸¶ä¾å¹³éï¼ä¸ä»½å°å°çæè´è½å¹«å©æåç¹¼çºçºå¨ä¸ççå¥æ³èå®è­·éåº§è±åã',donateBtn:'\u{1F375} è«æååæ¯è¶',donateNote:'100% ç¨æ¼ç¶­æç¦ªæè±åçéãéé Stripe å®å¨ä»æ¬¾ã',
+streakLabel:'å¤©é£çº',intentionPH:'çºéæ¬¡å¥æ³è¨­å®ä¸åæå...',journalLabel:'\u{1F4DD} ä½ æè¦ºå¦ä½ï¼ï¼å¯é¸ï¼',journalPH:'å¯«ä¸å¹¾å¥éæ¼éæ¬¡å¥æ³çæå...',shareBtn:'åäº«',
+breathDefault:'é è¨­',breath478:'4-7-8',breathBox:'ç®±å¼',breathWim:'ç¶­å§Â·éå¤«',
+addSound:'+ æ°å¢è²é³',remove:'ç§»é¤',volume:'é³é'},
 es:{appTitle:'JardÃ­n Zen',appSub:'Crea tu espÃ­ritu. Encuentra tu paz.',startMed:'Comenzar MeditaciÃ³n',designChar:'Elige Tu EspÃ­ritu',pickCharDesc:'Elige un compaÃ±ero para tu viaje de meditaciÃ³n',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Elige Tu Camino',
@@ -497,7 +561,10 @@ setMoodTo:'Estableciste tu estado de Ã¡nimo a',isFeeling:'se siente',
 sceneNames:['JardÃ­n Zen','Flor de Cerezo','Luz de Luna OceÃ¡nica','Bosque Encantado','Nebulosa CÃ³smica','Amanecer Dorado'],
 trackNames:['Lluvia Suave','Olas del Mar','Cuenco Tibetano','Grillos Nocturnos','Aves del Bosque','Arroyo','Campanas de Viento','Fogata'],
 fbStep1:'Ir a',fbStep2:'Crear un nuevo proyecto (plan Spark gratuito)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Modo de prueba',fbStep4:'Project Settings â Agregar Web App â Copiar la configuraciÃ³n',fbStep5:'Pega el objeto de configuraciÃ³n abajo',
-supportUs:'InvÃ­tanos un TÃ© \u{1F375}',donateTitle:'Ayuda a Mantener JardÃ­n Zen Gratis',donateDesc:'JardÃ­n Zen es gratis para todos. Si este espacio te brinda paz, una pequeÃ±a donaciÃ³n nos ayuda a mantener el jardÃ­n creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} InvÃ­tanos un TÃ©',donateNote:'100% se destina a mantener JardÃ­n Zen. Pago seguro vÃ­a Stripe.'},
+supportUs:'InvÃ­tanos un TÃ© \u{1F375}',donateTitle:'Ayuda a Mantener JardÃ­n Zen Gratis',donateDesc:'JardÃ­n Zen es gratis para todos. Si este espacio te brinda paz, una pequeÃ±a donaciÃ³n nos ayuda a mantener el jardÃ­n creciendo para meditadores de todo el mundo.',donateBtn:'\u{1F375} InvÃ­tanos un TÃ©',donateNote:'100% se destina a mantener JardÃ­n Zen. Pago seguro vÃ­a Stripe.',
+streakLabel:'dÃ­as de racha',intentionPH:'Establece una intenciÃ³n para esta sesiÃ³n...',journalLabel:'\u{1F4DD} Â¿CÃ³mo te sientes? (opcional)',journalPH:'Escribe unas palabras sobre tu sesiÃ³n...',shareBtn:'Compartir',
+breathDefault:'Predeterminado',breath478:'4-7-8',breathBox:'Caja',breathWim:'Wim Hof',
+addSound:'+ Agregar Sonido',remove:'Quitar',volume:'Vol'},
 pt:{appTitle:'Jardim Zen',appSub:'Crie o seu espÃ­rito. Encontre a sua paz.',startMed:'Iniciar MeditaÃ§Ã£o',designChar:'Escolha o Seu EspÃ­rito',pickCharDesc:'Escolha um companheiro para a sua jornada de meditaÃ§Ã£o',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'Cancelar',saveAndContinue:'Continuar',choosePath:'Escolha o Seu Caminho',
@@ -523,7 +590,10 @@ setMoodTo:'Definiu o seu estado de espÃ­rito para',isFeeling:'estÃ¡ sentindo
 sceneNames:['Jardim Zen','Flor de Cerejeira','Luar OceÃ¢nico','Floresta Encantada','Nebulosa CÃ³smica','Nascer do Sol Dourado'],
 trackNames:['Chuva Suave','Ondas do Mar','Tigela Tibetana','Grilos Noturnos','PÃ¡ssaros da Floresta','Riacho','Sinos de Vento','Fogueira'],
 fbStep1:'Ir para',fbStep2:'Criar um novo projeto (plano Spark gratuito)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'Modo de teste',fbStep4:'Project Settings â Adicionar Web App â Copiar a configuraÃ§Ã£o',fbStep5:'Cole o objeto de configuraÃ§Ã£o abaixo',
-supportUs:'OfereÃ§a-nos um ChÃ¡ \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen Ã© gratuito para todos. Se este espaÃ§o lhe traz paz, uma pequena doaÃ§Ã£o ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} OfereÃ§a-nos um ChÃ¡',donateNote:'100% Ã© destinado a manter o Jardim Zen. Pagamento seguro via Stripe.'},
+supportUs:'OfereÃ§a-nos um ChÃ¡ \u{1F375}',donateTitle:'Ajude a Manter o Jardim Zen Gratuito',donateDesc:'O Jardim Zen Ã© gratuito para todos. Se este espaÃ§o lhe traz paz, uma pequena doaÃ§Ã£o ajuda-nos a manter o jardim a crescer para meditadores de todo o mundo.',donateBtn:'\u{1F375} OfereÃ§a-nos um ChÃ¡',donateNote:'100% Ã© destinado a manter o Jardim Zen. Pagamento seguro via Stripe.',
+streakLabel:'dias de sequÃªncia',intentionPH:'Defina uma intenÃ§Ã£o para esta sessÃ£o...',journalLabel:'\u{1F4DD} Como se sente? (opcional)',journalPH:'Escreva algumas palavras sobre a sua sessÃ£o...',shareBtn:'Partilhar',
+breathDefault:'PadrÃ£o',breath478:'4-7-8',breathBox:'Caixa',breathWim:'Wim Hof',
+addSound:'+ Adicionar Som',remove:'Remover',volume:'Vol'},
 hi:{appTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨',appSub:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤¬à¤¨à¤¾à¤à¤à¥¤ à¤à¤ªà¤¨à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤ªà¤¾à¤à¤à¥¤',startMed:'à¤§à¥à¤¯à¤¾à¤¨ à¤¶à¥à¤°à¥ à¤à¤°à¥à¤',designChar:'à¤à¤ªà¤¨à¥ à¤à¤¤à¥à¤®à¤¾ à¤à¥à¤¨à¥à¤',pickCharDesc:'à¤à¤ªà¤¨à¥ à¤§à¥à¤¯à¤¾à¤¨ à¤¯à¤¾à¤¤à¥à¤°à¤¾ à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¸à¤¾à¤¥à¥ à¤à¥à¤¨à¥à¤',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'à¤°à¤¦à¥à¤¦ à¤à¤°à¥à¤',saveAndContinue:'à¤à¤¾à¤°à¥ à¤°à¤à¥à¤',choosePath:'à¤à¤ªà¤¨à¤¾ à¤®à¤¾à¤°à¥à¤ à¤à¥à¤¨à¥à¤',
@@ -549,7 +619,10 @@ setMoodTo:'à¤à¤ªà¤¨à¥ à¤à¤ªà¤¨à¥ à¤®à¤¨à¥�
 sceneNames:['à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨','à¤à¥à¤°à¥ à¤¬à¥à¤²à¥à¤¸à¤®','à¤¸à¤®à¥à¤¦à¥à¤°à¥ à¤à¤¾à¤à¤¦à¤¨à¥','à¤à¤¾à¤¦à¥à¤ à¤µà¤¨','à¤¬à¥à¤°à¤¹à¥à¤®à¤¾à¤à¤¡à¥à¤¯ à¤¨à¥à¤¹à¤¾à¤°à¤¿à¤à¤¾','à¤¸à¥à¤¨à¤¹à¤°à¥ à¤¸à¥à¤¬à¤¹'],
 trackNames:['à¤¹à¤²à¥à¤à¥ à¤¬à¤¾à¤°à¤¿à¤¶','à¤¸à¤®à¥à¤¦à¥à¤°à¥ à¤²à¤¹à¤°à¥à¤','à¤à¤¾à¤¯à¤¨ à¤à¤à¥à¤°à¤¾','à¤°à¤¾à¤¤ à¤à¥ à¤à¥à¤à¤à¥à¤°','à¤µà¤¨ à¤ªà¤à¥à¤·à¥','à¤¨à¤¦à¥ à¤§à¤¾à¤°à¤¾','à¤ªà¤µà¤¨ à¤à¤à¤à¤¿à¤¯à¤¾à¤','à¤à¤²à¤¾à¤µ'],
 fbStep1:'à¤à¤¾à¤à¤',fbStep2:'à¤à¤ à¤¨à¤¯à¤¾ à¤ªà¥à¤°à¥à¤à¥à¤à¥à¤ à¤¬à¤¨à¤¾à¤à¤ (à¤®à¥à¤«à¤¼à¥à¤¤ Spark à¤ªà¥à¤²à¤¾à¤¨)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'à¤à¥à¤¸à¥à¤ à¤®à¥à¤¡',fbStep4:'Project Settings â Web App à¤à¥à¤¡à¤¼à¥à¤ â à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤à¥à¤ªà¥ à¤à¤°à¥à¤',fbStep5:'à¤¨à¥à¤à¥ à¤à¥à¤¨à¥à¤«à¤¼à¤¿à¤ à¤à¤¬à¥à¤à¥à¤à¥à¤ à¤ªà¥à¤¸à¥à¤ à¤à¤°à¥à¤',
-supportUs:'à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤ \u{1F375}',donateTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤®à¥à¤«à¤¼à¥à¤¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¥à¤',donateDesc:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤¸à¤­à¥ à¤à¥ à¤²à¤¿à¤ à¤®à¥à¤«à¤¼à¥à¤¤ à¤¹à¥à¥¤ à¤à¤à¤° à¤¯à¤¹ à¤¸à¥à¤¥à¤¾à¤¨ à¤à¤ªà¤à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤¦à¥à¤¤à¤¾ à¤¹à¥, à¤¤à¥ à¤à¤ à¤à¥à¤à¤¾ à¤¸à¤¾ à¤¦à¤¾à¤¨ à¤¹à¤®à¥à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤­à¤° à¤à¥ à¤§à¥à¤¯à¤¾à¤¨à¤¿à¤¯à¥à¤ à¤à¥ à¤²à¤¿à¤ à¤à¤¸ à¤¬à¤à¥à¤à¥ à¤à¥ à¤¬à¤¨à¤¾à¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¤¤à¤¾ à¤¹à¥à¥¤',donateBtn:'\u{1F375} à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤',donateNote:'100% à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤¸à¤à¤à¤¾à¤²à¤¨ à¤®à¥à¤ à¤à¤¾à¤¤à¤¾ à¤¹à¥à¥¤ Stripe à¤à¥ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥ à¤¸à¥à¤°à¤à¥à¤·à¤¿à¤¤ à¤­à¥à¤à¤¤à¤¾à¤¨à¥¤'},
+supportUs:'à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤ \u{1F375}',donateTitle:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤®à¥à¤«à¤¼à¥à¤¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¥à¤',donateDesc:'à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤¸à¤­à¥ à¤à¥ à¤²à¤¿à¤ à¤®à¥à¤«à¤¼à¥à¤¤ à¤¹à¥à¥¤ à¤à¤à¤° à¤¯à¤¹ à¤¸à¥à¤¥à¤¾à¤¨ à¤à¤ªà¤à¥ à¤¶à¤¾à¤à¤¤à¤¿ à¤¦à¥à¤¤à¤¾ à¤¹à¥, à¤¤à¥ à¤à¤ à¤à¥à¤à¤¾ à¤¸à¤¾ à¤¦à¤¾à¤¨ à¤¹à¤®à¥à¤ à¤¦à¥à¤¨à¤¿à¤¯à¤¾ à¤­à¤° à¤à¥ à¤§à¥à¤¯à¤¾à¤¨à¤¿à¤¯à¥à¤ à¤à¥ à¤²à¤¿à¤ à¤à¤¸ à¤¬à¤à¥à¤à¥ à¤à¥ à¤¬à¤¨à¤¾à¤ à¤°à¤à¤¨à¥ à¤®à¥à¤ à¤®à¤¦à¤¦ à¤à¤°à¤¤à¤¾ à¤¹à¥à¥¤',donateBtn:'\u{1F375} à¤¹à¤®à¥à¤ à¤à¤ à¤à¤¾à¤¯ à¤ªà¤¿à¤²à¤¾à¤à¤',donateNote:'100% à¤à¤¼à¥à¤¨ à¤à¤¾à¤°à¥à¤¡à¤¨ à¤à¥ à¤¸à¤à¤à¤¾à¤²à¤¨ à¤®à¥à¤ à¤à¤¾à¤¤à¤¾ à¤¹à¥à¥¤ Stripe à¤à¥ à¤®à¤¾à¤§à¥à¤¯à¤® à¤¸à¥ à¤¸à¥à¤°à¤à¥à¤·à¤¿à¤¤ à¤­à¥à¤à¤¤à¤¾à¤¨à¥¤',
+streakLabel:'à¤¦à¤¿à¤¨ à¤à¥ à¤²à¤¯',intentionPH:'à¤à¤¸ à¤¸à¤¤à¥à¤° à¤à¥ à¤²à¤¿à¤ à¤à¤ à¤¸à¤à¤à¤²à¥à¤ª à¤¨à¤¿à¤°à¥à¤§à¤¾à¤°à¤¿à¤¤ à¤à¤°à¥à¤...',journalLabel:'\u{1F4DD} à¤à¤ª à¤à¥à¤¸à¤¾ à¤®à¤¹à¤¸à¥à¤¸ à¤à¤° à¤°à¤¹à¥ à¤¹à¥à¤? (à¤µà¥à¤à¤²à¥à¤ªà¤¿à¤)',journalPH:'à¤à¤ªà¤¨à¥ à¤¸à¤¤à¥à¤° à¤à¥ à¤¬à¤¾à¤°à¥ à¤®à¥à¤ à¤à¥à¤ à¤¶à¤¬à¥à¤¦ à¤²à¤¿à¤à¥à¤...',shareBtn:'à¤¸à¤¾à¤à¤¾ à¤à¤°à¥à¤',
+breathDefault:'à¤¡à¤¿à¤«à¤¼à¥à¤²à¥à¤',breath478:'4-7-8',breathBox:'à¤¬à¥à¤à¥à¤¸',breathWim:'à¤µà¤¿à¤® à¤¹à¥à¤«',
+addSound:'+ à¤§à¥à¤µà¤¨à¤¿ à¤à¥à¤¡à¤¼à¥à¤',remove:'à¤¹à¤à¤¾à¤à¤',volume:'à¤µà¥à¤²'},
 ja:{appTitle:'ç¦ã¬ã¼ãã³',appSub:'ããªãã®é­ãåµããå¿ã®å¹³åãè¦ã¤ãã¾ãããã',startMed:'çæ³ãå§ãã',designChar:'ã¹ããªãããé¸ã¶',pickCharDesc:'çæ³ã®æã®ãã¼ããã¼ãé¸ã³ã¾ããã',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'ã­ã£ã³ã»ã«',saveAndContinue:'ç¶ãã',choosePath:'éãé¸ã¶',
@@ -575,7 +648,10 @@ setMoodTo:'æ°åãè¨­å®ãã¾ãã',isFeeling:'ã
 sceneNames:['ç¦ã¬ã¼ãã³','æ¡','æµ·ã®æå','é­æ³ã®æ£®','å®å®æé²','é»éã®æ¥ã®åº'],
 trackNames:['ããããé¨','æ³¢ã®é³','ã·ã³ã®ã³ã°ãã¦ã«','å¤ã®è«','æ£®ã®é³¥','ãããã','é¢¨é´','çãç«'],
 fbStep1:'ã¢ã¯ã»ã¹',fbStep2:'æ°ãããã­ã¸ã§ã¯ããä½æï¼ç¡æSparkãã©ã³ï¼',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'ãã¹ãã¢ã¼ã',fbStep4:'Project Settings â Webã¢ããªãè¿½å  â è¨­å®ãã³ãã¼',fbStep5:'ä»¥ä¸ã«è¨­å®ãªãã¸ã§ã¯ããè²¼ãä»ã',
-supportUs:'ãè¶ãããã£ã¦ãã ãã \u{1F375}',donateTitle:'ç¦ã¬ã¼ãã³ãç¡æã§ç¶­æããããã«',donateDesc:'ç¦ã¬ã¼ãã³ã¯ãã¹ã¦ã®äººã«ç¡æã§ãããã®ç©ºéãããªãã«å¹³åããããããªããå°ããªå¯ä»ãä¸çä¸­ã®çæ³èã®ããã«ãã®åº­åãç¶­æããå©ãã«ãªãã¾ãã',donateBtn:'\u{1F375} ãè¶ãããã£ã¦ãã ãã',donateNote:'100%ãç¦ã¬ã¼ãã³ã®éå¶ã«ä½¿ããã¾ããStripeã«ããå®å¨ãªæ±ºæ¸ã'},
+supportUs:'ãè¶ãããã£ã¦ãã ãã \u{1F375}',donateTitle:'ç¦ã¬ã¼ãã³ãç¡æã§ç¶­æããããã«',donateDesc:'ç¦ã¬ã¼ãã³ã¯ãã¹ã¦ã®äººã«ç¡æã§ãããã®ç©ºéãããªãã«å¹³åããããããªããå°ããªå¯ä»ãä¸çä¸­ã®çæ³èã®ããã«ãã®åº­åãç¶­æããå©ãã«ãªãã¾ãã',donateBtn:'\u{1F375} ãè¶ãããã£ã¦ãã ãã',donateNote:'100%ãç¦ã¬ã¼ãã³ã®éå¶ã«ä½¿ããã¾ããStripeã«ããå®å¨ãªæ±ºæ¸ã',
+streakLabel:'æ¥é£ç¶',intentionPH:'ãã®ã»ãã·ã§ã³ã®æå³ãè¨­å®...',journalLabel:'\u{1F4DD} æ°åã¯ãããã§ããï¼ï¼ä»»æï¼',journalPH:'ã»ãã·ã§ã³ã«ã¤ãã¦ä¸è¨...',shareBtn:'å±æ',
+breathDefault:'ããã©ã«ã',breath478:'4-7-8',breathBox:'ããã¯ã¹',breathWim:'ã´ã£ã ã»ãã',
+addSound:'+ ãµã¦ã³ãè¿½å ',remove:'åé¤',volume:'é³é'},
 ko:{appTitle:'ì   ê°ë ',appSub:'ë¹ì ì ìí¼ì ë§ë¤ê³ , ííë¥¼ ì°¾ì¼ì¸ì.',startMed:'ëªì ìì',designChar:'ìí¼ ì ííê¸°',pickCharDesc:'ëªì ì¬íì ìí ëë°ìë¥¼ ì ííì¸ì',
 charNames:['Sakura','Kai','Luna','Bodhi','Nova'],
 cancel:'ì·¨ì',saveAndContinue:'ê³ì',choosePath:'ê¸¸ì ì ííì¸ì',
@@ -601,7 +677,10 @@ setMoodTo:'ê¸°ë¶ì ì¤ì íìµëë¤',isFeeling:'�
 sceneNames:['ì   ê°ë ','ë²ê½','ë°ë¤ ë¬ë¹','ë§ë²ì ì²','ì°ì£¼ ì±ì´','í©ê¸ë¹ ì¼ì¶'],
 trackNames:['ììí ë¹','íë ìë¦¬','ì±ì ë³¼','ë°¤ ê·ëë¼ë¯¸','ì²ì ì','ìëë¬¼','íê²½','ëª¨ë¥ë¶'],
 fbStep1:'ì´ë',fbStep2:'ì íë¡ì í¸ ë§ë¤ê¸° (ë¬´ë£ Spark íë)',fbStep3t:'Build â Realtime Database â Create Database â',fbStep3b:'íì¤í¸ ëª¨ë',fbStep4:'Project Settings â ì¹ ì± ì¶ê° â ì¤ì  ë³µì¬',fbStep5:'ìëì ì¤ì  ê°ì²´ë¥¼ ë¶ì¬ë£ì¼ì¸ì',
-supportUs:'ì°¨ í ì ì¬ì£¼ì¸ì \u{1F375}',donateTitle:'ì   ê°ë ì ë¬´ë£ë¡ ì ì§íëë¡ ëìì£¼ì¸ì',donateDesc:'ì   ê°ë ì ëª¨ëìê² ë¬´ë£ìëë¤. ì´ ê³µê°ì´ ë¹ì ìê² ííë¥¼ ì¤ë¤ë©´, ìì ê¸°ë¶ê° ì  ì¸ê³ ëªìê°ë¤ì ìí´ ì´ ì ìì ì ì§íë ë° ëìì´ ë©ëë¤.',donateBtn:'\u{1F375} ì°¨ í ì ì¬ì£¼ì¸ì',donateNote:'100%ê° ì   ê°ë  ì´ìì ì¬ì©ë©ëë¤. Stripeë¥¼ íµí ìì í ê²°ì .'}
+supportUs:'ì°¨ í ì ì¬ì£¼ì¸ì \u{1F375}',donateTitle:'ì   ê°ë ì ë¬´ë£ë¡ ì ì§íëë¡ ëìì£¼ì¸ì',donateDesc:'ì   ê°ë ì ëª¨ëìê² ë¬´ë£ìëë¤. ì´ ê³µê°ì´ ë¹ì ìê² ííë¥¼ ì¤ë¤ë©´, ìì ê¸°ë¶ê° ì  ì¸ê³ ëªìê°ë¤ì ìí´ ì´ ì ìì ì ì§íë ë° ëìì´ ë©ëë¤.',donateBtn:'\u{1F375} ì°¨ í ì ì¬ì£¼ì¸ì',donateNote:'100%ê° ì   ê°ë  ì´ìì ì¬ì©ë©ëë¤. Stripeë¥¼ íµí ìì í ê²°ì .',
+streakLabel:'ì¼ ì°ì',intentionPH:'ì´ ì¸ìì ìëë¥¼ ì¤ì íì¸ì...',journalLabel:'\u{1F4DD} ê¸°ë¶ì´ ì´ë ì ê°ì? (ì í)',journalPH:'ì¸ìì ëí ëª ë§ëë¥¼ ì ì´ë³´ì¸ì...',shareBtn:'ê³µì ',
+breathDefault:'ê¸°ë³¸',breath478:'4-7-8',breathBox:'ë°ì¤',breathWim:'ë¹ í¸í',
+addSound:'+ ìë¦¬ ì¶ê°',remove:'ì ê±°',volume:'ìë'}
 };
 function t(k){return I18N[lang][k]||I18N.en[k]||k;}
 function getMoods(){return[t('moodPeaceful'),t('moodGrateful'),t('moodJoyful'),t('moodFocused'),t('moodLoving'),t('moodSleepy')];}
@@ -635,7 +714,6 @@ function applyLang(){
   if(s('i18n-bow'))s('i18n-bow').textContent=t('bow');
   if(s('i18n-groupSync'))s('i18n-groupSync').textContent=t('groupSync');
   if(s('breathLbl')&&!isPlaying)s('breathLbl').textContent=t('pressPlay');
-  rebuildMusicList();
   if(s('nickInput'))s('nickInput').placeholder=t('nickPlaceholder');
   if(s('panelToggle')){const w=s('medWrap');const h=w&&w.classList.contains('hidden');s('panelToggle').innerHTML=h?'&#x25B2; '+t('showControls'):'&#x25BC; '+t('hideControls');}
   if(s('chatInput'))s('chatInput').placeholder=t('msgPlaceholder');
@@ -665,10 +743,17 @@ function applyLang(){
   if(s('i18n-donateBtn'))s('i18n-donateBtn').innerHTML=t('donateBtn');
   if(s('i18n-donateNote'))s('i18n-donateNote').textContent=t('donateNote');
   document.querySelectorAll('.mood-btn').forEach((b,i)=>{b.title=getMoods()[i];});
+  if(s('i18n-streakLabel'))s('i18n-streakLabel').textContent=t('streakLabel');
+  if(s('i18n-journalLabel'))s('i18n-journalLabel').innerHTML='&#x1F4DD; '+t('journalLabel').replace(/^.+? /,'');
+  if(s('journalArea'))s('journalArea').placeholder=t('journalPH');
+  if(s('i18n-shareBtn'))s('i18n-shareBtn').textContent=t('shareBtn');
+  if(s('intentionInput'))s('intentionInput').placeholder=t('intentionPH');
+  if(s('mixerAdd'))s('mixerAdd').textContent=t('addSound');
   rebuildDurPicker();
+  rebuildBreathPicker();
   rebuildQuickBtns();
   rebuildSceneGrid();
-  rebuildMusicList();
+  rebuildMixerPanel();
   document.title=t('appTitle');
 }
 
@@ -705,17 +790,7 @@ function rebuildSceneGrid(){
   });
 }
 
-function rebuildMusicList(){
-  const sel=document.getElementById('musicSelect');if(!sel)return;
-  const names=t('trackNames');
-  sel.innerHTML='<option value="-1">'+t('selectSound')+'</option>';
-  TRACKS.forEach((tr,i)=>{
-    const o=document.createElement('option');o.value=i;o.textContent=tr.icon+' '+names[i];
-    if(i===curTrack)o.selected=true;
-    sel.appendChild(o);
-  });
-  if(curTrack>=0)sel.selectedIndex=curTrack+1;
-}
+function rebuildMusicList(){rebuildMixerPanel();}
 
 const BODIES=['Slim','Average','Strong'],HEADS=['Round','Oval','Square'];
 const SKINS=['#f5d0a9','#e8b88a','#c68e6a','#a0674b','#6b3f2a','#f9e4c8','#d4a07a','#8b5e3c'];
@@ -774,15 +849,17 @@ function saveNick(v){nickname=v.trim();try{localStorage.setItem('zenNick',nickna
 function getDisplayName(){return nickname||cfg.name||'Spirit';}
 let sessCount=0,medMode='solo';
 let isPlaying=false,dur=300,rem=300,elapsed=0;
-let timerInt,breathInt,curTrack=-1,chatTimer,botActionTimer;
-let audioEl=null;
+let timerInt,breathInt,chatTimer,botActionTimer;
 let groupEnergy=0,energySent=0,reactCount=0,myMood=-1;
 let fb=null,fbRoom=null,fbUid=null,fbUserChars={},useFB=false,fbListeners=[];
 let energyBeams=[],syncRing=null;
 
 function $(parent,child){parent.add(child);return child;}
 
-function goTo(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');if(id==='creator'){buildCharGrid();requestAnimationFrame(()=>requestAnimationFrame(renderCharPreviews));}}
+function goTo(id){
+  const prev=document.querySelector('.screen.active');
+  if(prev&&prev.id==='screen-complete')saveJournal();
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');if(id==='creator'){buildCharGrid();requestAnimationFrame(()=>requestAnimationFrame(renderCharPreviews));}}
 
 /* BG */
 let bgScene,bgCam,bgRenderer,bgParticles,bgAnim;
@@ -1370,40 +1447,96 @@ document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='
 function saveChar(){applyCharPreset(cfg.charIdx);
   try{localStorage.setItem('zenCfg',JSON.stringify(cfg));localStorage.setItem('zenS',sessCount);}catch(e){}goTo('mode');}
 
-/* MUSIC */
-function initMusic(){rebuildMusicList();rebuildDurPicker();
-  document.getElementById('vol').addEventListener('input',updVol);}
+/* BREATHING PATTERNS */
+const BREATH_PATTERNS=[
+  {key:'breathDefault',times:[4000,4000,6000,2000]},
+  {key:'breath478',times:[4000,7000,8000,0]},
+  {key:'breathBox',times:[4000,4000,4000,4000]},
+  {key:'breathWim',times:[2000,0,2000,0]}
+];
+let curBreathPattern=0;
 
-function selTrack(i){if(i<0)return;curTrack=i;
-  const sel=document.getElementById('musicSelect');if(sel)sel.selectedIndex=i+1;
-  if(isPlaying){stopAudio();playAudio();}}
-
-function updVol(){const v=document.getElementById('vol').value/100;if(audioEl)audioEl.volume=v;}
-
-function playAudio(){if(curTrack<0)selTrack(0);
-  stopAudio();
-  const t=TRACKS[curTrack],vol=document.getElementById('vol').value/100;
-  audioEl=new Audio(t.src);
-  audioEl.loop=true;
-  audioEl.volume=vol;
-  audioEl.crossOrigin='anonymous';
-  audioEl.play().catch(()=>{});
+function rebuildBreathPicker(){
+  const bp=document.getElementById('breathPicker');if(!bp)return;
+  bp.innerHTML='';
+  BREATH_PATTERNS.forEach((p,i)=>{
+    const b=document.createElement('button');b.className='bp-opt'+(i===curBreathPattern?' sel':'');
+    b.textContent=t(p.key);
+    b.onclick=()=>{bp.querySelectorAll('.bp-opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');curBreathPattern=i;if(isPlaying){clearTimeout(breathInt);startBreath();}};
+    bp.appendChild(b);
+  });
 }
 
-function stopAudio(){
-  if(audioEl){audioEl.pause();audioEl.src='';audioEl=null;}
+/* SOUND MIXER */
+let mixerSlots=[];
+const MAX_MIXER_SLOTS=3;
+
+function addMixerSlot(){
+  if(mixerSlots.length>=MAX_MIXER_SLOTS)return;
+  const used=mixerSlots.map(s=>s.trackIdx);
+  let pick=0;
+  for(let i=0;i<TRACKS.length;i++){if(!used.includes(i)){pick=i;break;}}
+  const slot={trackIdx:pick,audio:null,vol:0.5};
+  mixerSlots.push(slot);
+  rebuildMixerPanel();
+  if(isPlaying)playSlot(mixerSlots.length-1);
 }
+
+function removeMixerSlot(idx){
+  if(mixerSlots[idx]&&mixerSlots[idx].audio){mixerSlots[idx].audio.pause();mixerSlots[idx].audio.src='';mixerSlots[idx].audio=null;}
+  mixerSlots.splice(idx,1);
+  rebuildMixerPanel();
+}
+
+function rebuildMixerPanel(){
+  const mp=document.getElementById('mixerPanel');if(!mp)return;
+  mp.innerHTML='';
+  const names=t('trackNames');
+  mixerSlots.forEach((slot,i)=>{
+    const d=document.createElement('div');d.className='mixer-slot';
+    const sel=document.createElement('select');sel.style.cssText='flex:1;padding:6px 8px;border-radius:8px;background:var(--bg-card);color:var(--text);border:1px solid rgba(255,255,255,.15);font-size:13px;';
+    TRACKS.forEach((tr,ti)=>{const o=document.createElement('option');o.value=ti;o.textContent=tr.icon+' '+names[ti];if(ti===slot.trackIdx)o.selected=true;sel.appendChild(o);});
+    sel.onchange=()=>{slot.trackIdx=parseInt(sel.value);if(isPlaying)playSlot(i);};
+    const vol=document.createElement('input');vol.type='range';vol.min=0;vol.max=100;vol.value=Math.round(slot.vol*100);
+    vol.style.cssText='width:60px;accent-color:var(--accent);';
+    vol.oninput=()=>{slot.vol=vol.value/100;if(slot.audio)slot.audio.volume=slot.vol;};
+    const rm=document.createElement('button');rm.textContent='\u{2715}';rm.style.cssText='background:rgba(255,255,255,.1);color:var(--text);border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:12px;';
+    rm.onclick=()=>removeMixerSlot(i);
+    d.appendChild(sel);d.appendChild(vol);d.appendChild(rm);
+    mp.appendChild(d);
+  });
+  const addBtn=document.getElementById('mixerAdd');
+  if(addBtn)addBtn.style.display=mixerSlots.length>=MAX_MIXER_SLOTS?'none':'';
+}
+
+function playSlot(i){
+  const slot=mixerSlots[i];if(!slot)return;
+  if(slot.audio){slot.audio.pause();slot.audio.src='';slot.audio=null;}
+  const tr=TRACKS[slot.trackIdx];
+  slot.audio=new Audio(tr.src);
+  slot.audio.loop=true;slot.audio.volume=slot.vol;slot.audio.crossOrigin='anonymous';
+  slot.audio.play().catch(()=>{});
+}
+
+function playAllSlots(){mixerSlots.forEach((s,i)=>playSlot(i));}
+function pauseAllSlots(){mixerSlots.forEach(s=>{if(s.audio)s.audio.pause();});}
+function stopAllSlots(){mixerSlots.forEach(s=>{if(s.audio){s.audio.pause();s.audio.src='';s.audio=null;}});}
+
+function initMusic(){rebuildBreathPicker();rebuildDurPicker();rebuildMixerPanel();}
+
+function playAudio(){playAllSlots();}
+function stopAudio(){stopAllSlots();}
 
 function togglePlay(){
   if(isPlaying){
     isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);
-    if(audioEl)audioEl.pause();
+    pauseAllSlots();
     document.getElementById('playBtn').innerHTML='&#x25B6;';
     document.getElementById('breathLbl').textContent=t('paused');
   } else {
     isPlaying=true;if(dur===0){if(!elapsed)elapsed=0;}else if(rem<=0){rem=dur;}
-    if(audioEl&&audioEl.src&&audioEl.src!==''){audioEl.play().catch(()=>{});}
-    else{playAudio();}
+    if(mixerSlots.length===0)addMixerSlot();
+    playAllSlots();
     document.getElementById('playBtn').innerHTML='&#x23F8;';
     startTimer();startBreath();
   }
@@ -1413,14 +1546,17 @@ function startTimer(){updTimer();timerInt=setInterval(()=>{if(dur===0){elapsed++
 function updTimer(){let display;if(dur===0){const m=Math.floor(elapsed/60),s=elapsed%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}else{const m=Math.floor(rem/60),s=rem%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}document.getElementById('timer').textContent=display;const mt=document.getElementById('miniTimer');if(mt)mt.textContent=display;}
 
 function togglePanel(){const w=document.getElementById('medWrap');const b=document.getElementById('panelToggle');if(w.classList.contains('hidden')){w.classList.remove('hidden');b.innerHTML='&#x25BC; '+t('hideControls');}else{w.classList.add('hidden');b.innerHTML='&#x25B2; '+t('showControls');}}
-function startBreath(){const lbl=document.getElementById('breathLbl');const tm=[4000,4000,6000,2000];let p=0;function next(){const ph=[t('breatheIn'),t('hold'),t('breatheOut'),t('rest')];lbl.textContent=ph[p];breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
-function skipTrack(dir){let n=curTrack+dir;if(n<0)n=TRACKS.length-1;if(n>=TRACKS.length)n=0;selTrack(n);}
+function startBreath(){const lbl=document.getElementById('breathLbl');const pat=BREATH_PATTERNS[curBreathPattern]||BREATH_PATTERNS[0];const tm=pat.times;let p=0;
+  function next(){const ph=[t('breatheIn'),t('hold'),t('breatheOut'),t('rest')];
+    if(tm[p]===0){p=(p+1)%4;if(isPlaying)next();return;}
+    lbl.textContent=ph[p];breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
 
 function startMed(mode){medMode=mode;
   document.getElementById('sceneDesc').textContent=mode==='group'?t('groupSceneDesc'):t('soloSceneDesc');
   goTo('scene');}
 
 function launchMed(){
+  saveIntention();
   if(medMode==='group'){
     const fbCfg=getFBConfig();
     if(!fbCfg&&!localStorage.getItem('zenFBSkip')){goTo('fbsetup');return;}
@@ -1432,8 +1568,94 @@ function launchMed(){
   document.getElementById('playBtn').innerHTML='&#x25B6;';document.getElementById('breathLbl').textContent=t('pressPlay');
   isPlaying=false;try{initMedScene(medMode);}catch(e){console.error('Scene init error:',e);}goTo('meditate');}
 
-function stopBack(){if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAudio();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
-function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
+function stopBack(){if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAllSlots();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
+function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
+  saveStreakDate();updateStreakBadge();
+  const ja=document.getElementById('journalArea');if(ja)ja.value='';
+  cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
+
+/* THEME */
+let isDark=true;
+function toggleTheme(){
+  isDark=!isDark;
+  document.body.classList.toggle('light',!isDark);
+  document.getElementById('themeToggle').innerHTML=isDark?'&#x1F319;':'&#x2600;ï¸';
+  try{localStorage.setItem('zenTheme',isDark?'dark':'light');}catch(e){}
+}
+function loadTheme(){try{const v=localStorage.getItem('zenTheme');if(v==='light'){isDark=false;document.body.classList.add('light');document.getElementById('themeToggle').innerHTML='&#x2600;ï¸';}}catch(e){}}
+
+/* STREAK */
+function getStreakDates(){try{const s=localStorage.getItem('zenStreakDates');return s?JSON.parse(s):[];}catch(e){return[];}}
+function saveStreakDate(){
+  const today=new Date().toISOString().slice(0,10);
+  let dates=getStreakDates();
+  if(dates[dates.length-1]===today)return;
+  dates.push(today);
+  if(dates.length>365)dates=dates.slice(-365);
+  try{localStorage.setItem('zenStreakDates',JSON.stringify(dates));}catch(e){}
+}
+function calcStreak(){
+  const dates=getStreakDates();if(!dates.length)return 0;
+  let streak=1;const today=new Date();today.setHours(0,0,0,0);
+  const last=new Date(dates[dates.length-1]+'T00:00:00');
+  const diffToday=Math.floor((today-last)/(86400000));
+  if(diffToday>1)return 0;
+  for(let i=dates.length-1;i>0;i--){
+    const a=new Date(dates[i]+'T00:00:00'),b=new Date(dates[i-1]+'T00:00:00');
+    if(Math.floor((a-b)/86400000)===1)streak++;else break;
+  }
+  return streak;
+}
+function updateStreakBadge(){
+  const s=calcStreak();const badge=document.getElementById('streakBadge');const num=document.getElementById('streakNum');
+  if(s>0){badge.style.display='';num.textContent=s;}else{badge.style.display='none';}
+}
+
+/* SHARE CARD */
+function shareCard(){
+  const c=document.getElementById('shareCanvas');const ctx=c.getContext('2d');
+  const sc=SCENES[cfg.scene]||SCENES[0];
+  const grad=ctx.createLinearGradient(0,0,600,400);
+  grad.addColorStop(0,'#'+new THREE.Color(sc.bg).getHexString());
+  grad.addColorStop(1,'#'+new THREE.Color(sc.ground).getHexString());
+  ctx.fillStyle=grad;ctx.fillRect(0,0,600,400);
+  ctx.fillStyle='rgba(255,255,255,0.05)';
+  for(let i=0;i<30;i++){ctx.beginPath();ctx.arc(Math.random()*600,Math.random()*400,Math.random()*3,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle='#ffffff';ctx.font='bold 28px system-ui,sans-serif';ctx.textAlign='center';
+  ctx.fillText(t('appTitle'),300,60);
+  ctx.font='18px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,0.8)';
+  ctx.fillText(t('completeTitle'),300,100);
+  let m,s2;if(dur===0){m=Math.floor(elapsed/60);s2=elapsed%60;}else{m=Math.floor(dur/60);s2=dur%60;}
+  ctx.font='bold 48px system-ui,sans-serif';ctx.fillStyle='#ffffff';
+  ctx.fillText(m+':'+String(s2).padStart(2,'0'),300,180);
+  ctx.font='14px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,0.6)';
+  ctx.fillText(t('duration'),300,205);
+  ctx.font='16px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,0.8)';
+  const stats=t('sessions')+': '+sessCount+'  |  '+t('energy')+': '+energySent;
+  ctx.fillText(stats,300,250);
+  const streak=calcStreak();
+  if(streak>0){ctx.fillText('\u{1F525} '+streak+' '+t('streakLabel'),300,280);}
+  const intention=document.getElementById('intentionInput');
+  if(intention&&intention.value.trim()){ctx.font='italic 15px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,0.7)';ctx.fillText('"'+intention.value.trim()+'"',300,320);}
+  ctx.font='12px system-ui,sans-serif';ctx.fillStyle='rgba(255,255,255,0.4)';
+  ctx.fillText('Zen Garden Meditation',300,380);
+  c.toBlob(blob=>{
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='zen-session.png';a.click();URL.revokeObjectURL(url);
+  },'image/png');
+}
+
+/* INTENTION & JOURNAL */
+let sessionIntention='';
+function saveIntention(){const inp=document.getElementById('intentionInput');sessionIntention=inp?inp.value.trim():'';}
+function saveJournal(){
+  const area=document.getElementById('journalArea');if(!area||!area.value.trim())return;
+  try{
+    let log=JSON.parse(localStorage.getItem('zenJournal')||'[]');
+    log.push({date:new Date().toISOString(),text:area.value.trim(),intention:sessionIntention,duration:dur===0?elapsed:dur});
+    if(log.length>50)log=log.slice(-50);
+    localStorage.setItem('zenJournal',JSON.stringify(log));
+  }catch(e){}
+}
 
 /* DONATE */
 const STRIPE_LINK='https://buy.stripe.com/00wdR34DC9aPewu31XaR200';
@@ -1445,7 +1667,7 @@ function processDonate(){window.open(STRIPE_LINK,'_blank','noopener,noreferrer')
 function init(){try{const s=localStorage.getItem('zenCfg');if(s){cfg=JSON.parse(s);}const sv=localStorage.getItem('zenS');if(sv)sessCount=parseInt(sv)||0;const sl=localStorage.getItem('zenLang');if(sl&&I18N[sl])lang=sl;const sn=localStorage.getItem('zenNick');if(sn)nickname=sn;}catch(e){}
   document.querySelectorAll('.lang-btn').forEach(b=>{b.classList.toggle('sel',b.dataset.lang===lang);});
   if(nickname){const ni=document.getElementById('nickInput');if(ni)ni.value=nickname;}
-  if(cfg.charIdx!==undefined)applyCharPreset(cfg.charIdx);initMusic();initScenePicker();initBg();applyLang();}
+  if(cfg.charIdx!==undefined)applyCharPreset(cfg.charIdx);loadTheme();initMusic();initScenePicker();initBg();applyLang();updateStreakBadge();}
 init();
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.key==='F12'||(e.ctrlKey&&e.shiftKey&&['I','J','C'].includes(e.key.toUpperCase()))||(e.ctrlKey&&e.key.toUpperCase()==='U')||(e.ctrlKey&&e.key.toUpperCase()==='S')){e.preventDefault();return false;}});
