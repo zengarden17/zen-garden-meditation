@@ -231,28 +231,14 @@ canvas.three{position:fixed;inset:0;z-index:0}
 /* BREATHING CIRCLE GUIDE */
 .breath-guide{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:15;opacity:0;transition:opacity .8s ease;padding-bottom:16vh}
 .breath-guide.active{opacity:1}
-.breath-ring{--dur:0s;position:relative;width:340px;height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:scale(.55);transition:transform var(--dur) ease-in-out,filter var(--dur) ease-in-out}
-.breath-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 rgba(124,110,240,0);transition:border-color var(--dur) ease-in-out,box-shadow var(--dur) ease-in-out}
-.breath-ring::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,255,255,.06);transition:border-color var(--dur) ease-in-out,opacity var(--dur) ease-in-out;opacity:.4}
-.breath-ring-inner{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(124,110,240,.08),transparent 70%);transition:background var(--dur) ease-in-out}
-.breath-guide-text{position:absolute;top:-55px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1rem;font-weight:700;color:#fff;text-shadow:0 0 20px rgba(124,110,240,.6),0 1px 3px rgba(0,0,0,.5);letter-spacing:1.5px;text-transform:uppercase}
-.breath-guide-sec{position:absolute;top:-30px;left:50%;transform:translateX(-50%);font-size:1.8rem;font-weight:300;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(124,110,240,.3)}
-.breath-ring.inhale{transform:scale(1);filter:drop-shadow(0 0 40px rgba(124,110,240,.3))}
-.breath-ring.inhale::before{border-color:rgba(124,110,240,.5);box-shadow:0 0 60px rgba(124,110,240,.15),inset 0 0 60px rgba(124,110,240,.05)}
-.breath-ring.inhale::after{border-color:rgba(124,110,240,.12);opacity:1}
-.breath-ring.inhale .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(124,110,240,.12),transparent 70%)}
-.breath-ring.hold{transform:scale(1);filter:drop-shadow(0 0 45px rgba(180,160,255,.35))}
-.breath-ring.hold::before{border-color:rgba(200,180,255,.45);box-shadow:0 0 60px rgba(180,160,255,.15),inset 0 0 50px rgba(180,160,255,.04)}
-.breath-ring.hold::after{border-color:rgba(200,180,255,.1);opacity:1}
-.breath-ring.hold .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(200,180,255,.1),transparent 70%)}
-.breath-ring.exhale{transform:scale(.55);filter:drop-shadow(0 0 20px rgba(100,180,240,.2))}
-.breath-ring.exhale::before{border-color:rgba(100,180,240,.3);box-shadow:0 0 30px rgba(100,180,240,.1)}
-.breath-ring.exhale::after{border-color:rgba(100,180,240,.06);opacity:.3}
-.breath-ring.exhale .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(100,180,240,.08),transparent 70%)}
-.breath-ring.rest{transform:scale(.55);filter:drop-shadow(0 0 8px rgba(255,255,255,.04))}
-.breath-ring.rest::before{border-color:rgba(255,255,255,.1);box-shadow:none}
-.breath-ring.rest::after{opacity:.2}
-@media(max-width:560px){.breath-guide{padding-bottom:12vh}.breath-ring{width:280px;height:280px}.breath-guide-text{font-size:.9rem}.breath-guide-sec{font-size:1.5rem}}
+.breath-ring{--dur:0s;position:relative;width:300px;height:300px;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 20px rgba(124,110,240,.08);transform:scale(.5);transition:transform var(--dur) ease-in-out,border-color var(--dur) ease-in-out,box-shadow var(--dur) ease-in-out}
+.breath-guide-text{position:absolute;top:-40px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.95rem;font-weight:600;color:rgba(255,255,255,.9);text-shadow:0 0 16px rgba(124,110,240,.5),0 1px 2px rgba(0,0,0,.4);letter-spacing:1px;text-transform:uppercase}
+.breath-guide-sec{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:1.5rem;font-weight:300;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums;text-shadow:0 0 8px rgba(124,110,240,.3)}
+.breath-ring.inhale{transform:scale(1);border-color:rgba(124,110,240,.55);box-shadow:0 0 50px rgba(124,110,240,.2),inset 0 0 50px rgba(124,110,240,.04)}
+.breath-ring.hold{transform:scale(1);border-color:rgba(200,180,255,.5);box-shadow:0 0 55px rgba(180,160,255,.2),inset 0 0 50px rgba(180,160,255,.03)}
+.breath-ring.exhale{transform:scale(.5);border-color:rgba(100,180,240,.35);box-shadow:0 0 30px rgba(100,180,240,.1)}
+.breath-ring.rest{transform:scale(.5);border-color:rgba(255,255,255,.12);box-shadow:0 0 10px rgba(255,255,255,.03)}
+@media(max-width:560px){.breath-guide{padding-bottom:12vh}.breath-ring{width:240px;height:240px}.breath-guide-text{font-size:.85rem}.breath-guide-sec{font-size:1.3rem}}
 
 /* TRUST FOOTER */
 .trust-footer{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.04);font-size:.68rem;color:var(--dim);flex-wrap:wrap}
@@ -355,7 +341,6 @@ canvas.three{position:fixed;inset:0;z-index:0}
   <button class="back-btn" onclick="stopBack()">&#x2190;</button>
   <div class="breath-guide" id="breathGuide">
     <div class="breath-ring" id="breathRing">
-      <div class="breath-ring-inner" id="breathRingInner"></div>
       <div class="breath-guide-text" id="breathGuideText"></div>
       <div class="breath-guide-sec" id="breathGuideSec"></div>
     </div>
