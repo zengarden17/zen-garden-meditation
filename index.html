@@ -229,22 +229,30 @@ canvas.three{position:fixed;inset:0;z-index:0}
 .journal-label{font-size:.75rem;color:var(--dim);margin-bottom:4px;font-weight:600}
 
 /* BREATHING CIRCLE GUIDE */
-.breath-guide{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:15;opacity:0;transition:opacity .6s}
+.breath-guide{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:15;opacity:0;transition:opacity .8s ease;padding-bottom:22vh}
 .breath-guide.active{opacity:1}
-.breath-ring{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:scale(.55);transition:transform 4s ease-in-out,filter 4s ease-in-out}
-.breath-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:border-color .5s,box-shadow 4s ease-in-out}
-.breath-ring-inner{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(124,110,240,.18),rgba(124,110,240,.04));backdrop-filter:blur(8px);transition:background 4s ease-in-out}
-.breath-guide-text{position:relative;font-size:1rem;font-weight:600;color:rgba(255,255,255,.9);text-shadow:0 0 12px rgba(124,110,240,.5);letter-spacing:.5px}
-.breath-guide-sec{position:relative;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5);margin-top:2px}
-.breath-ring.inhale{transform:scale(1);filter:drop-shadow(0 0 20px rgba(124,110,240,.4))}
-.breath-ring.inhale::before{border-color:rgba(124,110,240,.5);box-shadow:0 0 30px rgba(124,110,240,.2)}
-.breath-ring.hold{transform:scale(1);filter:drop-shadow(0 0 25px rgba(124,110,240,.5))}
-.breath-ring.hold::before{border-color:rgba(255,200,100,.4);box-shadow:0 0 30px rgba(255,200,100,.15)}
-.breath-ring.exhale{transform:scale(.55);filter:drop-shadow(0 0 10px rgba(124,110,240,.15))}
-.breath-ring.exhale::before{border-color:rgba(100,200,255,.3);box-shadow:0 0 20px rgba(100,200,255,.1)}
-.breath-ring.rest{transform:scale(.55);filter:none}
-.breath-ring.rest::before{border-color:rgba(255,255,255,.15)}
-@media(max-width:560px){.breath-ring{width:140px;height:140px}.breath-guide-text{font-size:.85rem}}
+.breath-ring{position:relative;width:340px;height:340px;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:scale(.55);transition:transform 0s ease-in-out,filter 0s ease-in-out}
+.breath-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.15);box-shadow:0 0 0 rgba(124,110,240,0);transition:border-color 0s ease-in-out,box-shadow 0s ease-in-out}
+.breath-ring::after{content:'';position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,255,255,.06);transition:border-color .5s,opacity 0s ease-in-out;opacity:.4}
+.breath-ring-inner{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle at 50% 40%,rgba(124,110,240,.08),transparent 70%);transition:background 0s ease-in-out}
+.breath-guide-text{position:absolute;top:-30px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:1rem;font-weight:700;color:#fff;text-shadow:0 0 20px rgba(124,110,240,.6),0 1px 3px rgba(0,0,0,.5);letter-spacing:1.5px;text-transform:uppercase}
+.breath-guide-sec{position:absolute;top:-58px;left:50%;transform:translateX(-50%);font-size:1.8rem;font-weight:300;color:rgba(255,255,255,.7);font-variant-numeric:tabular-nums;text-shadow:0 0 10px rgba(124,110,240,.3)}
+.breath-ring.inhale{transform:scale(1);filter:drop-shadow(0 0 40px rgba(124,110,240,.3))}
+.breath-ring.inhale::before{border-color:rgba(124,110,240,.5);box-shadow:0 0 60px rgba(124,110,240,.15),inset 0 0 60px rgba(124,110,240,.05)}
+.breath-ring.inhale::after{border-color:rgba(124,110,240,.12);opacity:1}
+.breath-ring.inhale .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(124,110,240,.12),transparent 70%)}
+.breath-ring.hold{transform:scale(1);filter:drop-shadow(0 0 45px rgba(180,160,255,.35))}
+.breath-ring.hold::before{border-color:rgba(200,180,255,.45);box-shadow:0 0 60px rgba(180,160,255,.15),inset 0 0 50px rgba(180,160,255,.04)}
+.breath-ring.hold::after{border-color:rgba(200,180,255,.1);opacity:1}
+.breath-ring.hold .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(200,180,255,.1),transparent 70%)}
+.breath-ring.exhale{transform:scale(.55);filter:drop-shadow(0 0 20px rgba(100,180,240,.2))}
+.breath-ring.exhale::before{border-color:rgba(100,180,240,.3);box-shadow:0 0 30px rgba(100,180,240,.1)}
+.breath-ring.exhale::after{border-color:rgba(100,180,240,.06);opacity:.3}
+.breath-ring.exhale .breath-ring-inner{background:radial-gradient(circle at 50% 40%,rgba(100,180,240,.08),transparent 70%)}
+.breath-ring.rest{transform:scale(.55);filter:drop-shadow(0 0 8px rgba(255,255,255,.04))}
+.breath-ring.rest::before{border-color:rgba(255,255,255,.1);box-shadow:none}
+.breath-ring.rest::after{opacity:.2}
+@media(max-width:560px){.breath-guide{padding-bottom:8vh}.breath-ring{width:280px;height:280px}.breath-guide-text{font-size:.9rem}.breath-guide-sec{font-size:1.5rem}}
 
 /* TRUST FOOTER */
 .trust-footer{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.04);font-size:.68rem;color:var(--dim);flex-wrap:wrap}
@@ -1614,10 +1622,14 @@ function startBreath(){const lbl=document.getElementById('breathLbl');const pat=
   function next(){const ph=[t('breatheIn'),t('hold'),t('breatheOut'),t('rest')];
     if(tm[p]===0){p=(p+1)%4;if(isPlaying)next();return;}
     lbl.textContent=ph[p];
-    if(ring){ring.className='breath-ring '+cls[p];const dur=tm[p]/1000;ring.style.transitionDuration=dur+'s';
+    if(ring){ring.className='breath-ring '+cls[p];const dur=tm[p]/1000;
+      const ease=cls[p]==='inhale'?'cubic-bezier(.4,0,.2,1)':cls[p]==='exhale'?'cubic-bezier(.4,0,.6,1)':'ease';
+      ring.style.transition='transform '+dur+'s '+ease+',filter '+dur+'s '+ease;
+      ring.querySelector('::before')||true;
+      ring.style.setProperty('--dur',dur+'s');
       if(gt)gt.textContent=ph[p].replace('...','');
-      let sec=Math.ceil(dur);if(gs)gs.textContent=sec+'s';
-      clearInterval(breathSecInt);breathSecInt=setInterval(()=>{sec--;if(sec>0&&gs)gs.textContent=sec+'s';else{if(gs)gs.textContent='';clearInterval(breathSecInt);}},1000);
+      let sec=Math.ceil(dur);if(gs)gs.textContent=sec;
+      clearInterval(breathSecInt);breathSecInt=setInterval(()=>{sec--;if(sec>0&&gs)gs.textContent=sec;else{if(gs)gs.textContent='';clearInterval(breathSecInt);}},1000);
     }
     breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
 
