@@ -228,6 +228,24 @@ canvas.three{position:fixed;inset:0;z-index:0}
 .journal-area::placeholder{color:var(--dim)}
 .journal-label{font-size:.75rem;color:var(--dim);margin-bottom:4px;font-weight:600}
 
+/* BREATHING CIRCLE GUIDE */
+.breath-guide{position:fixed;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:15;opacity:0;transition:opacity .6s}
+.breath-guide.active{opacity:1}
+.breath-ring{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:scale(.55);transition:transform 4s ease-in-out,filter 4s ease-in-out}
+.breath-ring::before{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:border-color .5s,box-shadow 4s ease-in-out}
+.breath-ring-inner{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(124,110,240,.18),rgba(124,110,240,.04));backdrop-filter:blur(8px);transition:background 4s ease-in-out}
+.breath-guide-text{position:relative;font-size:1rem;font-weight:600;color:rgba(255,255,255,.9);text-shadow:0 0 12px rgba(124,110,240,.5);letter-spacing:.5px}
+.breath-guide-sec{position:relative;font-size:.75rem;font-weight:500;color:rgba(255,255,255,.5);margin-top:2px}
+.breath-ring.inhale{transform:scale(1);filter:drop-shadow(0 0 20px rgba(124,110,240,.4))}
+.breath-ring.inhale::before{border-color:rgba(124,110,240,.5);box-shadow:0 0 30px rgba(124,110,240,.2)}
+.breath-ring.hold{transform:scale(1);filter:drop-shadow(0 0 25px rgba(124,110,240,.5))}
+.breath-ring.hold::before{border-color:rgba(255,200,100,.4);box-shadow:0 0 30px rgba(255,200,100,.15)}
+.breath-ring.exhale{transform:scale(.55);filter:drop-shadow(0 0 10px rgba(124,110,240,.15))}
+.breath-ring.exhale::before{border-color:rgba(100,200,255,.3);box-shadow:0 0 20px rgba(100,200,255,.1)}
+.breath-ring.rest{transform:scale(.55);filter:none}
+.breath-ring.rest::before{border-color:rgba(255,255,255,.15)}
+@media(max-width:560px){.breath-ring{width:140px;height:140px}.breath-guide-text{font-size:.85rem}}
+
 /* TRUST FOOTER */
 .trust-footer{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 16px;background:rgba(10,14,23,.85);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.04);font-size:.68rem;color:var(--dim);flex-wrap:wrap}
 .trust-footer a{color:var(--accent);text-decoration:none;transition:color .2s;font-weight:600}
@@ -327,6 +345,13 @@ canvas.three{position:fixed;inset:0;z-index:0}
 
 <div class="screen" id="screen-meditate" style="justify-content:flex-end">
   <button class="back-btn" onclick="stopBack()">&#x2190;</button>
+  <div class="breath-guide" id="breathGuide">
+    <div class="breath-ring" id="breathRing">
+      <div class="breath-ring-inner" id="breathRingInner"></div>
+      <div class="breath-guide-text" id="breathGuideText"></div>
+      <div class="breath-guide-sec" id="breathGuideSec"></div>
+    </div>
+  </div>
   <div class="med-wrap" id="medWrap">
     <div class="panel-toggle-row">
       <button class="panel-toggle" id="panelToggle" onclick="togglePanel()">&#x25BC; Hide Controls</button>
@@ -1561,10 +1586,11 @@ function stopAudio(){stopAllSlots();}
 
 function togglePlay(){
   if(isPlaying){
-    isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);
+    isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);clearInterval(breathSecInt);
     pauseAllSlots();
     document.getElementById('playBtn').innerHTML='&#x25B6;';
     document.getElementById('breathLbl').textContent=t('paused');
+    const bg=document.getElementById('breathGuide');if(bg)bg.classList.remove('active');
   } else {
     isPlaying=true;if(dur===0){if(!elapsed)elapsed=0;}else if(rem<=0){rem=dur;}
     if(mixerSlots.length===0)addMixerSlot();
@@ -1578,10 +1604,22 @@ function startTimer(){updTimer();timerInt=setInterval(()=>{if(dur===0){elapsed++
 function updTimer(){let display;if(dur===0){const m=Math.floor(elapsed/60),s=elapsed%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}else{const m=Math.floor(rem/60),s=rem%60;display=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}document.getElementById('timer').textContent=display;const mt=document.getElementById('miniTimer');if(mt)mt.textContent=display;}
 
 function togglePanel(){const w=document.getElementById('medWrap');const b=document.getElementById('panelToggle');if(w.classList.contains('hidden')){w.classList.remove('hidden');b.innerHTML='&#x25BC; '+t('hideControls');}else{w.classList.add('hidden');b.innerHTML='&#x25B2; '+t('showControls');}}
+let breathSecInt;
 function startBreath(){const lbl=document.getElementById('breathLbl');const pat=BREATH_PATTERNS[curBreathPattern]||BREATH_PATTERNS[0];const tm=pat.times;let p=0;
+  const guide=document.getElementById('breathGuide');const ring=document.getElementById('breathRing');
+  const gt=document.getElementById('breathGuideText');const gs=document.getElementById('breathGuideSec');
+  if(guide)guide.classList.add('active');
+  clearInterval(breathSecInt);
+  const cls=['inhale','hold','exhale','rest'];
   function next(){const ph=[t('breatheIn'),t('hold'),t('breatheOut'),t('rest')];
     if(tm[p]===0){p=(p+1)%4;if(isPlaying)next();return;}
-    lbl.textContent=ph[p];breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
+    lbl.textContent=ph[p];
+    if(ring){ring.className='breath-ring '+cls[p];const dur=tm[p]/1000;ring.style.transitionDuration=dur+'s';
+      if(gt)gt.textContent=ph[p].replace('...','');
+      let sec=Math.ceil(dur);if(gs)gs.textContent=sec+'s';
+      clearInterval(breathSecInt);breathSecInt=setInterval(()=>{sec--;if(sec>0&&gs)gs.textContent=sec+'s';else{if(gs)gs.textContent='';clearInterval(breathSecInt);}},1000);
+    }
+    breathInt=setTimeout(()=>{p=(p+1)%4;if(isPlaying)next();},tm[p]);}next();}
 
 function startMed(mode){medMode=mode;
   document.getElementById('sceneDesc').textContent=mode==='group'?t('groupSceneDesc'):t('soloSceneDesc');
@@ -1600,7 +1638,7 @@ function launchMed(){
   document.getElementById('playBtn').innerHTML='&#x25B6;';document.getElementById('breathLbl').textContent=t('pressPlay');
   isPlaying=false;try{initMedScene(medMode);}catch(e){console.error('Scene init error:',e);}goTo('meditate');}
 
-function stopBack(){if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAllSlots();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
+function stopBack(){const bg=document.getElementById('breathGuide');if(bg)bg.classList.remove('active');clearInterval(breathSecInt);if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAllSlots();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
 function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
   saveStreakDate();updateStreakBadge();
   const ja=document.getElementById('journalArea');if(ja)ja.value='';
