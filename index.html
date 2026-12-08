@@ -1616,7 +1616,7 @@ function launchMed(){
   isPlaying=false;try{initMedScene(medMode);}catch(e){console.error('Scene init error:',e);}goTo('meditate');}
 
 function stopBack(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAllSlots();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
-function showDone(){let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
+function showDone(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
   saveStreakDate();updateStreakBadge();
   const ja=document.getElementById('journalArea');if(ja)ja.value='';
   cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
