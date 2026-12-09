@@ -1510,14 +1510,14 @@ const MAX_MIXER_SLOTS=3;
 
 function ensureAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 function loadAudioBuf(src){if(bufCache[src])return Promise.resolve(bufCache[src]);return fetch(src).then(r=>r.arrayBuffer()).then(ab=>ensureAudioCtx().decodeAudioData(ab)).then(buf=>{bufCache[src]=buf;return buf;}).catch(e=>{console.warn('Audio load:',e);return null;});}
-function stopSlot(slot){slot._looping=false;if(slot._tmr){clearTimeout(slot._tmr);slot._tmr=null;}if(slot._nodes){slot._nodes.forEach(n=>{try{n.s.stop();}catch(e){}try{n.fg.disconnect();}catch(e){}});slot._nodes=[];}if(slot.gainNode){try{slot.gainNode.disconnect();}catch(e){}slot.gainNode=null;}}
+function stopSlot(slot){slot._looping=false;slot._gen=(slot._gen||0)+1;if(slot._tmr){clearTimeout(slot._tmr);slot._tmr=null;}if(slot._nodes){slot._nodes.forEach(n=>{try{n.s.stop();}catch(e){}try{n.s.disconnect();}catch(e){}try{n.fg.disconnect();}catch(e){}});slot._nodes=[];}if(slot.gainNode){try{slot.gainNode.gain.setValueAtTime(0,audioCtx?audioCtx.currentTime:0);}catch(e){}try{slot.gainNode.disconnect();}catch(e){}slot.gainNode=null;}}
 
 function addMixerSlot(){
   if(mixerSlots.length>=MAX_MIXER_SLOTS)return;
   const used=mixerSlots.map(s=>s.trackIdx);
   let pick=0;
   for(let i=0;i<TRACKS.length;i++){if(!used.includes(i)){pick=i;break;}}
-  const slot={trackIdx:pick,gainNode:null,vol:0.5,_looping:false,_nodes:[],_tmr:null};
+  const slot={trackIdx:pick,gainNode:null,vol:0.5,_looping:false,_nodes:[],_tmr:null,_gen:0};
   mixerSlots.push(slot);
   rebuildMixerPanel();
   if(isPlaying)playSlot(mixerSlots.length-1);
@@ -1553,10 +1553,11 @@ function rebuildMixerPanel(){
 function playSlot(i){
   const slot=mixerSlots[i];if(!slot)return;
   stopSlot(slot);
+  const gen=slot._gen;
   const tr=TRACKS[slot.trackIdx];
   const ctx=ensureAudioCtx();
   loadAudioBuf(tr.src).then(buf=>{
-    if(!buf||mixerSlots[i]!==slot)return;
+    if(!buf||mixerSlots[i]!==slot||slot._gen!==gen)return;
     const g=ctx.createGain();g.gain.value=slot.vol;
     g.connect(ctx.destination);
     slot.gainNode=g;slot._looping=true;slot._nodes=[];
@@ -1644,8 +1645,8 @@ function launchMed(){
   document.getElementById('playBtn').innerHTML='&#x25B6;';document.getElementById('breathOverlay').style.display='none';
   isPlaying=false;try{initMedScene(medMode);}catch(e){console.error('Scene init error:',e);}goTo('meditate');}
 
-function stopBack(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);stopAllSlots();if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
-function showDone(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
+function stopBack(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';stopAllSlots();if(isPlaying){isPlaying=false;clearInterval(timerInt);clearTimeout(breathInt);if(dur===0&&elapsed>60){sessCount++;try{localStorage.setItem('zenS',sessCount);}catch(e){}showDone();return;}}if(chatTimer)clearInterval(chatTimer);if(botActionTimer)clearInterval(botActionTimer);if(useFB)leaveRoom();if(dur===0){elapsed=0;}else{rem=dur;}cancelAnimationFrame(medAnimId);initBg();goTo('mode');}
+function showDone(){breathPhase=-1;clearInterval(breathSecInt);document.getElementById('breathOverlay').style.display='none';stopAllSlots();let m,s;if(dur===0){m=Math.floor(elapsed/60);s=elapsed%60;}else{m=Math.floor(dur/60);s=dur%60;}document.getElementById('statTime').textContent=m+':'+String(s).padStart(2,'0');document.getElementById('statSess').textContent=sessCount;document.getElementById('statEnergy').textContent=energySent;document.getElementById('statReacts').textContent=reactCount;
   saveStreakDate();updateStreakBadge();
   const ja=document.getElementById('journalArea');if(ja)ja.value='';
   cancelAnimationFrame(medAnimId);initBg();goTo('complete');}
