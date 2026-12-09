@@ -840,7 +840,7 @@ const SND='https://moodist.mvze.net/sounds/';
 const TRACKS=[
   {name:'Gentle Rain',icon:'\u{1F327}️',src:SND+'rain/light-rain.mp3'},
   {name:'Ocean Waves',icon:'\u{1F30A}',src:SND+'nature/waves.mp3'},
-  {name:'Singing Bowl',icon:'🛎️',src:SND+'things/singing-bowl.mp3'},
+  {name:'Singing Bowl',icon:'🛎️',src:SND+'things/singing-bowl.mp3',loopEnd:5},
   {name:'Night Crickets',icon:'\u{1F303}',src:SND+'animals/crickets.mp3'},
   {name:'Forest Birds',icon:'\u{1F333}',src:SND+'animals/birds.mp3'},
   {name:'River Stream',icon:'⛰️',src:SND+'nature/river.mp3'},
@@ -1502,23 +1502,29 @@ function rebuildBreathPicker(){
   });
 }
 
-/* SOUND MIXER */
+/* SOUND MIXER — Web Audio API for seamless looping */
+let audioCtx=null;
+const bufCache={};
 let mixerSlots=[];
 const MAX_MIXER_SLOTS=3;
+
+function ensureAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function loadAudioBuf(src){if(bufCache[src])return Promise.resolve(bufCache[src]);return fetch(src).then(r=>r.arrayBuffer()).then(ab=>ensureAudioCtx().decodeAudioData(ab)).then(buf=>{bufCache[src]=buf;return buf;}).catch(e=>{console.warn('Audio load:',e);return null;});}
+function stopSlot(slot){if(slot.source){try{slot.source.stop();}catch(e){}try{slot.source.disconnect();}catch(e){}slot.source=null;}if(slot.gainNode){try{slot.gainNode.disconnect();}catch(e){}slot.gainNode=null;}}
 
 function addMixerSlot(){
   if(mixerSlots.length>=MAX_MIXER_SLOTS)return;
   const used=mixerSlots.map(s=>s.trackIdx);
   let pick=0;
   for(let i=0;i<TRACKS.length;i++){if(!used.includes(i)){pick=i;break;}}
-  const slot={trackIdx:pick,audio:null,vol:0.5};
+  const slot={trackIdx:pick,source:null,gainNode:null,vol:0.5};
   mixerSlots.push(slot);
   rebuildMixerPanel();
   if(isPlaying)playSlot(mixerSlots.length-1);
 }
 
 function removeMixerSlot(idx){
-  if(mixerSlots[idx]&&mixerSlots[idx].audio){mixerSlots[idx].audio.pause();mixerSlots[idx].audio.src='';mixerSlots[idx].audio=null;}
+  if(mixerSlots[idx])stopSlot(mixerSlots[idx]);
   mixerSlots.splice(idx,1);
   rebuildMixerPanel();
 }
@@ -1534,7 +1540,7 @@ function rebuildMixerPanel(){
     sel.onchange=()=>{slot.trackIdx=parseInt(sel.value);if(isPlaying)playSlot(i);};
     const vol=document.createElement('input');vol.type='range';vol.min=0;vol.max=100;vol.value=Math.round(slot.vol*100);
     vol.style.cssText='width:60px;accent-color:var(--accent);';
-    vol.oninput=()=>{slot.vol=vol.value/100;if(slot.audio)slot.audio.volume=slot.vol;};
+    vol.oninput=()=>{slot.vol=vol.value/100;if(slot.gainNode)slot.gainNode.gain.value=slot.vol;};
     const rm=document.createElement('button');rm.textContent='\u{2715}';rm.style.cssText='background:rgba(255,255,255,.1);color:var(--text);border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:12px;';
     rm.onclick=()=>removeMixerSlot(i);
     d.appendChild(sel);d.appendChild(vol);d.appendChild(rm);
@@ -1546,16 +1552,23 @@ function rebuildMixerPanel(){
 
 function playSlot(i){
   const slot=mixerSlots[i];if(!slot)return;
-  if(slot.audio){slot.audio.pause();slot.audio.src='';slot.audio=null;}
+  stopSlot(slot);
   const tr=TRACKS[slot.trackIdx];
-  slot.audio=new Audio(tr.src);
-  slot.audio.loop=true;slot.audio.volume=slot.vol;slot.audio.crossOrigin='anonymous';
-  slot.audio.play().catch(()=>{});
+  const ctx=ensureAudioCtx();
+  loadAudioBuf(tr.src).then(buf=>{
+    if(!buf||mixerSlots[i]!==slot)return;
+    const src=ctx.createBufferSource();
+    src.buffer=buf;src.loop=true;
+    if(tr.loopEnd)src.loopEnd=tr.loopEnd;
+    const g=ctx.createGain();g.gain.value=slot.vol;
+    src.connect(g).connect(ctx.destination);src.start(0);
+    slot.source=src;slot.gainNode=g;
+  });
 }
 
-function playAllSlots(){mixerSlots.forEach((s,i)=>playSlot(i));}
-function pauseAllSlots(){mixerSlots.forEach(s=>{if(s.audio)s.audio.pause();});}
-function stopAllSlots(){mixerSlots.forEach(s=>{if(s.audio){s.audio.pause();s.audio.src='';s.audio=null;}});}
+function playAllSlots(){ensureAudioCtx();mixerSlots.forEach((s,i)=>playSlot(i));}
+function pauseAllSlots(){if(audioCtx&&audioCtx.state==='running')audioCtx.suspend();}
+function stopAllSlots(){mixerSlots.forEach(s=>stopSlot(s));}
 
 function initMusic(){rebuildBreathPicker();rebuildDurPicker();rebuildMixerPanel();}
 
