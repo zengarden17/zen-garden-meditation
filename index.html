@@ -1510,14 +1510,14 @@ const MAX_MIXER_SLOTS=3;
 
 function ensureAudioCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 function loadAudioBuf(src){if(bufCache[src])return Promise.resolve(bufCache[src]);return fetch(src).then(r=>r.arrayBuffer()).then(ab=>ensureAudioCtx().decodeAudioData(ab)).then(buf=>{bufCache[src]=buf;return buf;}).catch(e=>{console.warn('Audio load:',e);return null;});}
-function stopSlot(slot){if(slot.source){try{slot.source.stop();}catch(e){}try{slot.source.disconnect();}catch(e){}slot.source=null;}if(slot.gainNode){try{slot.gainNode.disconnect();}catch(e){}slot.gainNode=null;}}
+function stopSlot(slot){slot._looping=false;if(slot._tmr){clearTimeout(slot._tmr);slot._tmr=null;}if(slot._nodes){slot._nodes.forEach(n=>{try{n.s.stop();}catch(e){}try{n.fg.disconnect();}catch(e){}});slot._nodes=[];}if(slot.gainNode){try{slot.gainNode.disconnect();}catch(e){}slot.gainNode=null;}}
 
 function addMixerSlot(){
   if(mixerSlots.length>=MAX_MIXER_SLOTS)return;
   const used=mixerSlots.map(s=>s.trackIdx);
   let pick=0;
   for(let i=0;i<TRACKS.length;i++){if(!used.includes(i)){pick=i;break;}}
-  const slot={trackIdx:pick,source:null,gainNode:null,vol:0.5};
+  const slot={trackIdx:pick,gainNode:null,vol:0.5,_looping:false,_nodes:[],_tmr:null};
   mixerSlots.push(slot);
   rebuildMixerPanel();
   if(isPlaying)playSlot(mixerSlots.length-1);
@@ -1557,12 +1557,28 @@ function playSlot(i){
   const ctx=ensureAudioCtx();
   loadAudioBuf(tr.src).then(buf=>{
     if(!buf||mixerSlots[i]!==slot)return;
-    const src=ctx.createBufferSource();
-    src.buffer=buf;src.loop=true;
-    if(tr.loopEnd)src.loopEnd=tr.loopEnd;
     const g=ctx.createGain();g.gain.value=slot.vol;
-    src.connect(g).connect(ctx.destination);src.start(0);
-    slot.source=src;slot.gainNode=g;
+    g.connect(ctx.destination);
+    slot.gainNode=g;slot._looping=true;slot._nodes=[];
+    const xf=Math.min(2,buf.duration*.1);
+    let when=ctx.currentTime;
+    function sched(){
+      if(!slot._looping)return;
+      for(let n=0;n<2;n++){
+        const s=ctx.createBufferSource();s.buffer=buf;
+        const fg=ctx.createGain();
+        fg.gain.setValueAtTime(0,when);
+        fg.gain.linearRampToValueAtTime(1,when+xf);
+        fg.gain.setValueAtTime(1,when+buf.duration-xf);
+        fg.gain.linearRampToValueAtTime(0,when+buf.duration);
+        s.connect(fg).connect(g);s.start(when);
+        slot._nodes.push({s,fg});
+        s.onended=()=>{try{fg.disconnect();}catch(e){}slot._nodes=slot._nodes.filter(x=>x.s!==s);};
+        when+=buf.duration-xf;
+      }
+      slot._tmr=setTimeout(sched,Math.max(1000,(when-ctx.currentTime-buf.duration)*1000));
+    }
+    sched();
   });
 }
 
